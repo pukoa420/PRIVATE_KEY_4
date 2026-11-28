@@ -1,12 +1,12 @@
 {
- "config": "R2-BEST-v2",
- "config_file": "configs/R2-BEST-v2.json",
+ "config": "M-final-on-v2-add-strict",
+ "config_file": "configs/M-final-on-v2-add-strict.json",
  "dockerfile": "Dockerfile",
- "family": "D",
+ "family": "H",
  "files": {
   ".dockerignore": "71b851dee1f86fab638ee67719324c34067e34ec313cd7fc5e2ae3899ec76bc4",
-  "Dockerfile": "71a0a7de5eb840e7850cfc861ac562ec7a3a52117b8f0f807ef7cfc94e9fc53d",
-  "configs/R2-BEST-v2.json": "5ff7d094ad86856a6ea7dcd137d717e0745f4f88fe0c9547fd6af3be80ef36ff",
+  "Dockerfile": "67667583c0a483be553003f1762da38d720425f8f123e9046069c0549d58a955",
+  "configs/M-final-on-v2-add-strict.json": "9704e30690e2674ad5df82e95cdf3ca7dba845f834c2313f0357ea81dd662f05",
   "entrypoint.py": "2bbd678bc0ab04c0b7561942216b4f6b2fb8e6656959effdac15de20d9a1f9e3",
   "gateway/__init__.py": "8f9eb1f090b073bfb25b2fd7c5873a8d0675bfb12f7b972d30ffdb29c277986f",
   "gateway/cli.py": "6f60593f807f647dbdc46d56a384b35526cf81721ed12dadda73ceeb52b70a8e",
@@ -30,6 +30,7 @@
   "gateway/components/entropy.py": "293aadea1cc770191ee893e23e9493782f0ce7084913bb86ebaaa163991f490f",
   "gateway/components/h03_adjudicate.py": "95e425cb148e3fdcf490f2d420701820723895a1b3f2d9957fcb1bd00b3ecf4b",
   "gateway/components/m01_file_reader.py": "6674b9f4a67cfa6b79182c5c1264c0aeb774b6240376a4b125d457d2b073e944",
+  "gateway/components/m10_final_judge.py": "94828b028e4b6895236681055f1d0bb6f2826b830d90d3b15425fee9ab71d163",
   "gateway/components/mellum_verify.py": "8b07a02bbb4c46bb0b4ee95d473dc818937d421f626826a9b091d27e5839b4be",
   "gateway/components/r2_calibrate.py": "2030b2783eee10f7a036695d2c6b1f8d2efd842c98113e3a2265af0a0df3f45e",
   "gateway/components/r2_corroborate.py": "d0a58dad4fd279534603c63f2cfc1576cd9fb79095c3e9c3fa0881cc05db5a80",
@@ -38,14 +39,14 @@
   "gateway/components/r2h_router.py": "09452d51065b44fbb3bb89f9bf417058001d3e35dba449765200b4dd1737e8bf",
   "gateway/components/starter_regex.py": "45ea22b0ca2af5c5b046246cd01d3b8857bd2298da3aeac03f5c15ef32c03503",
   "gateway/masker.py": "1906b52d67f38a6d0822ac0d606331fbb5530707839a2e6fb567fb541ea32663",
-  "gateway/mellum.py": "3576299945206f1901726e819b55b8cd17bc6fb664ce4ce35f27d41b1798b762",
+  "gateway/mellum.py": "1e1d09fe6cbad495dce4b4fc1f22cd462b76f574e3b4b22b57d95f5ea5954884",
   "gateway/pipeline.py": "c3744b6593979da22c040a376ca54bf34270287268b296d6e24b54501a375fe7",
   "gateway/registry.py": "d9c689ef7e4327cf8fba7d37782376f2ea8b0f895daa30881797d8cc4564b6c2",
   "gateway/syntax.py": "12c9b523bc95107465892b661a30be616b8dd97bb8b065eae09e48da632043ae",
   "selftest.py": "5392c342dfeee82cbc5f729f9c4c8ac9d2ef3acd62c9bdf35d34ec90a7f4ce8d"
  },
- "gateway_budget_s": 240,
+ "gateway_budget_s": 210,
  "generator": "tools/make_submission.py v1",
- "mellum_mode": "off",
- "mellum_reason": "config does not use Mellum"
+ "mellum_mode": "official",
+ "mellum_reason": "family H"
 }

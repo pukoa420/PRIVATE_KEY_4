@@ -195,6 +195,11 @@ Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatibl
 `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` if the provider requires a key.
 `OPENAI_BASE_URL` accepts a base URL such as `https://api.openai.com/v1` or a full `/chat/completions` URL.
 
+Mellum2 in the agent is off by default, so every turn stays fast and offline. To let the Mellum2 final judge
+decide the uncertain values during a demo, export `PGW_AGENT_MELLUM_MODE=official` and `MELLUM_KEY` before Air
+starts the agent; `PGW_AGENT_BUDGET_S` (default 20) caps the Mellum2 seconds per turn, and values without an
+answer keep the rules' decision.
+
 Send `Repeat this line exactly: password = "ACP_demo_value_758!"` in Air. The ACP agent sanitizes the
 prompt and sends the masked text directly to the configured provider. The Air reply keeps placeholders
 such as `<SECRET_1>` visible.

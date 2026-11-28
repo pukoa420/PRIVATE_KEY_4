@@ -29,7 +29,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 SUBMISSION = ROOT / "submission"
 DEFAULT_GATEWAY = SUBMISSION / "gateway" / "cli.py"
-DEFAULT_CONFIG = SUBMISSION / "configs" / "R2-BEST-combined.json"
+DEFAULT_CONFIG = SUBMISSION / "configs" / "M-final-on-v2-add-strict.json"
 HISTORY_MAX_TURNS = 8
 HISTORY_MAX_CHARS = 24_000
 HISTORY_MESSAGE_MAX_CHARS = 4_000
@@ -203,7 +203,12 @@ def run_gateway(command: list[str], operation: str, src: Path, dst: Path, mappin
     env = None
     if command == default_gateway_command():
         # Interactive reads must fail on a sanitizer error instead of using the scorer's verbatim fallback.
-        env = dict(os.environ, MELLUM_MODE="off", PGW_SUPERVISE="0", PGW_SAFE="0")
+        # Mellum2 is off by default (fast, offline); PGW_AGENT_MELLUM_MODE=official lets the final judge decide the
+        # uncertain values within a short budget (PGW_AGENT_BUDGET_S, default 20 s; no answer = the rules decide).
+        mode = os.environ.get("PGW_AGENT_MELLUM_MODE", "off")
+        env = dict(os.environ, MELLUM_MODE=mode, PGW_SUPERVISE="0", PGW_SAFE="0")
+        if mode != "off":
+            env.setdefault("GATEWAY_BUDGET_S", os.environ.get("PGW_AGENT_BUDGET_S", "20"))
     with subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                           stderr=subprocess.DEVNULL) as process:
         try:

@@ -94,6 +94,8 @@ class FakeServer:
             ctoks = self.complete_tokens
         if self.behaviour == "empty":
             content = ""
+        elif self.behaviour.startswith("empty_over") and len(items) > int(self.behaviour[len("empty_over"):]):
+            content = ""  # thinking used up max_tokens on a batch this large
         elif self.behaviour == "inline_think":
             content = "<think>1: SAFE 2: SAFE maybe</think>\n" + content
         elif self.behaviour == "garbage":
