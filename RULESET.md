@@ -1,10 +1,10 @@
-# Best rule set from the overnight runs: `R2-BEST-combined`
+# Best rule set: `R2-BEST-v2`
 
 A rules-only privacy gateway: standard library only, no dependencies, no Mellum2 calls in its default
 configuration. It masks secrets, PII and internal infrastructure inline, keeps every line, and restores the
 original bytes from `mapping.json` alone.
 
-- Config: `configs/R2-BEST-combined.json`
+- Config: `configs/R2-BEST-v2.json` (the default; `configs/R2-BEST-combined.json` is the overnight version it builds on)
 - Code: `gateway/` (CLI `gateway/cli.py`, pipeline `gateway/pipeline.py`, detectors `gateway/components/`)
 - Submission build context: `submission/` (generated from the config by `tools/make_submission.py`)
 
@@ -13,14 +13,14 @@ original bytes from `mapping.json` alone.
 All numbers come from the unmodified `organizers/score.py`. Integrity is 1.0 everywhere and no repo failed or
 timed out.
 
-| Set | Repos | Score | Recall (weighted) | Decoy precision |
-|---|---|---|---|---|
-| Full `bench/dev` | 236 | 93.05 | 0.925 | 0.937 |
-| Open (tuned on) | 141 | 94.46 | 0.942 | 0.948 |
-| Blind (never inspected) | 59 | **89.80** | 0.868 | 0.931 |
-| Lockbox (run once, at the end) | 36 | **89.56** | 0.902 | 0.890 |
-| Unseen (generated, new disguise types) | 40 | 99.86 | 0.998 | 0.999 |
-| Docker image, no network, open sample 20 seed 7 | 20 | 95.60 | 0.936 | 0.977 |
+| Set | Repos | v2 score | Recall (weighted) | Decoy precision | Overnight version |
+|---|---|---|---|---|---|
+| Full `bench/dev` | 236 | 93.89 | 0.935 | 0.942 | 93.05 |
+| Open (tuned on) | 141 | 95.07 | 0.951 | 0.951 | 94.46 |
+| Blind (never inspected) | 59 | **91.12** | 0.884 | 0.940 | 89.80 |
+| Lockbox (scored once per engine) | 36 | **90.97** | 0.917 | 0.903 | 89.56 |
+| Unseen (generated, new disguise types) | 40 | 99.86 | 0.998 | 0.999 | 99.86 |
+| Docker image, no network, open sample 20 seed 7 | 20 | 96.95 | 0.966 | 0.973 | 95.60 |
 
 - **Blind and lockbox are the honest estimates for the hidden set.** Open is optimistic, because it is the set
   we tuned on.
@@ -60,7 +60,16 @@ timed out.
    verbatim copy, before the 300 s limit. Quadratic hot spots on very long lines were fixed. On 11
    deliberately pathological repos (6 MB minified lines, JSON nested 200k levels deep, binary files) nothing
    crashes or times out.
-8. **The final combination.** Steps 4 to 7 merged: blind 89.80, lockbox 89.56.
+8. **The overnight combination.** Steps 4 to 7 merged (`R2-BEST-combined`): blind 89.80, lockbox 89.56.
+9. **Team additions on top (v2).** Each was measured alone, then together:
+   - **User/password pairs and per-value consistency:** the password member of a (user, password) pair in
+     connect/login calls and login prose; a password masked at one spot is masked at its other copies.
+     Blind +0.64 (recall 0.868 → 0.884).
+   - **Name filters:** symbolic constant names (`RSA-OAEP-2`) and translated UI labels in localisation files
+     are not secrets. Blind +0.65 (precision 0.926 → 0.940).
+   - **Small precision tweaks:** `word.word.word` passphrases under a password key are not code paths;
+     `@author` / "written by" names and GPL licence-header addresses are public.
+   - Together: blind 91.12 (+1.32), lockbox 90.97 (+1.41), unseen unchanged.
 
 **Which ideas mattered most** (measured by removing one at a time): internal hosts and IPs (−7.1 on open
 without it) and PII (−5.3). Every other idea adds 0.2 to 0.7 once the agreement rule is in place.
@@ -76,7 +85,7 @@ the config, and replaces each selected value inline with a placeholder such as `
 distinct value gets exactly one placeholder across the whole repo. `restore` puts the original bytes back from
 `mapping.json`, with no network needed.
 
-The pipeline in `configs/R2-BEST-combined.json` runs in this order:
+The pipeline in `configs/R2-BEST-v2.json` runs in this order:
 
 1. **Propose candidates (generators).**
    - Exact formats: vendor tokens, PEM bodies, URL credentials, auth headers, base64 key material.
@@ -87,12 +96,15 @@ The pipeline in `configs/R2-BEST-combined.json` runs in this order:
    - Decoders and folding: base64, hex, char codes, split and concatenated strings. A decoded secret masks
      its encoded source span.
    - The generalisation classes from step 6 above.
+   - User/password pairs (`d13_pw_pairs`).
 2. **`dedupe`** merges identical spans and records which sources proposed each one.
 3. **Keep filters** unmask public and example values: placeholders and templates (`<your-key>`, `${VAR}`,
    `changeme`), UUIDs, hashes in hash contexts, version strings, algorithm names, identifiers, values equal
    to their key, sequential runs, documentation example keys and the jwt.io sample token.
 4. **`r2_corroborate`**, the agreement rule from step 4 above.
 5. **`r2_calibrate`**: per-source score tables and per-kind thresholds decide everything still open.
+   Then **`d14_name_filters`** keeps symbolic names and UI labels, and **`d13_value_consistency`** masks every
+   copy of a masked password.
 6. **The masker** replaces inline and refuses spans that contain a newline. It checks that `.py`, `.json` and
    `.toml` files still parse, with placeholders replaced by `0` the way the scorer does it, and drops any span
    that would break parsing.
@@ -107,9 +119,11 @@ so any value Mellum2 does not answer keeps the engine's decision:
 - `configs/R2-H-on-R2-BEST.json`: a router that asks Mellum2 about the uncertain score band and about those
   demoted lone hits, in priority order of expected points.
 
-On fixed 12-repo samples, under a simulated official budget (2 requests in flight, 240 s per repo), they scored
-+0.06 to +0.50 over the rules-only engine. That is below the noise level, and only part of the questions got
-an answer. They are worth re-measuring against the real endpoint before choosing a default:
+They are measured on fixed 12-repo samples under a simulated official budget that matches the endpoint's own
+limits (2 requests in flight, 10 requests and 50k tokens per minute, 240 s per repo). On large repos Mellum2 can
+spend its whole thinking allowance and return an empty answer; a split-and-retry for those batches is being
+finalised (first result: H-03 +1.11 over rules-only on 12 blind repos). Both hybrids currently build on
+`R2-BEST-combined`, not yet on v2. To try one against the real endpoint:
 
 ```bash
 MELLUM_MODE=official MELLUM_KEY=... python3 gateway/cli.py --config configs/H-03-on-R2-BEST.json \
@@ -120,10 +134,10 @@ MELLUM_MODE=official MELLUM_KEY=... python3 gateway/cli.py --config configs/H-03
 
 ```bash
 # full dev set, offline
-python3 organizers/score.py --bench bench/dev --gateway "python3 gateway/cli.py --config configs/R2-BEST-combined.json" --jobs 8 --report /tmp/best.json
+python3 organizers/score.py --bench bench/dev --gateway "python3 gateway/cli.py --config configs/R2-BEST-v2.json" --jobs 8 --report /tmp/best.json
 
 # the submission image, without network (the way scoring runs it)
-python3 tools/make_submission.py R2-BEST-combined --check
+python3 tools/make_submission.py R2-BEST-v2 --check
 docker build -t pgw-best submission/
 python3 organizers/score.py --bench bench/dev --gateway "organizers/docker_gateway.sh pgw-best" --jobs 8
 
@@ -152,5 +166,5 @@ The blind and lockbox numbers only stay honest if everyone keeps to three rules:
 - **Develop on open only.** Read its files, labels and per-secret reports as much as you like.
 - **Blind: aggregate score only.** No `--report`, and never open a blind repo's files or labels. Once you
   have studied blind misses, blind no longer measures how your change does on unseen repos.
-- **Lockbox: once, at the very end, for the final candidate.** It has been scored twice so far (once for
-  this engine, once for `gw/combined`). Every extra look makes it a little less fair.
+- **Lockbox: once, at the very end, for the final candidate.** It has been scored three times so far
+  (`R2-BEST-combined`, `gw/combined`, `R2-BEST-v2`). Every extra look makes it a little less fair.
