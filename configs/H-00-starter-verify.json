@@ -1,0 +1,15 @@
+{
+ "name": "H-00-starter-verify",
+ "family": "H",
+ "description": "baseline-starter + entropy candidates, Mellum2 verifies the band 0.2..0.9 (default numbered prompt); no verdict keeps the prior score",
+ "pipeline": [
+  {"use": "known_tokens"},
+  {"use": "keyword_assign"},
+  {"use": "url_credentials"},
+  {"use": "pem_body"},
+  {"use": "entropy", "params": {"threshold": 3.5, "min_len": 16}},
+  {"use": "dedupe"},
+  {"use": "mellum_verify", "params": {"low": 0.2, "high": 0.9}}
+ ],
+ "threshold": 0.5
+}
