@@ -27,7 +27,7 @@ ITEM_RE = re.compile(r"^(\d+): value '(.*)' in line:", re.M)
 
 
 class FakeServer:
-    """llama.cpp-like /v1/chat/completions. A candidate whose value starts with 's_' is SECRET.
+    """OpenAI-compatible /v1/chat/completions (fake). A candidate whose value starts with 's_' is SECRET.
 
     behaviour: ok | fail500 | empty | inline_think | garbage | partial | bad400
     """
