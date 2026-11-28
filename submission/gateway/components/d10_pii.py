@@ -207,6 +207,9 @@ admin administrator bot system default unknown anonymous nobody everyone all sta
 """.split())
 FAKE_CTX_RE = re.compile(r"(?i)made[- ]up|not real|fictional|fictitious|\bfake\b|\bdummy\b|erfunden|fiktiv|ausgedacht|"
                          r"nicht echt|\bmock(?:ed)?\b")
+# code attribution (javadoc @author, "written by"): authorship credits, public like a copyright line
+ATTRIBUTION_RE = re.compile(r"(?i)@author\b|\bwritten by\b")
+LICENSE_HEADER_RE = re.compile(r"(?i)free software foundation|gnu (?:lesser |library )?general public licen[cs]e")
 COPYRIGHT_RE = re.compile(r"(?i)copyright|\(c\)|©|licen[cs]e|all rights reserved|spdx")
 DOC_EXT = {".md", ".markdown", ".txt", ".rst", ".adoc", ".csv", ".tsv", ".org", ".textile", ".html", ".htm"}
 RECORD_EXT = {".csv", ".tsv"}
@@ -586,7 +589,7 @@ def d10_pii(ctx, cands, params):
                 if how and FAKE_CTX_RE.search(win):
                     how = ""
                 if how and skip_copyright and how != "name_email":
-                    if COPYRIGHT_RE.search(win):
+                    if COPYRIGHT_RE.search(win) or ATTRIBUTION_RE.search(pre):
                         how = ""
                 if how:
                     add(s, e, "person_name", how)
@@ -644,6 +647,9 @@ def _public_address(ctx, rel, text, s, e, v) -> bool:
     if re.match(r"\W{0,3}(?:office|büro|buero|hq|headquarters|campus|zentrale|hauptsitz|reception|empfang)\b", after):
         return True
     if re.search(r"(?:not (?:the|to)|nicht (?:an )?(?:die|den|das)|instead of|statt)\s*$", before):
+        return True
+    # postal addresses inside a license header (the FSF address of every GPL notice) are public
+    if LICENSE_HEADER_RE.search(text[max(0, s - 600):s]):
         return True
     line = text[ls:le]
     if line.lstrip().startswith("|"):

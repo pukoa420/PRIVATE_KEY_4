@@ -1,0 +1,15 @@
+{
+ "name": "core-aggressive",
+ "family": "D",
+ "description": "integrity stress test for tests/test_core.py: every generator, low entropy threshold, value propagation",
+ "pipeline": [
+  {"use": "known_tokens"},
+  {"use": "keyword_assign"},
+  {"use": "url_credentials"},
+  {"use": "pem_body", "params": {"crlf": true}},
+  {"use": "entropy", "params": {"threshold": 2.5, "min_len": 6}},
+  {"use": "dedupe"},
+  {"use": "propagate_values", "params": {"min_len": 4}}
+ ],
+ "threshold": 0.5
+}
