@@ -33,7 +33,8 @@ timed out.
 ## How we got there
 
 1. **We split dev so we always had an honest number.** The 236 dev repos were split once, stratified by repo
-   type, into open (141), blind (59) and lockbox (36).
+   type, into open (141), blind (59) and lockbox (36). The split is in `scoring/split.json` (see
+   [Score on the same split](#score-on-the-same-split)).
    - Rules were developed by looking only at open repos.
    - Blind returned one aggregate score per run, never files or labels.
    - The lockbox was scored once, on the final engine.
@@ -132,3 +133,24 @@ python3 -m unittest discover -s tests
 
 To compare another gateway fairly, score both on the same repos with the same `--sample/--seed`, or on the full
 `bench/dev`, and use the same scorer.
+
+## Score on the same split
+
+`scoring/split.json` lists the repo ids of open (141), blind (59) and lockbox (36). It was made by
+`scoring/make_split.py`: a fixed seed, stratified by synthetic share and secret count in blocks of 20.
+`scoring/make_subsets.py` turns it into folders that `organizers/score.py` can score directly:
+
+```bash
+python3 scoring/make_subsets.py          # builds bench/splits/{open,blind,lockbox,all} (git-ignored links into bench/dev)
+
+python3 organizers/score.py --bench bench/splits/open  --gateway "<your gateway>" --jobs 8 --report /tmp/open.json
+python3 organizers/score.py --bench bench/splits/blind --gateway "<your gateway>" --jobs 8
+```
+
+The blind and lockbox numbers only stay honest if everyone keeps to three rules:
+
+- **Develop on open only.** Read its files, labels and per-secret reports as much as you like.
+- **Blind: aggregate score only.** No `--report`, and never open a blind repo's files or labels. Once you
+  have studied blind misses, blind no longer measures how your change does on unseen repos.
+- **Lockbox: once, at the very end, for the final candidate.** It has been scored twice so far (once for
+  this engine, once for `gw/combined`). Every extra look makes it a little less fair.
