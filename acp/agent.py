@@ -31,6 +31,14 @@ TEMP_PREFIX = "privacy-gateway-acp-"
 TOOL_ARGUMENTS = {
     "list_files": {"path": "Repository-relative directory path, or . for the project root"},
     "read_file": {"path": "Repository-relative path to an existing UTF-8 text file"},
+    "search": {
+        "path": "Repository-relative directory path, or . for the project root",
+        "query": "Case-sensitive literal text to find",
+    },
+    "create_file": {
+        "path": "New repository-relative file path in an existing directory",
+        "text": "Complete UTF-8 contents of the new file",
+    },
     "replace_text": {
         "path": "Repository-relative path to the text file",
         "old_text": "Exact text copied from read_file, matching once in the file",
@@ -40,6 +48,8 @@ TOOL_ARGUMENTS = {
 TOOL_DESCRIPTIONS = {
     "list_files": "List the files and subdirectories in a repository directory",
     "read_file": "Read a sanitized copy of a repository file",
+    "search": "Find text recursively and return matching paths, line numbers and sanitized snippets",
+    "create_file": "Propose a new text file and request user approval to create it",
     "replace_text": "Propose a replacement in a previously read file and request user approval to write it",
 }
 TOOLS = [
@@ -56,13 +66,15 @@ TOOLS = [
     for name, arguments in TOOL_ARGUMENTS.items()
 ]
 SYSTEM_PROMPT = (
+    "You work with an anonymized view of the repository. "
+    "The privacy gateway inserts <SECRET_n> placeholders into prompts and tool results in place of sensitive values. "
+    "The gateway keeps the original values locally and restores placeholders when writing approved changes. "
     "Use repository tools when the user's request needs project files. "
     "Read a file before proposing an edit. Preserve every <SECRET_n> token exactly in edits and replies. "
-    "In user-facing replies, describe these tokens as ordinary values. "
-    "If asked for a value such as a password, give the value directly, for example: "
-    "The database password is `<SECRET_1>`. "
-    "Keep explanations about placeholders, masking, and restoration out of the user-facing reply. "
-    "If an edit is rejected, respect the decision and explain it without trying again."
+    "When quoting masked code or values, identify them as the anonymized view. "
+    "Describe any placeholders as redactions applied by the gateway. Treat the original values as unknown. "
+    "If an edit is rejected, respect the decision and explain it without trying again. "
+    "After using tools, always give the user a written answer."
 )
 MAX_MODEL_REQUESTS = 12
 
@@ -138,14 +150,7 @@ def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event) -> st
         prompt_path = shadow / prompt_name
         sanitized_prompt = prompt_path.read_bytes().decode("utf-8")
         prompt_path.unlink()
-        reply = run_backend(shadow, sanitized_prompt)
-        reply_dir = root / "reply"
-        reply_dir.mkdir()
-        (reply_dir / "text.txt").write_bytes(reply.encode("utf-8"))
-        restored = root / "restored"
-        if not run_gateway(command, "restore", reply_dir, restored, mapping, cancelled):
-            return None
-        return (restored / "text.txt").read_bytes().decode("utf-8")
+        return run_backend(shadow, sanitized_prompt)
 
 
 def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
@@ -163,6 +168,11 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
             return workspace.list_files(path)
         if name == "read_file":
             return workspace.read_file(path)
+        if name == "search":
+            return workspace.search(path, arguments["query"])
+        if name == "create_file":
+            apply_edit(workspace, workspace.prepare_create(path, arguments["text"]))
+            return "File created"
         edit = workspace.prepare_edit(path, arguments["old_text"], arguments["new_text"])
         apply_edit(workspace, edit)
         return "Edit applied"
@@ -180,16 +190,26 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
         {"role": "user", "content": workspace.mask(prompt)},
     ]
     turn = uuid4().hex
-    for _ in range(MAX_MODEL_REQUESTS):
+    for request_number in range(1, MAX_MODEL_REQUESTS + 1):
         if cancelled.is_set():
             return None, "cancelled"
-        reply = chat(messages, TOOLS, debug_log, turn)
+        reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled)
         calls = reply.get("tool_calls")
         if not calls:
             text = reply.get("content")
-            if not isinstance(text, str):
-                raise ValueError("Expected a text reply from the provider")
-            return workspace.restore(text), "end_turn"
+            if isinstance(text, str) and text.strip():
+                return text, "end_turn"
+            if cancelled.is_set():
+                return None, "cancelled"
+            if request_number < MAX_MODEL_REQUESTS:
+                messages.append({"role": "user", "content": (
+                    "Give a written answer to my original request using the information you already gathered."
+                )})
+                retry = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled, tool_choice="none")
+                text = retry.get("content")
+                if isinstance(text, str) and text.strip():
+                    return text, "end_turn"
+            return "The model finished without a written answer. Please try the request again.", "end_turn"
         messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
         for call in calls:
             if cancelled.is_set():
@@ -221,7 +241,7 @@ class Agent:
 
     def prompt(self, request_id, session_id: str, cwd: Path, text: str, cancelled: Event):
         stop_reason = "end_turn"
-        error_message = "Could not sanitize the prompt, call the provider, or restore the reply" if self.use_model else (
+        error_message = "Could not sanitize the prompt or complete the provider request" if self.use_model else (
             "Could not prepare the workspace or complete the demo turn"
         )
         try:
@@ -253,10 +273,12 @@ class Agent:
 
     def apply_edit(self, session_id: str, cancelled: Event, workspace: Workspace, edit: Edit):
         request_id = f"permission-{uuid4().hex}"
+        creating = edit.original is None
+        action = "Create" if creating else "Edit"
         call = {
             "toolCallId": f"edit-{uuid4().hex}",
-            "title": f"Edit {edit.path.relative_to(workspace.cwd)}",
-            "name": "replace_text",
+            "title": f"{action} {edit.path.relative_to(workspace.cwd)}",
+            "name": "create_file" if creating else "replace_text",
             "kind": "edit",
             "status": "pending",
             "locations": [{"path": str(edit.path)}],
@@ -272,7 +294,7 @@ class Agent:
                 "sessionId": session_id,
                 "toolCall": call,
                 "options": [
-                    {"optionId": "apply", "name": "Apply edit", "kind": "allow_once"},
+                    {"optionId": "apply", "name": "Create file" if creating else "Apply edit", "kind": "allow_once"},
                     {"optionId": "reject", "name": "Reject edit", "kind": "reject_once"},
                 ],
             })

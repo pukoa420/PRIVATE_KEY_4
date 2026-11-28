@@ -169,7 +169,7 @@ LLM behind it; the hackathon key only serves Mellum2. Show it live in the demo.
 
 #### Run the ACP agent in Air
 
-Add this entry under `agent_servers` in `~/.jetbrains/acp.json` and select **Mellum Privacy Gateway**
+Add this entry under `agent_servers` in `~/.jetbrains/acp.json` and select **🛡️ Mellum Privacy Gateway**
 in Air. Use the absolute paths to Python and the script on your machine. Air launches the agent and
 exchanges ACP messages with it over stdin and stdout.
 [JetBrains Air setup guide](https://www.jetbrains.com/help/air/air-in-ides-manage-agents.html#add-a-custom-acp-agent)
@@ -177,7 +177,7 @@ exchanges ACP messages with it over stdin and stdout.
 ```json
 {
   "agent_servers": {
-    "Mellum Privacy Gateway": {
+    "🛡️ Mellum Privacy Gateway": {
       "command": "/usr/bin/python3",
       "args": ["/absolute/path/to/PRIVATE_KEY_4/acp/agent.py"],
       "use_idea_mcp": false,
@@ -189,18 +189,22 @@ exchanges ACP messages with it over stdin and stdout.
 
 The agent reads provider settings from the repository's `.env` and gives exported environment
 variables precedence. `GROQ_KEY` or `GROQ_API_KEY` selects Groq with `openai/gpt-oss-20b` by default.
+The default Groq setup asks for one tool call at a time. A tool-output parse error retries once with
+the same model at a lower temperature.
 Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatible provider, set
 `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` if the provider requires a key.
 `OPENAI_BASE_URL` accepts a base URL such as `https://api.openai.com/v1` or a full `/chat/completions` URL.
 
 Send `Repeat this line exactly: password = "ACP_demo_value_758!"` in Air. The ACP agent sanitizes the
-prompt, sends the masked text directly to the configured provider, and restores the reply before
-returning it to Air over ACP.
+prompt and sends the masked text directly to the configured provider. The Air reply keeps placeholders
+such as `<SECRET_1>` visible.
 
-For a project task, the model can list a directory, read a UTF-8 file, or propose a text replacement
-in an existing file. The agent sanitizes each requested file on demand. When the model proposes an
-edit, the agent sanitizes the current file, checks the replacement, and shows the restored diff in
-Air. The agent writes after approval and checks that the original still matches the diff. Try asking
+For a project task, the model can list directories, read UTF-8 files, and search recursively for
+literal text. Search returns up to 20 masked matches with paths and line numbers. The model can also
+propose a new file in an existing directory or replace text in an existing file. When the model proposes an
+edit, the agent sanitizes the current file, checks the replacement, and shows a masked diff in Air.
+After approval, the agent checks that the file still matches the original and restores placeholders
+as it writes the edit. File creation checks that the path is still free. Try asking
 Air to explain `main.cpp` or to rename a function in that file.
 
 The agent keeps a single local placeholder map for the turn. Model-backed mode keeps no shadow repo
@@ -222,7 +226,9 @@ pass these arguments in `acp.json` with paths for your machine.
 To override the default gateway command, put `--gateway` last because it takes the rest of the
 arguments as its command. Start a fresh Air session and use `tail -f` on the log file after
 the first prompt. Each provider call records a `sanitized_request` and an `unrestored_response`,
-or a `provider_error` with the HTTP status and structured error code when available.
+or a `provider_error` with the model, HTTP status, and available diagnostic fields. For HTTP 400, the
+debug log includes the provider's error message and `failed_generation` when supplied. For a 429 the agent
+honors a numeric `Retry-After` up to 15 seconds once per model request. Longer delays are shown in Air.
 Tool calls and replies in the same turn share a turn ID. The log contains JSON bodies only. Keep it
 local since a missed secret could appear in the sanitized text.
 
@@ -230,7 +236,7 @@ local since a missed secret could appear in the sanitized text.
 
 Pass `--echo` to use the local echo demo. Each turn sanitizes the prompt and project together before
 passing the masked text and temporary workspace to `run_backend()`. The stub counts placeholders and
-echoes the prompt. The ACP agent restores the reply and cleans up the temporary workspace and map.
+echoes the masked prompt. The ACP agent cleans up the temporary workspace and map.
 
 The echo demo uses the same gateway by default and skips symlinks, `.git`, dotenv files, `.aws`,
 `.ssh`, and `__pycache__`. To change the detector, pass an alternative command with `--gateway`, for

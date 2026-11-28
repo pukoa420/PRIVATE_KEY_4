@@ -25,7 +25,8 @@ def excluded(name: str) -> bool:
 @dataclass(frozen=True)
 class Edit:
     path: Path
-    old: str
+    original: str | None
+    old: str | None
     new: str
 
 
@@ -111,6 +112,56 @@ class Workspace:
         path = self.resolve(self.restore(relative))
         return self.mask(self.read(path), path.name)
 
+    def search(self, relative: str, query: str) -> str:
+        if not query.strip() or len(query) > 256 or "\n" in query or "\r" in query:
+            raise ToolError("Search requires a single-line literal of up to 256 characters")
+        relative = self.restore(relative).rstrip("/") if relative else "."
+        directory = self.resolve(relative)
+        if not directory.is_dir():
+            raise ToolError("Search requires an existing repository directory")
+        raw_query = self.restore(query)
+        results = []
+        scanned = 0
+        for root, dirs, names in os.walk(directory):
+            dirs[:] = sorted(name for name in dirs if not excluded(name) and not (Path(root) / name).is_symlink())
+            for name in sorted(names):
+                path = Path(root) / name
+                if excluded(name) or path.is_symlink():
+                    continue
+                if scanned == 500:
+                    results.append("[Search limited to 500 files. Narrow the directory and retry.]")
+                    return "\n".join(results)
+                scanned += 1
+                try:
+                    original = self.read(path)
+                except (ToolError, OSError, UnicodeError):
+                    continue
+                if raw_query not in original:
+                    continue
+                masked = self.mask(original, path.name)
+                label = self.mask(path.relative_to(self.cwd).as_posix(), "paths.txt")
+                for number, line in enumerate(masked.split("\n"), 1):
+                    match = line.find(query)
+                    if match < 0:
+                        continue
+                    start = max(0, match - 40)
+                    end = start + 320
+                    snippet = ("…" if start else "") + line[start:end] + ("…" if end < len(line) else "")
+                    results.append(f"{label}:{number}: {snippet}")
+                    if len(results) == 20:
+                        return "\n".join([*results, "[Search limited to 20 matches]"])
+        return "\n".join(results) or "No matches"
+
+    def prepare_create(self, relative: str, text: str) -> Edit:
+        path = self.resolve(self.restore(relative))
+        if not path.parent.is_dir() or path.exists():
+            raise ToolError("File creation requires a new path in an existing directory")
+        if "\0" in text or len(text.encode("utf-8")) > MAX_FILE_BYTES:
+            raise ToolError("Only text files up to 128 KiB are supported")
+        if set(PLACEHOLDER.findall(text)) - self.mapping.keys():
+            raise ToolError("Use only placeholders from this turn")
+        return Edit(path, None, None, text)
+
     def prepare_edit(self, relative: str, old_text: str, new_text: str) -> Edit:
         path = self.resolve(self.restore(relative))
         original = self.read(path)
@@ -127,22 +178,31 @@ class Workspace:
         revised = masked[:start] + new_text + masked[end:]
         if splits_placeholder or Counter(PLACEHOLDER.findall(masked)) != Counter(PLACEHOLDER.findall(revised)):
             raise ToolError("Keep every placeholder in the edited text intact")
-        modified = self.restore(revised)
-        if modified == original:
+        if revised == masked:
             raise ToolError("The proposed edit makes no changes")
-        return Edit(path, original, modified)
+        return Edit(path, original, masked, revised)
 
     def apply(self, edit: Edit):
         path = self.resolve(edit.path.relative_to(self.cwd).as_posix())
-        if self.read(path) != edit.old:
+        creating = edit.original is None
+        if creating and path.exists():
+            raise ToolError("The file was created while the edit was awaiting approval")
+        if not creating and self.read(path) != edit.original:
             raise ToolError("The file changed while the edit was awaiting approval")
-        mode = S_IMODE(path.stat().st_mode)
+        modified = self.restore(edit.new)
+        mode = None if creating else S_IMODE(path.stat().st_mode)
         with NamedTemporaryFile(dir=path.parent, delete=False) as file:
             temporary = Path(file.name)
             try:
-                file.write(edit.new.encode("utf-8"))
+                file.write(modified.encode("utf-8"))
                 file.close()
-                temporary.chmod(mode)
-                os.replace(temporary, path)
+                if creating:
+                    try:
+                        os.link(temporary, path)
+                    except FileExistsError:
+                        raise ToolError("The file was created while the edit was awaiting approval") from None
+                else:
+                    temporary.chmod(mode)
+                    os.replace(temporary, path)
             finally:
                 temporary.unlink(missing_ok=True)
