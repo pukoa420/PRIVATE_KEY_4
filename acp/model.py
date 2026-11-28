@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 DEFAULT_UPSTREAM = "https://api.openai.com/v1"
 GROQ_UPSTREAM = "https://api.groq.com/openai/v1"
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = "openai/gpt-oss-120b"
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
@@ -121,7 +121,7 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
     retried_rate_limit = False
     while not cancelled.is_set():
         payload = {"model": model, "stream": False, "messages": messages, "tools": tools}
-        if urlsplit(url).hostname == "api.groq.com" and model == GROQ_MODEL:
+        if urlsplit(url).hostname == "api.groq.com" and model in {"openai/gpt-oss-20b", GROQ_MODEL}:
             payload["parallel_tool_calls"] = False
         if tool_choice is not None:
             payload["tool_choice"] = tool_choice

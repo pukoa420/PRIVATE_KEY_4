@@ -20,12 +20,19 @@ from uuid import uuid4
 if __package__:
     from .levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from .model import ProviderError, chat, configure_provider
-    from .workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
+    from .workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
     from levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from model import ProviderError, chat, configure_provider
-    from workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
+    from workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 
+ROOT = Path(__file__).resolve().parents[1]
+SUBMISSION = ROOT / "submission"
+DEFAULT_GATEWAY = SUBMISSION / "gateway" / "cli.py"
+DEFAULT_CONFIG = SUBMISSION / "configs" / "R2-BEST-combined.json"
+HISTORY_MAX_TURNS = 8
+HISTORY_MAX_CHARS = 24_000
+HISTORY_MESSAGE_MAX_CHARS = 4_000
 TEMP_PREFIX = "privacy-gateway-acp-"
 LEVEL_CONFIG_ID = "anonymization_level"
 LEVEL_COMMAND = "level"
@@ -38,6 +45,17 @@ class Session:
     level: str = DEFAULT_LEVEL
     # False until the user picks a level, so the first prompt asks for one.
     level_chosen: bool = False
+    history: list[dict[str, str]] = field(default_factory=list)
+
+    def remember_exchange(self, prompt: str, reply: str):
+        for role, text in (("user", prompt), ("assistant", reply)):
+            if len(text) > HISTORY_MESSAGE_MAX_CHARS:
+                suffix = "\n[Message truncated in history]"
+                text = text[:HISTORY_MESSAGE_MAX_CHARS - len(suffix)] + suffix
+            self.history.append({"role": role, "content": text})
+        while (len(self.history) > 2 * HISTORY_MAX_TURNS
+               or sum(len(message["content"]) for message in self.history) > HISTORY_MAX_CHARS):
+            del self.history[:2]
 
 
 def level_label(level: str) -> str:
@@ -131,7 +149,7 @@ SYSTEM_PROMPT = (
     "The privacy gateway inserts <SECRET_n> placeholders into prompts and tool results in place of sensitive values. "
     "The gateway keeps the original values locally and restores placeholders when writing approved changes. "
     "Use repository tools when the user's request needs project files. "
-    "Read a file before proposing an edit. Keep placeholder spelling intact. "
+    "Use earlier messages for context. Read the current file before proposing an edit. Keep placeholder spelling intact. "
     "When asked to copy a redacted value into another field, use the source placeholder as the replacement. "
     "When quoting masked code or values, identify them as the anonymized view. "
     "Describe any placeholders as redactions applied by the gateway. Treat the original values as unknown. "
@@ -182,7 +200,12 @@ def run_gateway(command: list[str], operation: str, src: Path, dst: Path, mappin
         return False
     args = [*command, operation, "--in", str(src), "--out", str(dst), "--map", str(mapping)]
     deadline = monotonic() + 300
-    with subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+    env = None
+    if command == default_gateway_command():
+        # Interactive reads must fail on a sanitizer error instead of using the scorer's verbatim fallback.
+        env = dict(os.environ, MELLUM_MODE="off", PGW_SUPERVISE="0", PGW_SAFE="0")
+    with subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL) as process:
         try:
             while not cancelled.is_set():
                 remaining = deadline - monotonic()
@@ -221,6 +244,9 @@ def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, on_ma
         prompt_path = shadow / prompt_name
         sanitized_prompt = prompt_path.read_bytes().decode("utf-8")
         prompt_path.unlink()
+        local = json.loads(mapping.read_text(encoding="utf-8"))
+        state = PlaceholderMap(reserved=set(PLACEHOLDER.findall(prompt)))
+        sanitized_prompt = state.translate(sanitized_prompt, local, {})
         if on_masked_prompt is not None:
             on_masked_prompt(sanitized_prompt)
         return run_backend(shadow, sanitized_prompt)
@@ -257,13 +283,18 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
 
 def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
                debug_log: Path | None, on_masked_prompt=None,
-               *, placeholders: PlaceholderMap | None = None) -> tuple[str | None, str]:
+               *, placeholders: PlaceholderMap | None = None,
+               history: list[dict[str, str]] | None = None) -> tuple[str | None, str]:
     workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled), placeholders)
     masked_prompt = workspace.mask(prompt, allow_references=True)
     if on_masked_prompt is not None:
         on_masked_prompt(masked_prompt)
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
+        *(
+            {"role": message["role"], "content": workspace.placeholders.translate(message["content"], {}, {})}
+            for message in history or ()
+        ),
         {"role": "user", "content": masked_prompt},
     ]
     turn = uuid4().hex
@@ -322,7 +353,11 @@ class Agent:
         self.lock = Lock()
 
     def command_for(self, session: Session) -> list[str]:
-        return gateway_command(session.level) if self.levels_enabled else self.gateway_command
+        if self.gateway_command is not None:
+            return self.gateway_command
+        if session.level == "high":
+            return default_gateway_command()
+        return gateway_command(session.level)
 
     def request_client(self, method: str, params: dict, cancelled: Event) -> dict | None:
         """Send a request to Air and wait for its reply; None when cancelled or the connection closed."""
@@ -418,10 +453,13 @@ class Agent:
 
     def prompt(self, request_id, session_id: str, session: Session, text: str, cancelled: Event):
         stop_reason = "end_turn"
+        masked_user_text = None
         error_message = "Could not sanitize the prompt or complete the provider request" if self.use_model else (
             "Could not prepare the workspace or complete the demo turn"
         )
-        def set_title(masked_prompt: str):
+        def on_masked_prompt(masked_prompt: str):
+            nonlocal masked_user_text
+            masked_user_text = masked_prompt
             with self.lock:
                 if session_id not in self.titled_sessions and not cancelled.is_set():
                     self.update_title(session_id, chat_title(masked_prompt))
@@ -440,11 +478,11 @@ class Agent:
             elif self.use_model:
                 edit_handler = partial(self.apply_edit, session_id, cancelled)
                 reply, stop_reason = model_turn(
-                    session.cwd, text, command, cancelled, edit_handler, self.debug_log, set_title,
-                    placeholders=session.placeholders,
+                    session.cwd, text, command, cancelled, edit_handler, self.debug_log, on_masked_prompt,
+                    placeholders=session.placeholders, history=session.history,
                 )
             else:
-                reply = run_turn(session.cwd, text, command, cancelled, set_title)
+                reply = run_turn(session.cwd, text, command, cancelled, on_masked_prompt)
         except ProviderError as error:
             error_message = str(error)
             reply = None
@@ -457,6 +495,8 @@ class Agent:
             elif reply is None:
                 send_error(request_id, -32603, error_message)
             else:
+                if self.use_model and masked_user_text is not None:
+                    session.remember_exchange(masked_user_text, reply)
                 send(method="session/update", params={
                     "sessionId": session_id,
                     "update": {
@@ -660,6 +700,10 @@ class Agent:
             workers = [worker for _, worker in self.turns.values()]
         for worker in workers:
             worker.join()
+
+
+def default_gateway_command() -> list[str]:
+    return [sys.executable, str(DEFAULT_GATEWAY), "--config", str(DEFAULT_CONFIG)]
 
 
 def main():

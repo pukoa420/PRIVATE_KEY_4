@@ -3,8 +3,8 @@
     python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json
     python acp/levels.py restore --in DIR --out DIR --map mapping.json
 
-High runs the starter `regex` detector unchanged. Medium and Low run subsets of its rules, so they
-mask fewer values. The gateway contract (same paths, inline masking, restore) is the starter's.
+The ACP agent routes High to the submission gateway. This standalone CLI uses the starter regex
+for High and subsets of its rules for Medium and Low.
 """
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ class Level:
 
 # Display order in Air: strongest first, so the default sits at the top.
 LEVELS = {
-    "high": Level("High", "Default. Masks known token formats, private keys, credentials in URLs and values "
-                          "assigned to any secret-like keyword (password, pass, pwd, auth, token, secret, salt, nonce…)."),
+    "high": Level("High", "Default. Uses the offline submission rules to mask credentials, private infrastructure "
+                          "and personal data."),
     "medium": Level("Medium", "Masks known token formats, private keys, credentials in URLs and values assigned to "
                               "strong keywords (password, secret, token, API key, client secret, access or private key, "
                               "credential). Weak keywords such as pass, pwd, auth, salt and nonce are not masked."),
