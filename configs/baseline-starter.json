@@ -1,0 +1,13 @@
+{
+ "name": "baseline-starter",
+ "family": "D",
+ "description": "starter/gateway.py --detector regex, ported to components (same regexes and filters)",
+ "pipeline": [
+  {"use": "known_tokens"},
+  {"use": "keyword_assign"},
+  {"use": "url_credentials"},
+  {"use": "pem_body"},
+  {"use": "dedupe"}
+ ],
+ "threshold": 0.5
+}
