@@ -264,6 +264,25 @@ The echo demo uses the same gateway by default and skips symlinks, `.git`, doten
 `.ssh`, and `__pycache__`. To change the detector, pass an alternative command with `--gateway`, for
 example `python3 acp/agent.py --echo --gateway python3 starter/gateway.py --detector regex`.
 
+#### Privacy status on the Raspberry Pi
+
+Start the laptop's loopback status service with `python -B acp/privacy_status.py`. Add
+`--status-project "secretcondom=ABSOLUTE_WORKSPACE_PATH"` to the Air agent's arguments for the
+workspace the Pi should report. Use one distinct ID per workspace. The default snapshot directory
+is `~/.secretcondom/status`. Pass the same directory as `--status-dir` on the agent and
+`--directory` on the service to choose a different location.
+
+The service reads the latest aggregate observations at `GET /status?project=secretcondom`.
+Counts describe successful replacements in the observed session or files. Re-reading the same
+file replaces its observation, and placeholder references in prompts add no new occurrences.
+Only aggregate counts, category labels, scope, and timestamps cross the status endpoint.
+
+Connect the Pi using the configured SSH alias.
+
+```powershell
+ssh.exe -NT -o ExitOnForwardFailure=yes -R 127.0.0.1:8765:127.0.0.1:8765 raspberrypi5
+```
+
 ## Quick start
 
 Python 3.9+ and the standard library are enough (with PyYAML and `node` installed the scorer also checks

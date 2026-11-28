@@ -20,10 +20,12 @@ from uuid import uuid4
 if __package__:
     from .levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from .model import ProviderError, chat, configure_provider
+    from .privacy_status import DEFAULT_DIRECTORY, SessionStatus, project_workspaces
     from .workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
     from levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from model import ProviderError, chat, configure_provider
+    from privacy_status import DEFAULT_DIRECTORY, SessionStatus, project_workspaces
     from workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +48,7 @@ class Session:
     # False until the user picks a level, so the first prompt asks for one.
     level_chosen: bool = False
     history: list[dict[str, str]] = field(default_factory=list)
+    status: SessionStatus | None = None
 
     def remember_exchange(self, prompt: str, reply: str):
         for role, text in (("user", prompt), ("assistant", reply)):
@@ -224,7 +227,8 @@ def run_gateway(command: list[str], operation: str, src: Path, dst: Path, mappin
                 process.kill()
 
 
-def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, on_masked_prompt=None) -> str | None:
+def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, on_masked_prompt=None,
+             *, status: SessionStatus | None = None) -> str | None:
     with TemporaryDirectory(prefix=TEMP_PREFIX) as tmp:
         root = Path(tmp).resolve()
         source = root / "source"
@@ -240,13 +244,18 @@ def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, on_ma
         mapping = root / "mapping.json"
         if not run_gateway(command, "sanitize", source, shadow, mapping, cancelled):
             return None
-        shutil.rmtree(source)
         prompt_path = shadow / prompt_name
         sanitized_prompt = prompt_path.read_bytes().decode("utf-8")
-        prompt_path.unlink()
         local = json.loads(mapping.read_text(encoding="utf-8"))
         state = PlaceholderMap(reserved=set(PLACEHOLDER.findall(prompt)))
         sanitized_prompt = state.translate(sanitized_prompt, local, {})
+        if status is not None:
+            try:
+                status.observe_workspace(source, shadow, prompt_name, local)
+            except OSError:
+                print("Could not read the sanitized workspace for privacy status.", file=sys.stderr)
+        shutil.rmtree(source)
+        prompt_path.unlink()
         if on_masked_prompt is not None:
             on_masked_prompt(sanitized_prompt)
         return run_backend(shadow, sanitized_prompt)
@@ -284,8 +293,10 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
 def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
                debug_log: Path | None, on_masked_prompt=None,
                *, placeholders: PlaceholderMap | None = None,
-               history: list[dict[str, str]] | None = None) -> tuple[str | None, str]:
-    workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled), placeholders)
+               history: list[dict[str, str]] | None = None,
+               status: SessionStatus | None = None) -> tuple[str | None, str]:
+    workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled),
+                          placeholders, status=status)
     masked_prompt = workspace.mask(prompt, allow_references=True)
     if on_masked_prompt is not None:
         on_masked_prompt(masked_prompt)
@@ -337,12 +348,15 @@ def send_error(request_id, code: int, message: str):
 
 class Agent:
     def __init__(self, gateway_command: list[str] | None = None, use_model: bool = False,
-                 debug_log: Path | None = None):
+                 debug_log: Path | None = None, *, status_dir: Path = DEFAULT_DIRECTORY,
+                 status_projects: dict[Path, str] | None = None):
         # A custom gateway command has no levels; without one, each session picks a level.
         self.gateway_command = gateway_command
         self.levels_enabled = gateway_command is None
         self.use_model = use_model
         self.debug_log = debug_log
+        self.status_dir = status_dir
+        self.status_projects = status_projects or {}
         self.initialized = False
         self.can_elicit_form = False
         self.sessions: dict[str, Session] = {}
@@ -479,10 +493,10 @@ class Agent:
                 edit_handler = partial(self.apply_edit, session_id, cancelled)
                 reply, stop_reason = model_turn(
                     session.cwd, text, command, cancelled, edit_handler, self.debug_log, on_masked_prompt,
-                    placeholders=session.placeholders, history=session.history,
+                    placeholders=session.placeholders, history=session.history, status=session.status,
                 )
             else:
-                reply = run_turn(session.cwd, text, command, cancelled, on_masked_prompt)
+                reply = run_turn(session.cwd, text, command, cancelled, on_masked_prompt, status=session.status)
         except ProviderError as error:
             error_message = str(error)
             reply = None
@@ -599,7 +613,10 @@ class Agent:
             send_error(request_id, -32602, "cwd must be an existing absolute directory")
             return
         session_id = uuid4().hex
-        session = Session(Path(cwd).resolve())
+        workspace = Path(cwd).resolve()
+        project = self.status_projects.get(workspace)
+        status = SessionStatus(self.status_dir, project) if project is not None else None
+        session = Session(workspace, status=status)
         self.sessions[session_id] = session
         result = {"sessionId": session_id}
         if self.levels_enabled:
@@ -710,6 +727,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--echo", action="store_true", help="run the offline workspace echo demo")
     parser.add_argument("--debug-log", type=Path, help="append provider request and response JSON to a local file")
+    parser.add_argument("--status-dir", type=Path, default=DEFAULT_DIRECTORY, help="directory for aggregate snapshots")
+    parser.add_argument("--status-project", action="append", default=[], metavar="PROJECT=WORKSPACE",
+                        help="publish status for an explicitly bound workspace; may be repeated")
     parser.add_argument(
         "--gateway", nargs=argparse.REMAINDER, metavar="COMMAND",
         help="use a custom gateway command, supplied last",
@@ -717,6 +737,10 @@ def main():
     args = parser.parse_args()
     if args.gateway == []:
         parser.error("--gateway requires a command")
+    try:
+        projects = project_workspaces(args.status_project)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     use_model = not args.echo
     if use_model:
         try:
@@ -724,7 +748,8 @@ def main():
         except (OSError, ValueError) as error:
             sys.exit(str(error))
     debug_log = args.debug_log.expanduser() if args.debug_log is not None else None
-    Agent(args.gateway, use_model=use_model, debug_log=debug_log).serve()
+    Agent(args.gateway, use_model=use_model, debug_log=debug_log,
+          status_dir=args.status_dir.expanduser().resolve(), status_projects=projects).serve()
 
 
 if __name__ == "__main__":

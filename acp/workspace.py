@@ -56,19 +56,21 @@ class PlaceholderMap:
 
 
 class Workspace:
-    def __init__(self, cwd: Path, sanitize, placeholders: PlaceholderMap | None = None):
+    def __init__(self, cwd: Path, sanitize, placeholders: PlaceholderMap | None = None, *, status=None):
         self.cwd = cwd
         self.sanitize = sanitize
         self.placeholders = placeholders if placeholders is not None else PlaceholderMap()
+        self.status = status
 
     def restore(self, text: str) -> str:
         return PLACEHOLDER.sub(lambda match: self.placeholders.mapping.get(match[0], match[0]), text)
 
-    def mask(self, text: str, filename: str = "prompt.txt", *, allow_references: bool = False) -> str:
+    def mask(self, text: str, filename: str = "prompt.txt", *, allow_references: bool = False,
+             source_path: Path | None = None) -> str:
         state = self.placeholders
+        original = text
         references = {}
         if allow_references:
-            original = text
             index = 0
 
             def protect(match):
@@ -114,7 +116,12 @@ class Workspace:
         if any(masked.count(marker) != 1 for marker in references):
             raise ToolError("The gateway could not preserve a placeholder reference")
 
-        return state.translate(masked, local, references)
+        result = state.translate(masked, local, references)
+        if self.status is not None and (allow_references or source_path is not None):
+            relative = source_path.relative_to(self.cwd).as_posix() if source_path is not None else None
+            self.status.observe(original, result, state.mapping, relative=relative,
+                                references=references.values(), gateway_mapping=local, aliases=state.tokens)
+        return result
 
     def resolve(self, relative: str) -> Path:
         path = self.cwd
@@ -153,7 +160,7 @@ class Workspace:
 
     def read_file(self, relative: str) -> str:
         path = self.resolve(self.restore(relative))
-        return self.mask(self.read(path), path.name)
+        return self.mask(self.read(path), path.name, source_path=path)
 
     def search(self, relative: str, query: str) -> str:
         if not query.strip() or len(query) > 256 or "\n" in query or "\r" in query:
@@ -181,7 +188,7 @@ class Workspace:
                     continue
                 if raw_query not in original:
                     continue
-                masked = self.mask(original, path.name)
+                masked = self.mask(original, path.name, source_path=path)
                 label = self.mask(path.relative_to(self.cwd).as_posix(), "paths.txt")
                 for number, line in enumerate(masked.split("\n"), 1):
                     match = line.find(query)
@@ -208,7 +215,7 @@ class Workspace:
     def prepare_edit(self, relative: str, old_text: str, new_text: str) -> Edit:
         path = self.resolve(self.restore(relative))
         original = self.read(path)
-        masked = self.mask(original, path.name)
+        masked = self.mask(original, path.name, source_path=path)
         start = masked.find(old_text)
         if not old_text or start == -1 or masked.find(old_text, start + 1) != -1:
             raise ToolError("old_text must match exactly once in the latest sanitized file")
