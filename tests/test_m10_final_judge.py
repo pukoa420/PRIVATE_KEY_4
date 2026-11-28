@@ -141,5 +141,43 @@ class Verdicts(unittest.TestCase):
         self.assertFalse(any("Hq7vLp2eWa4ZkT9u" in p for p in client.prompts))
 
 
+class SkipNoop(unittest.TestCase):
+    """Questions whose answer cannot change the output are not sent."""
+
+    def test_masked_value_at_or_above_unmask_max_not_asked(self):
+        client = FakeClient({"Hq7vLp2eWa4ZkT9u": "KEEP", "Rt5uNm8cHs3yB": "REPLACE", "Pd9wKf6gJt1qZ": "REPLACE"})
+        ctx, cands = _ctx(client)
+        m10.mellum_final_judge(ctx, cands, {"unmask_max": 0.8})      # Hq7v... is masked with score 0.8
+        asked = "".join(client.prompts)
+        self.assertNotIn("Hq7vLp2eWa4ZkT9u", asked)
+        self.assertIn("Rt5uNm8cHs3yB", asked)                          # unmasked: REPLACE can add a mask
+        self.assertIn("Pd9wKf6gJt1qZ", asked)
+        self.assertEqual({c.value for c in select(cands, 0.7)}, {"Hq7vLp2eWa4ZkT9u", "Rt5uNm8cHs3yB",
+                                                               "AKIAQWERTYUIOPASDFGH", "Pd9wKf6gJt1qZ"})
+
+    def test_same_output_as_asking_everything(self):
+        table = {"Hq7vLp2eWa4ZkT9u": "KEEP", "Rt5uNm8cHs3yB": "REPLACE", "Pd9wKf6gJt1qZ": "KEEP"}
+        ctx1, c1 = _ctx(FakeClient(table))
+        m10.mellum_final_judge(ctx1, c1, {"unmask_max": 0.8})
+        ctx2, c2 = _ctx(FakeClient(table))
+        m10.mellum_final_judge(ctx2, c2, {"unmask_max": 0.8, "no_verdict": "mask"})   # asks everything
+        self.assertEqual({c.value for c in select(c1, 0.7)}, {c.value for c in select(c2, 0.7)})
+
+    def test_mask_mode_still_asks_everything(self):
+        client = FakeClient({})
+        ctx, cands = _ctx(client)
+        m10.mellum_final_judge(ctx, cands, {"unmask_max": 0.8, "no_verdict": "mask"})
+        self.assertIn("Hq7vLp2eWa4ZkT9u", "".join(client.prompts))
+
+    def test_can_mask_off_skips_unmasked_values(self):
+        client = FakeClient({})
+        ctx, cands = _ctx(client)
+        m10.mellum_final_judge(ctx, cands, {"can_mask": False})
+        asked = "".join(client.prompts)
+        self.assertIn("Hq7vLp2eWa4ZkT9u", asked)                       # masked, 0.8 < 0.9: KEEP can unmask
+        self.assertNotIn("Rt5uNm8cHs3yB", asked)
+        self.assertNotIn("Pd9wKf6gJt1qZ", asked)
+
+
 if __name__ == "__main__":
     unittest.main()
