@@ -435,7 +435,7 @@ def fp_reasons(ctx, c, first_only: bool = False, active=None) -> list:
         return out
     # --- variable names / error codes / class names (keyword values: only clear code shapes; never the
     #     password of a URL; passphrases like word-word-word12 stay secrets)
-    if "url_credentials" not in srcs and identifier_like(v) and (generic or code_shape(v)) and hit("identifier"):
+    if "url_credentials" not in srcs and identifier_like(v) and (generic or code_shape(v))             and not (key and CRED_KEY.search(key) and DOTTED_PHRASE.fullmatch(v)) and hit("identifier"):
         return out
     # --- sequential / repeated runs (Meli et al. pattern filter, scaled by length)
     if seq_repeat(v) and hit("seq_repeat"):
@@ -463,6 +463,11 @@ def _internal_host(text: str, s: int, e: int, ls: int, le: int) -> bool:
         return False
     return any(lab in INTERNAL_LABELS or any(w in lab for w in INTERNAL_WORDS) for lab in labels) \
         or any(re.search(r"[a-z]-?\d{1,3}$", lab) for lab in labels[:-1])
+
+
+# word.word.word passphrases (3+ lowercase parts, optional trailing digits): under a credential key these are
+# human passwords, not attribute paths (code paths under a password key are rare and usually have a dot-call)
+DOTTED_PHRASE = re.compile(r"[a-zà-ÿ]{2,}(?:\.[a-zà-ÿ]{2,}){2,}\d{0,4}")
 
 
 def code_shape(v: str) -> bool:
