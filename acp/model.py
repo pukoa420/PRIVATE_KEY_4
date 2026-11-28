@@ -3,16 +3,36 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shlex
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
-from uuid import uuid4
 
 DEFAULT_UPSTREAM = "https://api.openai.com/v1"
 GROQ_UPSTREAM = "https://api.groq.com/openai/v1"
 GROQ_MODEL = "openai/gpt-oss-20b"
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+
+
+class ProviderError(RuntimeError):
+    pass
+
+
+def provider_error_details(error: HTTPError) -> dict:
+    details = {"status": error.code}
+    try:
+        payload = json.loads(error.read(16384))
+    except (OSError, ValueError):
+        return details
+    info = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(info, dict):
+        for field in ("code", "type"):
+            value = info.get(field)
+            if isinstance(value, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,63}", value):
+                details[field] = value
+    return details
 
 
 def load_provider_env():
@@ -66,28 +86,34 @@ def write_debug_log(path: Path, turn: str, stage: str, payload: dict):
         log.write(line)
 
 
-def answer(prompt: str, debug_log: Path | None = None) -> str:
+def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: str) -> dict:
     url = upstream_url()
     headers = {"Content-Type": "application/json", "User-Agent": "MellumPrivacyGateway/0.1"}
     if key := upstream_key(url):
         headers["Authorization"] = f"Bearer {key}"
     payload = {
         "model": upstream_model(url),
-        "messages": [{"role": "user", "content": prompt}],
+        "messages": messages,
+        "tools": tools,
         "stream": False,
     }
     request = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
     if debug_log is not None:
-        turn = uuid4().hex
         write_debug_log(debug_log, turn, "sanitized_request", payload)
-    with urlopen(request, timeout=60) as response:
-        result = json.load(response)
+    try:
+        with urlopen(request, timeout=60) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        with error:
+            details = provider_error_details(error)
+        if debug_log is not None:
+            write_debug_log(debug_log, turn, "provider_error", details)
+        code = details.get("code") or details.get("type")
+        suffix = f" ({code})" if code else ""
+        raise ProviderError(f"The model provider returned HTTP {error.code}{suffix}") from None
     if debug_log is not None:
         write_debug_log(debug_log, turn, "unrestored_response", result)
-    text = result["choices"][0]["message"]["content"]
-    if not isinstance(text, str):
-        raise ValueError("Expected a text reply from the provider")
-    return text
+    return result["choices"][0]["message"]
 
 
 def configure_provider():

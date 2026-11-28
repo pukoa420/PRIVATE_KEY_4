@@ -8,25 +8,63 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import Future, TimeoutError
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event, Lock, Thread
 from time import monotonic
-from urllib.error import HTTPError
 from uuid import uuid4
 
 if __package__:
-    from .model import answer, configure_provider
+    from .model import ProviderError, chat, configure_provider
+    from .workspace import Edit, ToolError, Workspace, excluded
 else:
-    from model import answer, configure_provider
+    from model import ProviderError, chat, configure_provider
+    from workspace import Edit, ToolError, Workspace, excluded
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GATEWAY = ROOT / "starter" / "gateway.py"
 TEMP_PREFIX = "privacy-gateway-acp-"
 
 
-def excluded(name: str) -> bool:
-    return name in {".git", ".env", ".aws", ".ssh", "__pycache__"} or name.startswith(".env.")
+TOOL_ARGUMENTS = {
+    "list_files": {"path": "Repository-relative directory path, or . for the project root"},
+    "read_file": {"path": "Repository-relative path to an existing UTF-8 text file"},
+    "replace_text": {
+        "path": "Repository-relative path to the text file",
+        "old_text": "Exact text copied from read_file, matching once in the file",
+        "new_text": "Replacement text. Preserve any <SECRET_n> placeholders from old_text verbatim",
+    },
+}
+TOOL_DESCRIPTIONS = {
+    "list_files": "List the files and subdirectories in a repository directory",
+    "read_file": "Read a sanitized copy of a repository file",
+    "replace_text": "Propose a replacement in a previously read file and request user approval to write it",
+}
+TOOLS = [
+    {"type": "function", "function": {
+        "name": name,
+        "description": TOOL_DESCRIPTIONS[name],
+        "parameters": {
+            "type": "object",
+            "properties": {key: {"type": "string", "description": value} for key, value in arguments.items()},
+            "required": list(arguments),
+            "additionalProperties": False,
+        },
+    }}
+    for name, arguments in TOOL_ARGUMENTS.items()
+]
+SYSTEM_PROMPT = (
+    "Use repository tools when the user's request needs project files. "
+    "Read a file before proposing an edit. Preserve every <SECRET_n> token exactly in edits and replies. "
+    "In user-facing replies, describe these tokens as ordinary values. "
+    "If asked for a value such as a password, give the value directly, for example: "
+    "The database password is `<SECRET_1>`. "
+    "Keep explanations about placeholders, masking, and restoration out of the user-facing reply. "
+    "If an edit is rejected, respect the decision and explain it without trying again."
+)
+MAX_MODEL_REQUESTS = 12
 
 
 def run_backend(shadow: Path, prompt: str) -> str:
@@ -110,26 +148,55 @@ def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event) -> st
         return (restored / "text.txt").read_bytes().decode("utf-8")
 
 
-def model_turn(prompt: str, command: list[str], cancelled: Event, debug_log: Path | None = None) -> str | None:
-    with TemporaryDirectory(prefix=TEMP_PREFIX) as tmp:
-        root = Path(tmp)
-        source = root / "source"
-        sanitized = root / "sanitized"
-        mapping = root / "mapping.json"
-        source.mkdir()
-        (source / "prompt.txt").write_bytes(prompt.encode("utf-8"))
-        if not run_gateway(command, "sanitize", source, sanitized, mapping, cancelled):
-            return None
+def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
+    try:
+        function = call["function"]
+        name = function["name"]
+        fields = TOOL_ARGUMENTS.get(name)
+        arguments = json.loads(function["arguments"])
+        if fields is None or not isinstance(arguments, dict) or arguments.keys() != fields.keys() or any(
+            not isinstance(value, str) for value in arguments.values()
+        ):
+            raise ToolError("Unknown tool or invalid arguments")
+        path = arguments["path"]
+        if name == "list_files":
+            return workspace.list_files(path)
+        if name == "read_file":
+            return workspace.read_file(path)
+        edit = workspace.prepare_edit(path, arguments["old_text"], arguments["new_text"])
+        apply_edit(workspace, edit)
+        return "Edit applied"
+    except ToolError as error:
+        return f"Tool failed: {error}"
+    except (KeyError, OSError, ValueError, TypeError, subprocess.SubprocessError):
+        return "Tool failed: could not process the requested repository item"
 
-        masked_prompt = (sanitized / "prompt.txt").read_bytes().decode("utf-8")
-        reply = answer(masked_prompt, debug_log)
-        reply_dir = root / "reply"
-        reply_dir.mkdir()
-        (reply_dir / "text.txt").write_bytes(reply.encode("utf-8"))
-        restored = root / "restored"
-        if not run_gateway(command, "restore", reply_dir, restored, mapping, cancelled):
-            return None
-        return (restored / "text.txt").read_bytes().decode("utf-8")
+
+def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
+               debug_log: Path | None) -> tuple[str | None, str]:
+    workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled))
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": workspace.mask(prompt)},
+    ]
+    turn = uuid4().hex
+    for _ in range(MAX_MODEL_REQUESTS):
+        if cancelled.is_set():
+            return None, "cancelled"
+        reply = chat(messages, TOOLS, debug_log, turn)
+        calls = reply.get("tool_calls")
+        if not calls:
+            text = reply.get("content")
+            if not isinstance(text, str):
+                raise ValueError("Expected a text reply from the provider")
+            return workspace.restore(text), "end_turn"
+        messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
+        for call in calls:
+            if cancelled.is_set():
+                return None, "cancelled"
+            result = run_tool(workspace, call, apply_edit)
+            messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+    return "The turn reached its tool request limit.", "max_turn_requests"
 
 
 def send(**message):
@@ -148,19 +215,23 @@ class Agent:
         self.initialized = False
         self.sessions: dict[str, Path] = {}
         self.turns: dict[str, tuple[Event, Thread]] = {}
+        self.permissions: dict[str, Future] = {}
+        self.closed = False
         self.lock = Lock()
 
     def prompt(self, request_id, session_id: str, cwd: Path, text: str, cancelled: Event):
+        stop_reason = "end_turn"
         error_message = "Could not sanitize the prompt, call the provider, or restore the reply" if self.use_model else (
             "Could not prepare the workspace or complete the demo turn"
         )
         try:
             if self.use_model:
-                reply = model_turn(text, self.gateway_command, cancelled, self.debug_log)
+                edit_handler = partial(self.apply_edit, session_id, cancelled)
+                reply, stop_reason = model_turn(cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log)
             else:
                 reply = run_turn(cwd, text, self.gateway_command, cancelled)
-        except HTTPError as error:
-            error_message = f"The model provider returned HTTP {error.code}"
+        except ProviderError as error:
+            error_message = str(error)
             reply = None
         except Exception:
             reply = None
@@ -178,13 +249,68 @@ class Agent:
                         "content": {"type": "text", "text": reply},
                     },
                 })
-                send(id=request_id, result={"stopReason": "end_turn"})
+                send(id=request_id, result={"stopReason": stop_reason})
+
+    def apply_edit(self, session_id: str, cancelled: Event, workspace: Workspace, edit: Edit):
+        request_id = f"permission-{uuid4().hex}"
+        call = {
+            "toolCallId": f"edit-{uuid4().hex}",
+            "title": f"Edit {edit.path.relative_to(workspace.cwd)}",
+            "name": "replace_text",
+            "kind": "edit",
+            "status": "pending",
+            "locations": [{"path": str(edit.path)}],
+            "content": [{"type": "diff", "path": str(edit.path), "oldText": edit.old, "newText": edit.new}],
+        }
+        decision = Future()
+        with self.lock:
+            if self.closed or cancelled.is_set():
+                raise ToolError("Edit cancelled")
+            self.permissions[request_id] = decision
+            send(method="session/update", params={"sessionId": session_id, "update": {"sessionUpdate": "tool_call", **call}})
+            send(id=request_id, method="session/request_permission", params={
+                "sessionId": session_id,
+                "toolCall": call,
+                "options": [
+                    {"optionId": "apply", "name": "Apply edit", "kind": "allow_once"},
+                    {"optionId": "reject", "name": "Reject edit", "kind": "reject_once"},
+                ],
+            })
+        status = "failed"
+        try:
+            while not cancelled.is_set():
+                try:
+                    approved = decision.result(timeout=0.1)
+                    break
+                except TimeoutError:
+                    continue
+            else:
+                raise ToolError("Edit cancelled")
+            with self.lock:
+                if not approved or self.closed or cancelled.is_set():
+                    raise ToolError("Edit was not approved")
+                workspace.apply(edit)
+                status = "completed"
+        finally:
+            with self.lock:
+                del self.permissions[request_id]
+                send(method="session/update", params={"sessionId": session_id, "update": {
+                    "sessionUpdate": "tool_call_update", "toolCallId": call["toolCallId"], "status": status,
+                }})
 
     def dispatch(self, message):
         if not isinstance(message, dict) or message.get("jsonrpc") != "2.0":
             send_error(None, -32600, "Invalid request")
             return
         method = message.get("method")
+        if method is None and isinstance(message.get("id"), str):
+            decision = self.permissions.get(message["id"])
+            if decision is not None and not decision.done():
+                result = message.get("result")
+                outcome = result.get("outcome") if isinstance(result, dict) else None
+                decision.set_result(isinstance(outcome, dict) and outcome.get("outcome") == "selected"
+                                    and outcome.get("optionId") == "apply")
+            return
         params = message.get("params", {})
         if "id" not in message:
             if method == "session/cancel" and isinstance(params, dict):
@@ -252,6 +378,10 @@ class Agent:
                     continue
                 self.dispatch(message)
         with self.lock:
+            self.closed = True
+            for decision in self.permissions.values():
+                if not decision.done():
+                    decision.set_result(False)
             workers = [worker for _, worker in self.turns.values()]
         for worker in workers:
             worker.join()

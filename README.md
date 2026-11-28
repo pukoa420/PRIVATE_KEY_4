@@ -196,8 +196,16 @@ Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatibl
 Send `Repeat this line exactly: password = "ACP_demo_value_758!"` in Air. The ACP agent sanitizes the
 prompt, sends the masked text directly to the configured provider, and restores the reply before
 returning it to Air over ACP.
-This mode handles one text prompt at a time and does not read the workspace, edit files, or carry chat
-history between turns.
+
+For a project task, the model can list a directory, read a UTF-8 file, or propose a text replacement
+in an existing file. The agent sanitizes each requested file on demand. When the model proposes an
+edit, the agent sanitizes the current file, checks the replacement, and shows the restored diff in
+Air. The agent writes after approval and checks that the original still matches the diff. Try asking
+Air to explain `main.cpp` or to rename a function in that file.
+
+The agent keeps a single local placeholder map for the turn. Model-backed mode keeps no shadow repo
+and carries no chat history between turns. The file tools skip symlinks and protected paths such as
+`.git` and `.env`.
 
 #### Inspect model traffic and choose a gateway
 
@@ -213,9 +221,10 @@ pass these arguments in `acp.json` with paths for your machine.
 
 To override the default gateway command, put `--gateway` last because it takes the rest of the
 arguments as its command. Start a fresh Air session and use `tail -f` on the log file after
-the first prompt. Each turn records a `sanitized_request` and an `unrestored_response` with the same
-turn ID. The log contains JSON bodies only. Keep it local since a missed secret could appear in the
-sanitized text.
+the first prompt. Each provider call records a `sanitized_request` and an `unrestored_response`,
+or a `provider_error` with the HTTP status and structured error code when available.
+Tool calls and replies in the same turn share a turn ID. The log contains JSON bodies only. Keep it
+local since a missed secret could appear in the sanitized text.
 
 #### Offline ACP echo demo
 
