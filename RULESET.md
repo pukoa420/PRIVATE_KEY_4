@@ -115,7 +115,9 @@ The pipeline in `configs/R2-BEST-v2.json` runs in this order:
 The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.json`) runs the v2 rules and then the
 **Mellum2 final judge** (`mellum_final_judge`, from `gw/mellum-judge`):
 
-1. **Sort every value.** Sure ones (exact formats, score ≥ 0.95) are masked; public values are kept; the rest is asked.
+1. **Sort every value.** Sure ones (exact formats, score ≥ 0.95) are masked; public values are kept; the rest is asked,
+   except values no answer could change (already masked everywhere and scored 0.8 or more: REPLACE keeps the mask,
+   KEEP may not remove it). That skips about 40% of the questions on open with exactly the same output.
 2. **Ask compactly.** One line per value: the file plus ±60 characters around the value, 15 values per request,
    in order of expected points.
 3. **Apply the verdict.** REPLACE adds a mask. KEEP removes a mask only if the rules scored it below 0.8 (above that,

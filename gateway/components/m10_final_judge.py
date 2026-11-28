@@ -12,7 +12,10 @@ Put it as the LAST step of a pipeline (after r2_corroborate / r2_calibrate / d13
      ask      everything else: engine-selected spans below sure_score, lone hits the agreement rule demoted
               (features["r2_corr"]), undecided spans between ask_min and the threshold
    One proposal per distinct value (one value = one placeholder in the whole repo). A value that has a "sure"
-   occurrence anywhere is not asked: it is masked everywhere anyway.
+   occurrence anywhere is not asked: it is masked everywhere anyway. Neither is a value whose answer cannot
+   change anything under the verdict policy (with no_verdict "prior"): REPLACE only matters for an occurrence
+   the engine leaves unmasked, KEEP only for a masked occurrence scored below unmask_max. Under the submission
+   policy (unmask_max 0.8) that skips about 40% of the questions on open, with exactly the same output.
 2. Context. Each proposal is one short line, `SECRET_<n> (<path>): ...text ⟦value⟧ text...`: only the
    window_chars before and after the value on its own line, never the whole file (thinking costs ~250 tokens
    per proposal; the prompt itself stays small). Long values are shortened to head…tail.
@@ -223,6 +226,17 @@ def mellum_final_judge(ctx, cands, params):
     for v in list(by_value):
         if v in sure_values:
             del by_value[v]
+    # Ask only where an answer can change something: REPLACE adds a mask only where the engine has none, KEEP
+    # removes one only below unmask_max. With no_verdict "mask" an unanswered value changes too, so ask all.
+    noop = 0
+    if no_verdict != "mask":
+        for v in list(by_value):
+            sel = [is_selected(c, threshold) for c in by_value[v]]
+            useful = (can_mask and not all(sel)) or \
+                (can_unmask and any(s and c.score < unmask_max for s, c in zip(sel, by_value[v])))
+            if not useful:
+                del by_value[v]
+                noop += 1
 
     values = list(by_value)
     prio = [priority(ctx, by_value[v], threshold) for v in values]
@@ -233,7 +247,7 @@ def mellum_final_judge(ctx, cands, params):
 
     client = getattr(ctx, "mellum", None)
     summary = (f"{len(cands)} candidates: {tiers['sure']} sure, {tiers['public']} public, {tiers['low']} low, "
-               f"{tiers['ask']} ask -> {len(values)} distinct proposals")
+               f"{tiers['ask']} ask -> {len(values)} distinct proposals ({noop} skipped: answer could not change anything)")
     if not values or client is None:
         log(f"mellum_final_judge: {summary}; Mellum {'off, engine decisions kept' if client is None else 'idle'}")
         return cands
