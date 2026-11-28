@@ -18,21 +18,75 @@ from time import monotonic
 from uuid import uuid4
 
 if __package__:
+    from .levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from .model import ProviderError, chat, configure_provider
     from .workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
+    from levels import DEFAULT_LEVEL, LEVELS, gateway_command
     from model import ProviderError, chat, configure_provider
     from workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_GATEWAY = ROOT / "starter" / "gateway.py"
 TEMP_PREFIX = "privacy-gateway-acp-"
+LEVEL_CONFIG_ID = "anonymization_level"
+LEVEL_COMMAND = "level"
 
 
 @dataclass
 class Session:
     cwd: Path
     placeholders: PlaceholderMap = field(default_factory=PlaceholderMap)
+    level: str = DEFAULT_LEVEL
+    # False until the user picks a level, so the first prompt asks for one.
+    level_chosen: bool = False
+
+
+def level_label(level: str) -> str:
+    """The short label Air shows in its session selector, e.g. "Privacy level: High"."""
+    return f"Privacy level: {LEVELS[level].name}"
+
+
+def level_config_options(level: str) -> list[dict]:
+    # The list shows plain level names inside a "Privacy level" group, so a client that labels the
+    # closed selector with the group or selector name reads "Privacy level: High".
+    options = [{"group": "privacy_level", "name": "Privacy level", "options": [
+        {"value": key, "name": info.name, "description": info.description} for key, info in LEVELS.items()
+    ]}]
+    return [{
+        "id": LEVEL_CONFIG_ID,
+        "name": "Privacy level",
+        "description": "How much the privacy gateway masks before text reaches the model. Lower is faster but masks less.",
+        "type": "select",
+        "currentValue": level,
+        "options": options,
+    }]
+
+
+def level_modes(level: str) -> dict:
+    return {
+        "currentModeId": level,
+        "availableModes": [
+            {"id": key, "name": level_label(key), "description": info.description}
+            for key, info in LEVELS.items()
+        ],
+    }
+
+
+def level_summary(level: str) -> str:
+    info = LEVELS[level]
+    default = " (default)" if level == DEFAULT_LEVEL else ""
+    return f"**{info.name}{default}**: {info.description.removeprefix('Default. ')}"
+
+
+def level_help(level: str) -> str:
+    choices = "\n".join(f"- `/{LEVEL_COMMAND} {key}`: {level_summary(key)}" for key in LEVELS)
+    return f"Current privacy gateway level: {level_summary(level)}\n\nChange it with:\n{choices}"
+
+
+def parse_level_command(text: str) -> list[str] | None:
+    words = text.split()
+    if not words or words[0].lower() != f"/{LEVEL_COMMAND}":
+        return None
+    return words[1:]
 
 
 TOOL_ARGUMENTS = {
@@ -251,17 +305,116 @@ def send_error(request_id, code: int, message: str):
 
 
 class Agent:
-    def __init__(self, gateway_command: list[str], use_model: bool = False, debug_log: Path | None = None):
+    def __init__(self, gateway_command: list[str] | None = None, use_model: bool = False,
+                 debug_log: Path | None = None):
+        # A custom gateway command has no levels; without one, each session picks a level.
         self.gateway_command = gateway_command
+        self.levels_enabled = gateway_command is None
         self.use_model = use_model
         self.debug_log = debug_log
         self.initialized = False
+        self.can_elicit_form = False
         self.sessions: dict[str, Session] = {}
         self.titled_sessions: set[str] = set()
         self.turns: dict[str, tuple[Event, Thread]] = {}
-        self.permissions: dict[str, Future] = {}
+        self.client_requests: dict[str, Future] = {}
         self.closed = False
         self.lock = Lock()
+
+    def command_for(self, session: Session) -> list[str]:
+        return gateway_command(session.level) if self.levels_enabled else self.gateway_command
+
+    def request_client(self, method: str, params: dict, cancelled: Event) -> dict | None:
+        """Send a request to Air and wait for its reply; None when cancelled or the connection closed."""
+        request_id = f"{method.replace('/', '-')}-{uuid4().hex}"
+        reply = Future()
+        with self.lock:
+            if self.closed or cancelled.is_set():
+                return None
+            self.client_requests[request_id] = reply
+            send(id=request_id, method=method, params=params)
+        try:
+            while not cancelled.is_set():
+                try:
+                    return reply.result(timeout=0.1)
+                except TimeoutError:
+                    continue
+            return None
+        finally:
+            with self.lock:
+                del self.client_requests[request_id]
+
+    def set_level(self, session_id: str, session: Session, level: str):
+        """Record a level choice and keep both of Air's selectors in sync. Call with the lock held."""
+        session.level = level
+        session.level_chosen = True
+        send(method="session/update", params={"sessionId": session_id, "update": {
+            "sessionUpdate": "config_option_update", "configOptions": level_config_options(level),
+        }})
+        send(method="session/update", params={"sessionId": session_id, "update": {
+            "sessionUpdate": "current_mode_update", "currentModeId": level,
+        }})
+
+    def ask_level(self, session_id: str, cancelled: Event) -> str | None:
+        """Ask for the level in a form, or in a permission dialog when Air cannot show forms."""
+        if self.can_elicit_form:
+            reply = self.request_client("elicitation/create", {
+                "sessionId": session_id,
+                "mode": "form",
+                "message": "Choose how much the privacy gateway anonymizes in this chat. "
+                           "Lower levels are faster but mask fewer values. You can change it later "
+                           f"in the session settings or with /{LEVEL_COMMAND}.",
+                "requestedSchema": {
+                    "type": "object",
+                    "properties": {"level": {
+                        "type": "string",
+                        "title": "Privacy gateway level",
+                        "oneOf": [{"const": key, "title": f"{info.name}: {info.description}"}
+                                  for key, info in LEVELS.items()],
+                        "default": DEFAULT_LEVEL,
+                    }},
+                    "required": ["level"],
+                },
+            }, cancelled)
+            if reply is None:
+                return None
+            result = reply.get("result")
+            if isinstance(result, dict) and "error" not in reply:
+                content = result.get("content")
+                level = content.get("level") if isinstance(content, dict) else None
+                # Declining or closing the form keeps the strongest level.
+                return level if result.get("action") == "accept" and level in LEVELS else DEFAULT_LEVEL
+        call = {
+            "toolCallId": f"level-{uuid4().hex}",
+            "title": "Choose the privacy gateway level",
+            "kind": "other",
+            "status": "pending",
+            "content": [{"type": "content", "content": {"type": "text", "text": "\n\n".join(
+                [level_summary(key) for key in LEVELS]
+                + [f"Lower levels are faster but mask fewer values. Change it later with `/{LEVEL_COMMAND}`."]
+            )}}],
+        }
+        with self.lock:
+            send(method="session/update", params={"sessionId": session_id, "update": {"sessionUpdate": "tool_call", **call}})
+        reply = self.request_client("session/request_permission", {
+            "sessionId": session_id,
+            "toolCall": call,
+            "options": [
+                {"optionId": key, "name": f"{info.name} (default)" if key == DEFAULT_LEVEL else info.name,
+                 "kind": "allow_once"}
+                for key, info in LEVELS.items()
+            ],
+        }, cancelled)
+        result = reply.get("result") if reply is not None else None
+        outcome = result.get("outcome") if isinstance(result, dict) else None
+        level = outcome.get("optionId") if isinstance(outcome, dict) and outcome.get("outcome") == "selected" else None
+        level = level if level in LEVELS else DEFAULT_LEVEL
+        with self.lock:
+            send(method="session/update", params={"sessionId": session_id, "update": {
+                "sessionUpdate": "tool_call_update", "toolCallId": call["toolCallId"],
+                "status": "completed", "title": level_label(level),
+            }})
+        return None if reply is None else level
 
     def prompt(self, request_id, session_id: str, session: Session, text: str, cancelled: Event):
         stop_reason = "end_turn"
@@ -275,14 +428,23 @@ class Agent:
                     self.titled_sessions.add(session_id)
 
         try:
-            if self.use_model:
+            if self.levels_enabled and not session.level_chosen:
+                level = self.ask_level(session_id, cancelled)
+                with self.lock:
+                    # A choice made in the session settings meanwhile wins over the dialog's answer.
+                    if level is not None and not session.level_chosen:
+                        self.set_level(session_id, session, level)
+            command = self.command_for(session)
+            if cancelled.is_set():
+                reply = None
+            elif self.use_model:
                 edit_handler = partial(self.apply_edit, session_id, cancelled)
                 reply, stop_reason = model_turn(
-                    session.cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log, set_title,
+                    session.cwd, text, command, cancelled, edit_handler, self.debug_log, set_title,
                     placeholders=session.placeholders,
                 )
             else:
-                reply = run_turn(session.cwd, text, self.gateway_command, cancelled, set_title)
+                reply = run_turn(session.cwd, text, command, cancelled, set_title)
         except ProviderError as error:
             error_message = str(error)
             reply = None
@@ -305,7 +467,6 @@ class Agent:
                 send(id=request_id, result={"stopReason": stop_reason})
 
     def apply_edit(self, session_id: str, cancelled: Event, workspace: Workspace, edit: Edit):
-        request_id = f"permission-{uuid4().hex}"
         creating = edit.original is None
         action = "Create" if creating else "Edit"
         call = {
@@ -317,30 +478,26 @@ class Agent:
             "locations": [{"path": str(edit.path)}],
             "content": [{"type": "diff", "path": str(edit.path), "oldText": edit.old, "newText": edit.new}],
         }
-        decision = Future()
         with self.lock:
             if self.closed or cancelled.is_set():
                 raise ToolError("Edit cancelled")
-            self.permissions[request_id] = decision
             send(method="session/update", params={"sessionId": session_id, "update": {"sessionUpdate": "tool_call", **call}})
-            send(id=request_id, method="session/request_permission", params={
+        status = "failed"
+        try:
+            reply = self.request_client("session/request_permission", {
                 "sessionId": session_id,
                 "toolCall": call,
                 "options": [
                     {"optionId": "apply", "name": "Create file" if creating else "Apply edit", "kind": "allow_once"},
                     {"optionId": "reject", "name": "Reject edit", "kind": "reject_once"},
                 ],
-            })
-        status = "failed"
-        try:
-            while not cancelled.is_set():
-                try:
-                    approved = decision.result(timeout=0.1)
-                    break
-                except TimeoutError:
-                    continue
-            else:
+            }, cancelled)
+            if reply is None:
                 raise ToolError("Edit cancelled")
+            result = reply.get("result")
+            outcome = result.get("outcome") if isinstance(result, dict) else None
+            approved = (isinstance(outcome, dict) and outcome.get("outcome") == "selected"
+                        and outcome.get("optionId") == "apply")
             with self.lock:
                 if not approved or self.closed or cancelled.is_set():
                     raise ToolError("Edit was not approved")
@@ -348,7 +505,6 @@ class Agent:
                 status = "completed"
         finally:
             with self.lock:
-                del self.permissions[request_id]
                 send(method="session/update", params={"sessionId": session_id, "update": {
                     "sessionUpdate": "tool_call_update", "toolCallId": call["toolCallId"], "status": status,
                 }})
@@ -359,12 +515,9 @@ class Agent:
             return
         method = message.get("method")
         if method is None and isinstance(message.get("id"), str):
-            decision = self.permissions.get(message["id"])
-            if decision is not None and not decision.done():
-                result = message.get("result")
-                outcome = result.get("outcome") if isinstance(result, dict) else None
-                decision.set_result(isinstance(outcome, dict) and outcome.get("outcome") == "selected"
-                                    and outcome.get("optionId") == "apply")
+            reply = self.client_requests.get(message["id"])
+            if reply is not None and not reply.done():
+                reply.set_result(message)
             return
         params = message.get("params", {})
         if "id" not in message:
@@ -378,6 +531,9 @@ class Agent:
             send_error(request_id, -32602, "Expected named parameters")
         elif method == "initialize":
             self.initialized = True
+            capabilities = params.get("clientCapabilities")
+            elicitation = capabilities.get("elicitation") if isinstance(capabilities, dict) else None
+            self.can_elicit_form = isinstance(elicitation, dict) and isinstance(elicitation.get("form"), dict)
             send(id=request_id, result={
                 "protocolVersion": 1,
                 "agentInfo": {"name": "mellum-privacy-gateway", "title": "Mellum Privacy Gateway", "version": "0.1.0"},
@@ -390,6 +546,10 @@ class Agent:
             self.new_session(request_id, params)
         elif method == "session/prompt":
             self.start_prompt(request_id, params)
+        elif method == "session/set_config_option" and self.levels_enabled:
+            self.set_config_option(request_id, params)
+        elif method == "session/set_mode" and self.levels_enabled:
+            self.set_mode(request_id, params)
         else:
             send_error(request_id, -32601, "Method not found")
 
@@ -399,9 +559,59 @@ class Agent:
             send_error(request_id, -32602, "cwd must be an existing absolute directory")
             return
         session_id = uuid4().hex
-        self.sessions[session_id] = Session(Path(cwd).resolve())
-        send(id=request_id, result={"sessionId": session_id})
+        session = Session(Path(cwd).resolve())
+        self.sessions[session_id] = session
+        result = {"sessionId": session_id}
+        if self.levels_enabled:
+            # Config options are the current ACP selector; modes serve clients that only know the older API.
+            result["configOptions"] = level_config_options(session.level)
+            result["modes"] = level_modes(session.level)
+        send(id=request_id, result=result)
         self.update_title(session_id, "New chat")
+        if self.levels_enabled:
+            send(method="session/update", params={"sessionId": session_id, "update": {
+                "sessionUpdate": "available_commands_update",
+                "availableCommands": [{
+                    "name": LEVEL_COMMAND,
+                    "description": "Show or change the privacy gateway level (low, medium, high)",
+                    "input": {"hint": "low | medium | high"},
+                }],
+            }})
+
+    def set_config_option(self, request_id, params):
+        session = self.sessions.get(params.get("sessionId"))
+        if session is None:
+            send_error(request_id, -32602, "Unknown session")
+        elif params.get("configId") != LEVEL_CONFIG_ID or params.get("value") not in LEVELS:
+            send_error(request_id, -32602, "Unknown configuration option or value")
+        else:
+            self.set_level(params["sessionId"], session, params["value"])
+            send(id=request_id, result={"configOptions": level_config_options(session.level)})
+
+    def set_mode(self, request_id, params):
+        session = self.sessions.get(params.get("sessionId"))
+        if session is None:
+            send_error(request_id, -32602, "Unknown session")
+        elif params.get("modeId") not in LEVELS:
+            send_error(request_id, -32602, "Unknown mode")
+        else:
+            self.set_level(params["sessionId"], session, params["modeId"])
+            send(id=request_id, result={})
+
+    def level_command(self, request_id, session_id: str, session: Session, arguments: list[str]):
+        if not arguments:
+            reply = level_help(session.level)
+        elif len(arguments) == 1 and arguments[0].lower() in LEVELS:
+            level = arguments[0].lower()
+            self.set_level(session_id, session, level)
+            reply = (f"Privacy gateway level set to {level_summary(level)}\n\n"
+                     "Values already masked in this chat stay masked at every level.")
+        else:
+            reply = "Unknown level. " + level_help(session.level)
+        send(method="session/update", params={"sessionId": session_id, "update": {
+            "sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": reply},
+        }})
+        send(id=request_id, result={"stopReason": "end_turn"})
 
     def update_title(self, session_id: str, title: str):
         send(method="session/update", params={
@@ -425,6 +635,9 @@ class Agent:
             send_error(request_id, -32602, "This agent accepts text prompt blocks")
             return
         text = "\n".join(block["text"] for block in blocks)
+        if self.levels_enabled and (arguments := parse_level_command(text)) is not None:
+            self.level_command(request_id, session_id, self.sessions[session_id], arguments)
+            return
         cancelled = Event()
         worker = Thread(target=self.prompt, args=(request_id, session_id, self.sessions[session_id], text, cancelled))
         self.turns[session_id] = (cancelled, worker)
@@ -441,9 +654,9 @@ class Agent:
                 self.dispatch(message)
         with self.lock:
             self.closed = True
-            for decision in self.permissions.values():
-                if not decision.done():
-                    decision.set_result(False)
+            for reply in self.client_requests.values():
+                if not reply.done():
+                    reply.set_result(None)
             workers = [worker for _, worker in self.turns.values()]
         for worker in workers:
             worker.join()
@@ -460,7 +673,6 @@ def main():
     args = parser.parse_args()
     if args.gateway == []:
         parser.error("--gateway requires a command")
-    command = args.gateway or [sys.executable, str(DEFAULT_GATEWAY), "--detector", "regex"]
     use_model = not args.echo
     if use_model:
         try:
@@ -468,7 +680,7 @@ def main():
         except (OSError, ValueError) as error:
             sys.exit(str(error))
     debug_log = args.debug_log.expanduser() if args.debug_log is not None else None
-    Agent(command, use_model=use_model, debug_log=debug_log).serve()
+    Agent(args.gateway, use_model=use_model, debug_log=debug_log).serve()
 
 
 if __name__ == "__main__":

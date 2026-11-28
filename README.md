@@ -212,9 +212,29 @@ its placeholder across turns, and later prompts can refer to earlier placeholder
 mode keeps no shadow repo and carries no message history between turns. The file tools skip symlinks and protected paths such as
 `.git` and `.env`.
 
+#### Choose the anonymization level
+
+Each chat has an anonymization level. The ACP agent asks for it before the first prompt of a chat,
+in a form if Air supports ACP elicitation, or else in a dialog with one button per level. Declining or
+closing the question keeps **High**.
+
+| Level | Masks |
+|---|---|
+| **High** (default) | The starter `regex` detector unchanged: known token formats, private keys, credentials in URLs, values assigned to any secret-like keyword (`password`, `pass`, `pwd`, `auth`, `token`, `secret`, `salt`, `nonce`, …) |
+| **Medium** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
+| **Low** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
+
+Lower levels run fewer rules, so they are a little faster and mask fewer values. To change the level
+during a chat, pick it in the session's **Privacy level** selector (High, Medium or Low, sent as ACP config option and
+session mode), or send `/level low`, `/level medium` or `/level high`; `/level` alone shows the current
+level. The change applies from the next prompt. Values the chat has already masked stay masked at
+every level. `acp/levels.py` holds the levels and is the gateway command the agent runs:
+`python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json`.
+
 #### Inspect model traffic and choose a gateway
 
-The ACP agent defaults to `starter/gateway.py` with the `regex` detector. To log the model traffic,
+The ACP agent defaults to `acp/levels.py`, which runs the starter detectors at the chosen level. A
+custom `--gateway` command replaces it and turns off the level selector and question. To log the model traffic,
 pass these arguments in `acp.json` with paths for your machine.
 
 ```json
