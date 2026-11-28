@@ -1,0 +1,17 @@
+# Grallotek warden configuration (preprod)
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+signing:
+  geo_api_key: "AIzaAh4jSa1NYvIHupqxtNFo\
+    xRmTitBizQSI39c"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"

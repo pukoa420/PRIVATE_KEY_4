@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.invoiceholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Yasmin Brink",
+      "email": "y.brink@freenet.de",
+      "iban": "NL40INGB5899211537",
+      "created": "2026-09-18T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.invoiceholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+# Tolmyrum harbor configuration (staging)
+x-rotation-blue: &rotation_blue "AKIAZB7FHE2GJYY4EB2D"
+harbor_upstream:
+  user: backup
+  credential: *rotation_blue
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+vault_lookup:
+  token: "{{ vault_token }}"
+
+logging:
+  level: info
+  format: json
+
+partner:
+  webhook_token: "N9mH5O022HddrmWh3aSanMxwLQq7\
+    xOf2rgY165Pu7Ln0"

@@ -1,0 +1,571 @@
+{
+ "repo": "u9232601",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.112.141.3"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "qrk_c5WJg1FsE67ywaDPRhGD7OhMpE1pw1oKt3"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "cmd/cargo/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "API",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "736b5f6c6976655f696d765156626f414534376e595976416a6734585a497444",
+    "sk_live_imvQVboAE47nYYvAjg4XZItD"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "configs/cargo.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "3425@Veilchen!"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "configs/cargo.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Token",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "w5XnN1BcACVP9LknGgaa0unZHxS4XW5GkXZqnZ"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "configs/cargo.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "514+Bärlauch."
+   ]
+  },
+  {
+   "id": 7,
+   "file": "configs/cargo.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 27,
+   "category": "API",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "tlm-pk-4dN3faxi6HVbeZZ1Rthp6zxmURNf0UWRlGS"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "configs/cargo.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "Secret",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "ZThyJoS9M5zWHhf3Qtv6zP_CIU",
+    "JsmNU6LBtxmMIMT4G",
+    "ZThyJoS9M5zWHhf3Qtv6zP_CIUJsmNU6LBtxmMIMT4G"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "deploy/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "XRm9AE6gcseX1nVYSrJoUKsZr6Dz7PUsZyw3KcNkwuVB"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "deploy/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "sgw_prod_aTqrfJvWI552TWXxUTEq6difCFAx"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0032\\u0049\\u006e\\u0043\\u0049\\u0068\\u0037\\u0069\\u0075\\u0062\\u0062\\u0063\\u0075\\u006e\\u004f\\u006d\\u0057\\u006f\\u0038\\u0059\\u0045\\u0074\\u006f\\u004a\\u004e\\u0066\\u007a\\u0067\\u007a\\u0054\\u006f\\u0068\\u0047\\u0037\\u0058\\u0035\\u0053",
+    "2InCIh7iubbcunOmWo8YEtoJNfzgzTohG7X5S"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgXm8+QbydyyPzC1kW",
+    "cA+IYonLe5Mk2SavqzHr/BkOQJsoUQDQgAEGeUvkAnlCwgXzbTMV5/ZlijcgMCUp",
+    "PPFfdX6pSaLQEbzvYLIwWkKretin4/ZUwqNiORIZmMJ7dYEop4xktDXuw"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Ostwi*Schneeflocke~6992"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "ng138jfE1mI~95"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "zenith2.dc2.fra.silvemar.intra"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "5006-Pflaume."
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-00338c281eb94a48f-g2w1xor8.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x6c\\x47\\x54\\x45\\x54\\x4b\\x5a\\x52\\x43\\x59\\x69\\x36\\x2b\\x37\\x31",
+    "lGTETKZRCYi6+71"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "API",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "fTPlcQcKNYzsdqcGs0DVxtAZQtwqzoxo-kp-mlt",
+    "tlm-pk-oxozqwtQZAtxVD0sGcqdszYNKcQclPTf"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "internal/store/tally.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "API",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "sgw_prod_SlzuwgSqxMEOMk71uPcHLYvlYyuQ"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "internal/store/tally.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "ledger-cache.gwssnw.ng.0001.euc1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "9fyKcdxEoOcQiuqpMxk3E_XGkRd1OiNK3Ke7dqMJL0e",
+    "e0LJMqd7eK3KNiO1dRkGX_E3kxMpquiQcOoExdcKyf9"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Piotr Jessen"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "p.jessen@web.de"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE42274241848982896568"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Token",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "YBI1MMEPwkOviXkZh8ZfR1VDM9y1Mr",
+    "LX3h31tEtkvz9",
+    "YBI1MMEPwkOviXkZh8ZfR1VDM9y1MrLX3h31tEtkvz9"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Token",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "WxzhlzbYewkF3ZHD4jF0wUwNdetdhnsrLfdh1NX"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "6967!gineoknuaZ_epseV",
+    "Vespe_Zaunkoenig!7696"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "12a022eb27d2b830850eaf73b29cedea133142988247f33f5e3e0fb61db431b4"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3.21.4"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 8,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 13,
+   "value": "platform@silvemar.eu"
+  },
+  {
+   "file": "cmd/cargo/main.go",
+   "source": "synthetic",
+   "line": 11,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "cmd/cargo/main.go",
+   "source": "synthetic",
+   "line": 13,
+   "value": "5c35f022-50a4-4e59-917e-a99d0124beff"
+  },
+  {
+   "file": "configs/cargo.toml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "93774a2f6d2007ea63fcc08f31a7a5c7ee4aec82287025da2bd7d97c52135f2a"
+  },
+  {
+   "file": "configs/cargo.toml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "tally_rw"
+  },
+  {
+   "file": "configs/cargo.toml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "tally_rw"
+  },
+  {
+   "file": "configs/cargo.yaml",
+   "source": "synthetic",
+   "line": 11,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "configs/cargo.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "{{ vault_token }}"
+  },
+  {
+   "file": "configs/cargo.yaml",
+   "source": "synthetic",
+   "line": 23,
+   "value": "c31acd8f43a87761f1b64c48877fa0934e8f2aae1fb2b5c7e7875ca9f9f2b74e"
+  },
+  {
+   "file": "deploy/.env.qa",
+   "source": "synthetic",
+   "line": 4,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "2.10.13"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "a6dfddfc08d9e0129c0b624a8afa06512871ce21e678cede33200072d3f2a5b3"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "backup"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 8,
+   "value": "REPLACE_WITH_TOKEN"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 15,
+   "value": "svc_pylon"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "dev"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "app_silv"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 13,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 20,
+   "value": "etl_runner"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 10,
+   "value": "36677b833e22a614b0198a1b781553e1c3e0cc35075341d4a1b9f89baf11b16c"
+  },
+  {
+   "file": "internal/store/tally.go",
+   "source": "synthetic",
+   "line": 9,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 9,
+   "value": "1.15.16"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 17,
+   "value": "not-a-real-secret"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "sha384-vdS088NHJJ5UR5s0KpV0VtVUr/2Fouf9gd7h7lFmN82wpR/d33mrYTReFarTdCSA"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 8,
+   "value": "backup"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 10,
+   "value": "backup"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 12,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ]
+}

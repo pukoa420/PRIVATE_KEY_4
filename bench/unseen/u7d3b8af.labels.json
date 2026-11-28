@@ -1,0 +1,595 @@
+{
+ "repo": "u7d3b8af",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "cmd/journal/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "fuchsbau-Juniper2018"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "cmd/journal/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "drover-cache.p1m4tk.ng.0001.eus1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "cmd/journal/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'m', 'y', 'x', 'W', 'M', 'l', 'x', 'G', 'y', 'y', 'T', 'y', '2', 'd', 'h', 'm', 'k', 'T', 'E', 'm', '3', '6', 'O', 'B', 'Y', '5', 'c', 'm', 'h', 'o', 'I', 'K', '3', 'P', 'q', 'c', 'b', 'X', 'w'",
+    "myxWMlxGyyTy2dhmkTEm36OBY5cmhoIK3PqcbXw"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "configs/journal.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "fröschlein=Cinder7347"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "configs/journal.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Secret",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "fENbB1-REzBUmln2oEumOpslsH-STeW6IfiENx10A"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "configs/journal.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Token",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "9EszdgUeOAYt23wSI8ryiCkIa8UXTwTLyPQXZPW"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Glockenturm%5E334%3Dtundra",
+    "Glockenturm^334=tundra"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "abacus-cache.774yk9.ng.0001.eus1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "aZnSSNiYOdlbUyWoSHlqlroxSiD7LLyj"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "AguOnL03Tbikm-10"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0e1fb6d3f3c7f01b0-y6qmw6re.execute-api.eu-south-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.105.108.188"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "GsX7zfd42U+86"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.114.199"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "API",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "602tivbRHR6dHWdGAOVMDrdQnzyroVYIE_dorp_wgs",
+    "sgw_prod_EIYVoryznQdrDMVOAGdWHd6RHRbvit206"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "0x6a, 0x62, 0x6e, 0x33, 0x4d, 0x51, 0x56, 0x6b, 0x35, 0x73, 0x77, 0x70, 0x55, 0x35, 0x77, 0x69, 0x44, 0x4d, 0x56, 0x49, 0x79, 0x46, 0x64, 0x48, 0x59, 0x4e, 0x58, 0x68, 0x38, 0x56, 0x55, 0x4e, 0x6e, 0x59, 0x74, 0x6b, 0x59, 0x75, 0x51, 0x5a, 0x35, 0x75, 0x4f, 0x78",
+    "jbn3MQVk5swpU5wiDMVIyFdHYNXh8VUNnYtkYuQZ5uOx"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "internal/store/fathom.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Huejrex_6858",
+    "Uhrwerk_6858"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "internal/store/fathom.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "vogelbeere_Tundra1633"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "internal/store/fathom.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "abacus-cache.ez2wfs.ng.0001.eus1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "JVSWCZDPENJWKZLBMRWGK4T6GEZTENQ=",
+    "Meado#Seeadler~1326"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Ronja Nolting"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "ronjanolting64@outlook.de"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE86081219799161017691"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Token",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "bCsAJz7US4x",
+    "BMXxgCiUDqVu6O2MzJf1jkCNHHLKtRpR",
+    "bCsAJz7US4xBMXxgCiUDqVu6O2MzJf1jkCNHHLKtRpR"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "2kVCyt8CXtUqciNkqbvAw0do",
+    "vOHLdNbSu",
+    "b3-V1q1a2CfGW",
+    "2kVCyt8CXtUqciNkqbvAw0dovOHLdNbSub3-V1q1a2CfGW"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Token",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x30\\x49\\x4f\\x7a\\x68\\x4a\\x37\\x4d\\x4b\\x31\\x78\\x6c\\x6c\\x46\\x4c\\x42\\x33\\x62\\x57\\x65\\x31\\x6e\\x58\\x67\\x66\\x4b\\x6f\\x6d\\x50\\x76\\x62\\x7a\\x49\\x74\\x77\\x68\\x53\\x31\\x41\\x35\\x62",
+    "0IOzhJ7MK1xllFLB3bWe1nXgfKomPvbzItwhS1A5b"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "df885e5d3998a332dd916433b3dc1e4c26d9bbbfde29f4b7685dcd5dabe8dda6"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "7.11.8"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@elstoraapp.com"
+  },
+  {
+   "file": "cmd/journal/main.go",
+   "source": "synthetic",
+   "line": 17,
+   "value": "706f6e67"
+  },
+  {
+   "file": "cmd/journal/main.go",
+   "source": "synthetic",
+   "line": 19,
+   "value": "etl_runner"
+  },
+  {
+   "file": "cmd/journal/main.go",
+   "source": "synthetic",
+   "line": 23,
+   "value": "1.9.6"
+  },
+  {
+   "file": "configs/journal.toml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "fb4d3692-a538-4354-b7fe-54f859ca4d94"
+  },
+  {
+   "file": "configs/journal.toml",
+   "source": "synthetic",
+   "line": 11,
+   "value": "fathom_rw"
+  },
+  {
+   "file": "configs/journal.toml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "fathom_rw"
+  },
+  {
+   "file": "configs/journal.toml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "configs/journal.yaml",
+   "source": "synthetic",
+   "line": 4,
+   "value": "ember_rw"
+  },
+  {
+   "file": "configs/journal.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "configs/journal.yaml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "9.16.0"
+  },
+  {
+   "file": "configs/journal.yaml",
+   "source": "synthetic",
+   "line": 28,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "source": "synthetic",
+   "line": 2,
+   "value": "backup"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "source": "synthetic",
+   "line": 6,
+   "value": "www.elstoraapp.com"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.26.18"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "www.elstoraapp.com"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "88f8af1665b386ac579e5aa10c3c1ef457cc74a4b4f5c91a7c65aa20d99d4a62"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "outpost_rw"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "\\u00c4nderungen werden nachts \\u00fcbernommen"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 4,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 5,
+   "value": "de"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 5,
+   "value": "Deutsch"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 5,
+   "value": "English"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "2.15.37"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 15,
+   "value": "0x50, 0x4b, 0x03, 0x04"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 17,
+   "value": "1.2.1"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 23,
+   "value": "9f95911e-4ca5-4bf1-b0cb-c4c148f970de"
+  },
+  {
+   "file": "internal/store/fathom.go",
+   "source": "synthetic",
+   "line": 16,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "internal/store/fathom.go",
+   "source": "synthetic",
+   "line": 20,
+   "value": "0x50, 0x4b, 0x03, 0x04"
+  },
+  {
+   "file": "internal/store/fathom.go",
+   "source": "synthetic",
+   "line": 22,
+   "value": "app_elst"
+  },
+  {
+   "file": "internal/store/fathom.go",
+   "source": "synthetic",
+   "line": 25,
+   "value": "a3c8fc61ada3c5f3a2dd1638b638b9e0226ee2c71f98cbe5e2724e25de4d89bc"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 9,
+   "value": "aGVhbHRoeQ=="
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "203.0.113.80"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "fonts.gstatic.com"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 25,
+   "value": "127.0.0.1"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 28,
+   "value": "4242 4242 4242 4242"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 9,
+   "value": "sha384-unz0c0ivS12z9wDojRN1yXwZIbx/GgNcnoy1KYksXXNnj14f3Zq/v4x7iAtaS+t+"
+  }
+ ]
+}

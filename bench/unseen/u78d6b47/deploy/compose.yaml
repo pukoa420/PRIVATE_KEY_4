@@ -1,0 +1,22 @@
+services:
+  umbra:
+    image: ghcr.io/silvutek/umbra:6.28.26
+    environment:
+      LOG_LEVEL: info
+      REPORTS_API: https://zenith.silvutekapp.com/api
+      PUBLIC_URL: https://www.silvutekapp.com
+      SENTRY_DSN: "${SENTRY_DSN}"
+      GEO_API_KEY: "AKIAMSR7X32MBWWOOMO3"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:6c2fe1ed2a4fa3de24212ad9d1a7d4f11ade2a2712276318d32e8e1689ffdbda
+    environment:
+      POSTGRES_USER: backup
+      REPORTS_API_2: https://orbit.silvutekapp.com/api
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,24 @@
+x-db-rotation: &db_rotation "Regen!Zitronenfalter#9931"
+
+services:
+  bastion:
+    image: ghcr.io/silvyquist/bastion:2.7.39
+    environment:
+      LOG_LEVEL: info
+      SERVICE_TOKEN: "${SERVICE_TOKEN:-ZbVMCn5t1y9mwxQiBU4BxFkHJ4dZlaJr5xWbSGe}"
+      PUBLIC_URL: https://www.silvyquist.io
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      DB_PASSWORD: *db_rotation
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:3a5294a2b96a87b610c28997e6903539a5c65fd4657b7855c48ca01bae0d8ae9
+    environment:
+      POSTGRES_USER: svc_cargo
+      POSTGRES_PASSWORD: *db_rotation
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,19 @@
+{
+  "banner": "\u00c4nderungen werden nachts \u00fcbernommen",
+  "schemaVersion": "3.0.32",
+  "features": {
+    "newMeterLayout": false,
+    "asyncExports": true
+  },
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "lumoasto-preprod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgZCx/ChA+F3SE43qx\noeq2ZC/M3+3QJ1C/844ly8e94IIoUQDQgAEob0GC/DLm82rvhfNcYssMxbrdhMuC\n7qPCdTufH8dFhmOixqUV288QJb+hgheFolmMbTo4Swx2EtBPdwJP/tmCA\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  }
+}

@@ -1,0 +1,28 @@
+# Quenuvia warden configuration (staging)
+ci_database:
+  password: "${CI_DB_PASSWORD}"
+
+vault_lookup:
+  token: "{{ vault_token }}"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+smtp:
+  username: backup
+  geo_api_key: "orx-INpxfUPhrgGdfQV35ErrYVOZVrbx"
+
+features:
+  new_shipment_layout: false
+  async_exports: true
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+sidecar:
+  image: ghcr.io/quenuvia/sidecar@sha256:d77c6151bf1b12e6fd6d328c7c2f5d0b43e5fde188b77d6080dd7de94ad9a692

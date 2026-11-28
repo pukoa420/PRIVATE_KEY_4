@@ -1,0 +1,19 @@
+services:
+  bastion:
+    image: ghcr.io/grallotek/bastion:5.27.31
+    environment:
+      LOG_LEVEL: info
+      CONTRASENA: "pebble!Sorrel406"
+      SENTRY_DSN: "${SENTRY_DSN}"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:43c2fdabb73cec63463fce01eb14c601fe9377e17d3a97be35b77d1a808c658d
+    environment:
+      POSTGRES_USER: etl_runner
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

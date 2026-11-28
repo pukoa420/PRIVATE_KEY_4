@@ -1,0 +1,20 @@
+services:
+  pylon:
+    image: ghcr.io/paxtawick/pylon:8.26.29
+    environment:
+      LOG_LEVEL: info
+      ZUGANGSSCHLUESSEL: "qrk_rhT8ARPx7HLDhhPItIn240o3opkOr"
+      LOG_LEVEL: info
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:559886a60888790e02eb570942847f1512272a02be078df790a8771b51f0544e
+    environment:
+      POSTGRES_USER: svc_payroll
+      BROKER_PASSWORD: "5625!Seeadler?"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

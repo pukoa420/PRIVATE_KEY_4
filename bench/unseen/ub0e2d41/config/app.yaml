@@ -1,0 +1,19 @@
+# Naldorum ingest configuration (staging)
+upstream_mirror: https://registry.npmjs.org/
+
+features:
+  new_claim_layout: false
+  async_exports: true
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+replicas:
+  logins: [[primary, app_nald, "8249^Bernstein*"], [local, dev, dev]]
+
+database:
+  bind_address: "172.18.150.13"
+  port: 9000

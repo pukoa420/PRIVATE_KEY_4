@@ -1,0 +1,28 @@
+# Lumoimar payroll configuration (preprod)
+replicas:
+  logins: [[primary, deploy, "M9wHNeALs~84"], [local, dev, dev]]
+
+partner:
+  webhook_token: "UDhnHIvLNaDHeisk\
+    9u8SmeBeKLohQDtBJvO6zw"
+
+features:
+  new_invoice_layout: false
+  async_exports: true
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"
+
+broker:
+  url: "clickhouse://svc_relay:Schne_Uhrwerk-7838@10.193.124.72:9440/mint"
+
+upstream_mirror: https://objects.githubusercontent.com/
+
+# example from the vendor docs, not ours
+example_peer: "203.0.113.80"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]

@@ -1,0 +1,26 @@
+title = "Lumoesto hopper"
+environment = "prod"
+
+# Kennwort für svc_cargo steht hier nur übergangsweise: 6146_Meadow*
+[legacy]
+user = "svc_cargo"
+
+[artifact]
+sha256 = "5fa00dd2b7a3fc2a705b815624d33fc1f9e27927e977ac379df2fc1b9f968051"
+
+[logging]
+level = "info"
+json = true
+
+[signing]
+algorithm = "HS256"
+partner_api_key = """
+vxp_live_iQnD1Qaq970HXdd12ktEnV3TBcgMqJ9Zv6"""
+
+[signing2]
+algorithm = "HS256"
+session_secret = '''
+0f5f084a9aec042e1bb84d295c0673e5'''
+
+[local_dev]
+password = "changeme"  # docker-compose default

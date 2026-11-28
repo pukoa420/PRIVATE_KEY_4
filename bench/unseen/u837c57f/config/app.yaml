@@ -1,0 +1,21 @@
+# Grallelis cobble configuration (prod)
+mailer:
+  jwt_secret: |
+    d7fb577deeb17a664595992579565d0e4e3148b86bd73731946e94cd6e7a540d
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+logging:
+  level: info
+  format: json
+
+crypto:
+  ftp_password: "\x4c\x57\x58\x64\x57\x42\x4c\x36\x57\x62\x5f\x35\x39"
+
+upstream_mirror: https://proxy.golang.org/

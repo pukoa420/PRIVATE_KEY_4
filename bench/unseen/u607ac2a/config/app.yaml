@@ -1,0 +1,29 @@
+# Rinnera mint configuration (staging)
+features:
+  new_parcel_layout: false
+  async_exports: true
+
+signing2:
+  jwt_secret: "tIsAEra-2CovimyWpIIqcUkwF9p9GtS2\
+    5Qed9hUGP"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+signing:
+  bot_token: "PRcMQO8hTSJNNNgscj49PG4y\
+    2M742AAFCJ"
+
+tenant:
+  id: 403bc06c-0a7d-453e-9503-a7d232a4057c
+
+logging:
+  level: info
+  format: json
+
+webhooks:
+  jwt_secret: "7d13a0e749946c219b56\
+    25b4e408e2a2809e584076d8152b3735ea458c631a3c"

@@ -1,0 +1,20 @@
+services:
+  nexus:
+    image: ghcr.io/lumoasto/nexus:6.5.29
+    environment:
+      LOG_LEVEL: info
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      ZUGANGSSCHLUESSEL: "zk-live-YwCwe2SkqZPSC4oJgZVkCZJDxQnSE"
+      SENTRY_DSN: "${SENTRY_DSN}"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:4a4a373e5f526714232540d4f096879a2b0a4104032069bc3a940d497617be30
+    environment:
+      POSTGRES_USER: etl_runner
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

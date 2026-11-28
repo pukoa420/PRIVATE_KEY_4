@@ -1,0 +1,16 @@
+# Naldinix ember configuration (qa)
+sidecar:
+  image: ghcr.io/naldinix/sidecar@sha256:ddc020873d9eab5f6134246e1b291e78c06f926cc4c109485656e0a33393fa38
+
+tenant:
+  id: ce31c21c-cd75-4afa-a02c-229c8761fa50
+
+broker:
+  url: "amqps://backup:pflaume.Orchid2410@umbra-db.cluster-ro-5brvh5da8awj.eu-south-1.rds.amazonaws.com:5671/umbra"
+
+upstream_mirror: https://proxy.golang.org/
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s

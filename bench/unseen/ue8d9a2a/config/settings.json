@@ -1,0 +1,25 @@
+{
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "schemaVersion": "7.8.33",
+  "serviceAccount2": {
+    "type": "service_account",
+    "project_id": "torvoly-prod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgwCCaZHyrHXWX2BK6\nLLJHSsoDG1K67AI4cJCmz19ndUcoUQDQgAE4LA5J+9uI9SUfbzBAZ4KVi9mKsKIY\n3JS+Yv2lMgJZYOS1MkuQIsPIVmJLOLqSrHohw/qRuVQa+mktK78jKRzWw\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "torvoly-prod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgbKhHF+8b6XFL3REJ\nVqGXnAo7u29p1TuEW600Bg/1wUkoUQDQgAEWLfoNlOvSYs/J+/upaCeGYBVRUweB\nBFybwqNsIjfdVg6YOWS/WToa0VzON8TBeLdOmu3+hs0ZOFjzkrmVaj0bQ\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  }
+}

@@ -1,0 +1,344 @@
+{
+ "repo": "ub0e2d41",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:plain",
+   "forms": [
+    "JLu5tN3r9VcMOItAwqE39lqtzjbA0MhRBXdZi4V_xwMwsR"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Secret",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "iEsoLfTrhX13ZsDYii3O3Ur3BewboJFubstJf2Ao"
+   ]
+  },
+  {
+   "id": 3,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0073\\u0047\\u0075\\u0067\\u0044\\u0051\\u0059\\u0035\\u0054\\u0070\\u004d\\u0032\\u007a\\u0050\\u0074\\u0064\\u0043\\u0031\\u0051\\u0055\\u004c\\u0044\\u0056\\u0071\\u0067\\u0039\\u0062\\u0056\\u0054\\u0032\\u006c\\u0038\\u004f\\u0073\\u0070\\u0058\\u006c",
+    "sGugDQY5TpM2zPtdC1QULDVqg9bVT2l8OspXl"
+   ]
+  },
+  {
+   "id": 4,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Fjord^901"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "8249^Bernstein*"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.18.150.13"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "9415!Marble!"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "ingest-06.naldorum.internal"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cargo-db.cluster-ro-7xxoxatploo3.us-east-2.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Password",
+   "mutation": "unseen:pgpass-netrc",
+   "forms": [
+    "Sandb^Veilchen#3586"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "nexus6.dc2.naldorum.internal"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "API",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "YbdPLepgw9FwKLxVpFvcRKmH9K24_lbn",
+    "nbl_42K9HmKRcvFpVxLKwF9wgpeLPdbY"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 27,
+   "category": "API",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "_iH6WPIcFWYEiQboGm-v-taplg",
+    "glpat-v-mGobQiEYWFcIPW6Hi_"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtbmV4dXMiLCJvcmciOiJuYWxkb3J1bSIsImlhdCI6MTc2OTYxNjgyOCwic2NvcGUiOiJiaWxsaW5nOndyaXRlIn0",
+    "iCByDy3u8XCyCJDYIegtuRGBWypWtz5Rw8SUxa1bPvo",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtbmV4dXMiLCJvcmciOiJuYWxkb3J1bSIsImlhdCI6MTc2OTYxNjgyOCwic2NvcGUiOiJiaWxsaW5nOndyaXRlIn0.iCByDy3u8XCyCJDYIegtuRGBWypWtz5Rw8SUxa1bPvo"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 34,
+   "category": "Token",
+   "mutation": "unseen:charcode-vars",
+   "forms": [
+    "76, 119, 52, 100, 52, 52, 117, 56, 99, 117, 67, 53, 51, 84, 76, 77, 113, 103, 80",
+    "102, 75, 106, 107, 87, 79, 101, 101, 98, 73, 99, 104, 121, 108, 74, 98",
+    "Lw4d44u8cuC53TLMqgPfKjkWOeebIchylJb"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "test/fixtures/claims.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Merle Lüders"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "test/fixtures/claims.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "merle.lueders@freenet.de"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "test/fixtures/claims.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL13ABNA2290214073"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 2,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "f2b794bae522b5a194a5e93e94585a635642a9cc8e278534060da68eb0a5a933"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "1.17.26"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@naldorum.com"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 2,
+   "value": "registry.npmjs.org"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "app_nald"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "[local, dev, dev]"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "1.12.1"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^4.18.3"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^8.10.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 13,
+   "value": "^3.21.0"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "etl_runner"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 17,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 25,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 29,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "test/fixtures/claims.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "test/fixtures/claims.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "test/fixtures/claims.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  }
+ ]
+}

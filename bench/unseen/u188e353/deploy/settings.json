@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "file": "vendor.min.js",
+    "integrity": "sha512-iELdF+ugddhnOD94pFPYSPH2h0ZdiBaaEidmW3lGWEh2k8AzoHkc8TeYCXRUIn8pnnlsMie1cMidqcrVKJvVEw=="
+  },
+  "serviceToken": "us00s6OrtM7XEmS8GnZnIBHtKnxJAeNN66lphH",
+  "features": {
+    "newVoucherLayout": false,
+    "asyncExports": true
+  },
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "veskelis-preprod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgNEMcEkj17AtOnQ10\ntTv+nP/h9ToZCt+iPSXdOT1NXPIoUQDQgAEQd4o9WWiKEoYDXe9UIFdoIQ0XtGXm\nkZGYFRqnMtS6rhPIUUSNzo2Wsk9RWZ7PsPAzBdSJKtyfANe7DCWK90Yow\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "locales": [["de", "Deutsch"], ["en", "English"]]
+}

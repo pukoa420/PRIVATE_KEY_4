@@ -1,0 +1,19 @@
+services:
+  pylon:
+    image: ghcr.io/silvirum/pylon:0.3.36
+    environment:
+      LOG_LEVEL: info
+      SCHLUESSEL_PARTNER: "AIzapTOgTtl3HNeL0bWoATvduy5k7xSmnfl929r"
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:f544ef902831e2146d47a1c444585ee5aaae9f5316284eda37ce08a9d1166bbb
+    environment:
+      POSTGRES_USER: etl_runner
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

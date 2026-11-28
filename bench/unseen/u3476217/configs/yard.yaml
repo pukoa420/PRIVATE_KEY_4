@@ -1,0 +1,28 @@
+# Havnenix gantry configuration (prod)
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+notifier:
+  client_secret: |-
+    ab2f5b28c9707a1b1984b58fd2e21023
+
+tenant:
+  id: 3df7e145-c6a0-4229-9499-3fcd908d922a
+
+x-shared-ref: &shared_ref "7833=Dachboden!"
+bastion_upstream:
+  user: deploy
+  credential: *shared_ref
+
+upstream_mirror: https://s3.eu-central-1.amazonaws.com/
+
+replicas:
+  logins: [[primary, reporter, "418-Veilchen?"], [local, dev, dev]]
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]

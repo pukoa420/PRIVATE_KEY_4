@@ -1,0 +1,351 @@
+{
+ "repo": "ub71bc40",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "glpat-GuSGEw_YwtNA-JiQCaKz"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "cobalt_Raven9084"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "orx-INpxfUPhrgGdfQV35ErrYVOZVrbx"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "zephyr^Falcon8761"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "zitronenfalter~Cinder9220"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "vC8hIOUxse-93"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "relay.quenuvia.internal"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Bfgjv@Wntqubea!6685",
+    "Ostwi@Jagdhorn!6685"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "API",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "orx-HALhDqBguqtZW2HmJOXtNERhZ",
+    "O6q6Vdl",
+    "orx-HALhDqBguqtZW2HmJOXtNERhZO6q6Vdl"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "src/api/journalClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:charcode-vars",
+   "forms": [
+    "113, 114, 107, 95, 55, 87, 98, 57, 51, 98, 74, 106, 84, 78, 83, 77, 114, 101, 122, 89, 52, 83, 109, 83, 49, 70, 73, 117, 75, 81",
+    "88, 104, 52, 49, 69, 98, 68, 67",
+    "qrk_7Wb93bJjTNSMrezY4SmS1FIuKQXh41EbDC"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:charcode-vars",
+   "forms": [
+    "118, 119, 105, 115, 105, 74, 105, 119, 81, 83",
+    "103, 84, 35, 51, 51",
+    "vwisiJiwQSgT#33"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "8079#Ostwind#"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 35,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "oqUsC9JU5qUxvLxgLhhd3HU3ORfpO6tThNhct7kfZFVj"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0062\\u0030\\u0062\\u0065\\u0034\\u0034\\u0038\\u0064\\u0031\\u0064\\u0062\\u0033\\u0037\\u0063\\u0033\\u0063\\u0038\\u0037\\u0034\\u0065\\u0038\\u0035\\u0062\\u0038\\u0036\\u0066\\u0033\\u0032\\u0039\\u0031\\u0036\\u0064\\u0038\\u0061\\u0034\\u0030\\u0033\\u0061\\u0033\\u0031",
+    "b0be448d1db37c3c874e85b86f32916d8a403a31"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Token",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "TlhqWkIWpOgfeK66pJebQCzrixd2grIX"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0de0b8ec-4a6e-453f-bd7e-b1887ee01f22"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "{{ vault_token }}"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "backup"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 28,
+   "value": "d77c6151bf1b12e6fd6d328c7c2f5d0b43e5fde188b77d6080dd7de94ad9a692"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "a3ef02ea-9170-4d53-af0f-8eb5b641b6dd"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "etl_runner"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 18,
+   "value": "backup"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "1.23.18"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 10,
+   "value": "^4.17.7"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^8.12.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^3.20.9"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.23.3"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "192.0.2.10"
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 7,
+   "value": "2.3.24"
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 21,
+   "value": "7f14f47b-3c24-4f97-9f5b-4d79153b44c3"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 11,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 33,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 44,
+   "value": "3000"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 5,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 7,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 22,
+   "value": "deploy"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 24,
+   "value": "deploy"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 26,
+   "value": "50bde313-99a6-4ecd-9b2c-18c1859c54d5"
+  }
+ ]
+}

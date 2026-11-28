@@ -1,0 +1,709 @@
+{
+ "repo": "u837c57f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Cobalt%2A621%2Bsorrel",
+    "Cobalt*621+sorrel"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cobble-11.grallelis.internal"
+   ]
+  },
+  {
+   "id": 3,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Zitro~Holunder!565"
+   ]
+  },
+  {
+   "id": 4,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "ember-db.cluster-ro-39yoioier7lw.us-east-2.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 5,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Zephy=Brombeere~5216"
+   ]
+  },
+  {
+   "id": 6,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "ember.grallelishq.cloud"
+   ]
+  },
+  {
+   "id": 7,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:plain",
+   "forms": [
+    "2fMYi5qTC11MSNPcixo5Tn1y3q4Ti3451nNVclbBfWISkJ"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Fjord.Seeadler*2843"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "nexus-08.grallelis.internal"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "jcROVsizzhmFwjvtnB83krAkLdcIWtdj3sBouapDsQqq"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Secret",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "d7fb577deeb17a664595992579565d0e4e3148b86bd73731946e94cd6e7a540d"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Password",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x4c\\x57\\x58\\x64\\x57\\x42\\x4c\\x36\\x57\\x62\\x5f\\x35\\x39",
+    "LWXdWBL6Wb_59"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "API",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "tlm-pk-P6wtNYGHz4AfBCfhtKeqGpjuuTbArO"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "nexus.grallelishq.cloud"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "abacus.grallelishq.cloud"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.157.248"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "holunder=Quartz9942"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.29.39.225"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Joscha Nolting"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "0161 47212163"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "joscha.nolting@freenet.de"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE92563552567684169629"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Henrike Dittmer"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Sperlingsgasse 140, 67373 Würzburg"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Secret",
+   "mutation": "unseen:base32",
+   "forms": [
+    "HEYGCYJYGU2TSZBSMI2TSZBXGZSTOMDBMRTGKNJTGBQWCNLEGA4GCZRVGM3GKODB",
+    "90aa8559d2b59d76e70adfe530aa5d08af536e8a"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "server/journal.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Token",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "oZHRKncoP",
+    "Zl0tx442pkM6oomVhvHJ4",
+    "JJEhtjUmQhdLpK",
+    "oZHRKncoPZl0tx442pkM6oomVhvHJ4JJEhtjUmQhdLpK"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "server/journal.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Secret",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "rExmH_tG5f1z9lT_gj7nQxbjjUShFkAblPnwC_KPDiJJZ",
+    "eRkzU_gT5s1m9yG_tw7aDkowwHFuSxNoyCajP_XCQvWWM"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "src/api/emberClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "API",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0078\\u006f\\u0078\\u0062\\u002d\\u0039\\u0039\\u0037\\u0034\\u0038\\u0035\\u0039\\u0037\\u0034\\u0030\\u0034\\u0035\\u002d\\u0037\\u0034\\u0031\\u0038\\u0036\\u0032\\u0031\\u0038\\u0036\\u0030\\u0032\\u0037\\u0039\\u002d\\u0051\\u0046\\u0042\\u0044\\u0055\\u004d\\u004a\\u0056\\u006b\\u0068\\u0055\\u0074\\u0034\\u006d\\u006c\\u0055\\u0031\\u0066\\u0069\\u0074\\u0036\\u0034\\u0055\\u0049",
+    "xoxb-997485974045-7418621860279-QFBDUMJVkhUt4mlU1fit64UI"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "src/api/emberClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "schlüsselblume*Harbor5602"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "src/api/emberClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Token",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "U09XM3RpTWtleHN",
+    "KckFzTTdPRTlBSmQ5Q2V5WHVpalNM",
+    "U09XM3RpTWtleHNKckFzTTdPRTlBSmQ5Q2V5WHVpalNM",
+    "SOW3tiMkexsJrAsM7OE9AJd9CeyXuijSL"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Bfgjvaq-9356",
+    "Ostwind-9356"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 32,
+   "category": "Token",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "uCXVpKk86G3BmFT5wGUXY7HKwFY0weIzc"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "test/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Yasmin Ostrowski"
+   ]
+  },
+  {
+   "id": 34,
+   "file": "test/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "yasmin.ostrowski@t-online.de"
+   ]
+  },
+  {
+   "id": 35,
+   "file": "test/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE96208773493153569538"
+   ]
+  },
+  {
+   "id": 36,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Florian Rademacher"
+   ]
+  },
+  {
+   "id": 37,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "florian.rademacher@freenet.de"
+   ]
+  },
+  {
+   "id": 38,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE29800743668808964095"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 2,
+   "value": "4a557305-ef28-4560-89a3-04db3fcbbb6c"
+  },
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 3,
+   "value": "etl_runner"
+  },
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 7,
+   "value": "changeme"
+  },
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "63bd5436fd0994ee9859928e27dcbf6105dae3567041678e2a72260713b99137"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3.16.3"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "backup"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 12,
+   "value": "platform@grallelishq.cloud"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "proxy.golang.org"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "482679586cc1b3f0687523b8685d80e7a2c7b65b9cb70f824d02d2f9f2e6b1d1"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.grallelishq.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.grallelishq.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "grallelishq.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "192.0.2.10"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 13,
+   "value": "7.13.14"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 25,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@grallelishq.cloud"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 15,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "server/journal.js",
+   "source": "synthetic",
+   "line": 14,
+   "value": "3000"
+  },
+  {
+   "file": "server/journal.js",
+   "source": "synthetic",
+   "line": 16,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "src/api/emberClient.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3000"
+  },
+  {
+   "file": "src/api/emberClient.ts",
+   "source": "synthetic",
+   "line": 7,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "hooks.slack.com"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 5,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 32,
+   "value": "app_gral"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 34,
+   "value": "app_gral"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 36,
+   "value": "sha384-2HUeu1fyyytDsGrupgJWRAs0gtGUk3THoUDuoAs4so95qHHMeKILdAGskkH6dXDi"
+  },
+  {
+   "file": "test/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "test/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "test/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "Jane Doe"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "jane.doe@example.com"
+  }
+ ]
+}

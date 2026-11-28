@@ -1,0 +1,694 @@
+{
+ "repo": "u22d56d5",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "hopper.lumoimar-labs.io"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "lattice.lumoimar-labs.io"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Jarne Albrecht"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 513 66 19"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "jarnealbrecht82@gmx.net"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL75INGB0038261387"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Malte Claassen"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tulpenring 28, 64848 Leipzig"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "ZTM4NzU2YWRjODM5NzAwYTEzNTJ",
+    "jYWVjM2YwMmMyZTk=",
+    "ZTM4NzU2YWRjODM5NzAwYTEzNTJjYWVjM2YwMmMyZTk=",
+    "e38756adc839700a1352caec3f02c2e9"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 38,
+   "category": "API",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "9h7Mvh1",
+    "LjDPgR",
+    "L7g7aclSQ72FgEva",
+    "1PMhVp",
+    "9h7Mvh1LjDPgRL7g7aclSQ72FgEva1PMhVp"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Holunder%3D455%2Apebble",
+    "Holunder=455*pebble"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0aa0eb8d45f9bace2-gy6j72e7.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 1,
+   "category": "Password",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "Npv5J0TJg5AG?51"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Tundr?Brombeere=1583"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Marble~818"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "4013=Ember?"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "API",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "zk-live-BaP91dfKm4fJNxTYCcABDdZRu7pFPc2HbXnD"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/main/java/com/lumoimar/mint/client/PayrollClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Florian Iversen"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/main/java/com/lumoimar/mint/client/PayrollClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "f.iversen@gmx.net"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/main/java/com/lumoimar/mint/client/PayrollClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "106, 117, 110, 105, 112, 101, 114, 33, 71, 108, 97, 99, 105, 101, 114, 50, 53, 57, 50",
+    "juniper!Glacier2592"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/java/com/lumoimar/mint/config/MintConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "fathom.lumoimar-labs.io"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/java/com/lumoimar/mint/config/MintConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Password",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0039\\u0035\\u0032\\u0037\\u002e\\u004b\\u0069\\u0065\\u0073\\u0065\\u006c\\u002d",
+    "9527.Kiesel-"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/main/java/com/lumoimar/mint/config/MintConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 25,
+   "category": "API",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "vxp_live_GQBLL5yIx3zsjmqU1XqzpIYrCW0ee1d4cJw"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "M9wHNeALs~84"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Token",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "UDhnHIvLNaDHeisk",
+    "9u8SmeBeKLohQDtBJvO6zw",
+    "UDhnHIvLNaDHeisk9u8SmeBeKLohQDtBJvO6zw"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Schne_Uhrwerk-7838"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.193.124.72"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "API",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "glpat-9x8m9BpRhDH9js",
+    "-XXw4L",
+    "glpat-9x8m9BpRhDH9js-XXw4L"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0de2c19c796cee5ac-ymlr1y6t.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "JMWGIfNo81X5azy7Sh4oP054xk7TyAcQU4M"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Wiebke Ostrowski"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "wiebkeostrowski87@proton.me"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE94267506989635169666"
+   ]
+  },
+  {
+   "id": 34,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 32,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "nE04uiKafP96?99",
+    "aR04hvXnsC96?99"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "a19a2fd254c4ef611a923a24bf5272548834eb8cd1215918a53564d269b4e6d7"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "9.26.40"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 10,
+   "value": "platform@lumoimar-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.lumoimar-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.lumoimar-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "lumoimar-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@lumoimar-labs.io"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 7,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 9,
+   "value": "sha384-32ATCOJX/Gl9Q04TBdpuuZmYneN8M8cOfrudGspbmjY+w7I6N7D/s4OQvdmSgZMf"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "s3.eu-central-1.amazonaws.com"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 5,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 2,
+   "value": "deploy"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.lumoimar-labs.io"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 5,
+   "value": "0.25"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "9.14.6"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "www.lumoimar-labs.io"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "979478c50e0e254fc436c38b39dca33ebab295b95ed35d797469e5be739c9885"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "backup"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 7,
+   "value": "deploy"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 11,
+   "value": "proxy.golang.org"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 14,
+   "value": "66a1ef8e74e0616b033d336ebdd0c402cc0dd718"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 12,
+   "value": "a1c7a796977827eda4c762ef907256428e9d02193d38d9527633e8ae481f7b2b"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "src/main/java/com/lumoimar/mint/client/PayrollClient.java",
+   "source": "synthetic",
+   "line": 12,
+   "value": "bddf2b27d6b4a0a4de89985413bce22ff396a6c0"
+  },
+  {
+   "file": "src/main/java/com/lumoimar/mint/config/MintConfig.java",
+   "source": "synthetic",
+   "line": 12,
+   "value": "cc907724ac36ed20482c7644a57a1bfff35f088b"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "deploy"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "[local, dev, dev]"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "svc_relay"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 19,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 22,
+   "value": "203.0.113.80"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 8,
+   "value": "login.microsoftonline.com"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 25,
+   "value": "Unir n avpr qnl"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 28,
+   "value": "\"exports\", \"invoices\", \"v2\""
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 35,
+   "value": "3d670cf7-efca-4203-96bb-4d5b766b1713"
+  }
+ ]
+}

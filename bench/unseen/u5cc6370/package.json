@@ -1,0 +1,18 @@
+{
+  "name": "@vardouquist/kiln",
+  "version": "8.8.5",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test",
+    "publish:docs": "curl -fsS -u docs:Pebble.4788 -T dist/docs.tgz https://fathom-db.cluster-ro-box8mkwv5nky.eu-south-1.rds.amazonaws.com/upload/"
+  },
+  "dependencies": {
+    "express": "^4.18.5",
+    "pg": "^8.10.0",
+    "zod": "^3.20.7"
+  },
+  "publishConfig": {
+    "registry": "https://quarry4.rz-sued.corp.vardouquist.lan/npm/"
+  }
+}

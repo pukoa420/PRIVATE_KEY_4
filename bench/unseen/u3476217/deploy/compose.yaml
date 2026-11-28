@@ -1,0 +1,21 @@
+services:
+  abacus:
+    image: ghcr.io/havnenix/abacus:3.16.37
+    environment:
+      LOG_LEVEL: info
+      CACHE_URL: "rediss://:Dq0jjRMoUHZGL1~17@vpce-002f4bd0657b6b0bc-fbixsngh.execute-api.eu-west-1.vpce.amazonaws.com:6380/1"
+      LOG_LEVEL: info
+      PUBLIC_URL: https://www.havnenix-labs.io
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:26908e78393f1fe333e1a3535e2528bd712b428c45cb743ffae4644c4ac5737a
+    environment:
+      POSTGRES_USER: beacon_rw
+      ZUGANGSTOKEN_ALT: "poVGyu4w7QhgRX7xs1QhjaZUeWDYQKFf"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

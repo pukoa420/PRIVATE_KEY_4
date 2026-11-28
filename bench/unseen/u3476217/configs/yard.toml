@@ -1,0 +1,17 @@
+title = "Havnenix outpost"
+environment = "prod"
+
+[signing]
+algorithm = "HS256"
+jwt_secret = '''
+yy2l5ABWKWZOH2D1l4SIr4E1xcoqwniWOI5AnyFWyQf74pST'''
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[local_dev]
+password = "changeme"  # docker-compose default
+
+[tenant]
+id = "88949767-04cf-4b81-a3c5-69670a4d6fc8"

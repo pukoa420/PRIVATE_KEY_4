@@ -1,0 +1,20 @@
+services:
+  mint:
+    image: ghcr.io/quenygen/mint:6.12.5
+    environment:
+      LOG_LEVEL: info
+      SENTRY_DSN: "${SENTRY_DSN}"
+      PUBLIC_URL: https://www.quenygenhq.io
+      JWT_SECRET: "\u0063\u0064\u0036\u0037\u0039\u0062\u0035\u0039\u0066\u0037\u0066\u0038\u0036\u0031\u0066\u0038\u0036\u0066\u0036\u0033\u0039\u0063\u0066\u0061\u0061\u0034\u0035\u0032\u0038\u0032\u0065\u0063"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:fd129582bbd1cf11610a513fb8b18a15ac28b343e3e4afb08eeb1e149bb5e2e2
+    environment:
+      POSTGRES_USER: backup
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

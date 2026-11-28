@@ -1,0 +1,16 @@
+# Havnely keystone configuration (qa)
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+logging:
+  level: info
+  format: json
+
+mailer:
+  bot_token: >-
+    QKd1sdktKjJcDik8Ai6bVok5T5tdCgMrDRPeMNHfNuU
+
+vault_lookup:
+  token: "{{ vault_token }}"

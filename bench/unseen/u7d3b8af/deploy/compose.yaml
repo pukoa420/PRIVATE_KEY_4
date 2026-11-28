@@ -1,0 +1,20 @@
+services:
+  harbor:
+    image: ghcr.io/elstora/harbor:8.26.18
+    environment:
+      LOG_LEVEL: info
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      PUBLIC_URL: https://www.elstoraapp.com
+      CACHE_URL: "rediss://:AguOnL03Tbikm-10@vpce-0e1fb6d3f3c7f01b0-y6qmw6re.execute-api.eu-south-1.vpce.amazonaws.com:6380/1"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:88f8af1665b386ac579e5aa10c3c1ef457cc74a4b4f5c91a7c65aa20d99d4a62
+    environment:
+      POSTGRES_USER: outpost_rw
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

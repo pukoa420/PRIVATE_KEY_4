@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.parcelholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Kilian Hinrichs",
+      "email": "k.hinrichs@outlook.de",
+      "iban": "DE15216850767350515194",
+      "created": "2026-03-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.parcelholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

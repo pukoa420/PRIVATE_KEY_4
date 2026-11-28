@@ -1,0 +1,16 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_URL: https://www.torvelyhq.eu
+      HASLO: "WB8QLa3dWBFjA-60"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

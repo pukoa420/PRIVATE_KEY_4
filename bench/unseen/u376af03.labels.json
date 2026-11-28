@@ -1,0 +1,519 @@
+{
+ "repo": "u376af03",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "cmd/harbor/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Pape"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "cmd/harbor/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 447 33 54"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "cmd/harbor/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "API",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'g', 'h', 'p', '_', 'Z', '8', '2', 'I', 'G', 'p', '4', 'R', 'R', 'm', 'x', 'm', 'P', '4', 'M', 'Z', 'J', 'T', 'O', 'E', '8', 'm', 'G', 'W', 'J', 'Z', 'A', 'E', 'y', 'S', '3', 'A', 'V', 'c', 'J', 'O'",
+    "ghp_Z82IGp4RRmxmP4MZJTOE8mGWJZAEyS3AVcJO"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "configs/harbor.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "24c5YR3GHfmPIGhXlXAREfrIrMTc"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "configs/harbor.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Token",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "rPnU654ZNB42KbVdbDayRoYEwynie9gvPzXzdIqFVb"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "configs/harbor.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "IeHLIzvSGmOs*44"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "glpat-4IZFmu48jCXxmXKnNgAz"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "5416=Pusteblume#"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.22.178.88"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Secret",
+   "mutation": "unseen:plain",
+   "forms": [
+    "v2qK6T72oR0A00pGkfHCFHHuPnP9FfWPUhfk-28T9"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "lattice.grallely-labs.cloud"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "abacus.grallely-labs.cloud"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "API",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "ghp_56K2dCiDyjhpsljrOGh8u1xKh5yDRHBkTUxg"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "Secret",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "WKcNDU5pUVzsz1jLB0j3v95bk6Lal69vcxGeHur1s",
+    "JXpAQH5cHImfm1wYO0w3i95ox6Yny69ipkTrUhe1f"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "internal/store/fathom.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "LLW75HXSD4CCMVG4AIKA",
+    "AKIA4GVMCC4DSXH57WLL"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Token",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "yuv9TDnl5fSRrypvN4LHIvRarkYlugrI22DAbeAgOS"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "f43e5b1809f25066f231",
+    "e79082e2105e",
+    "f43e5b1809f25066f231e79082e2105e"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Ibtryorrer~2902",
+    "Vogelbeere~2902"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Joscha Hinrichs"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "joschahinrichs68@freenet.de"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE02990850152977686048"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "mint.grallely-labs.cloud"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtbGF0dGljZSIsIm9yZyI6ImdyYWxsZWx5IiwiaWF0IjoxNzY4MDIxOTQ4LCJzY29wZSI6ImV4cG9ydDpyZWFkIn0",
+    "wQJYFtN3UkbiZrBBU-1v8FG1Nen1ZFtqecKSg5mcNl8",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtbGF0dGljZSIsIm9yZyI6ImdyYWxsZWx5IiwiaWF0IjoxNzY4MDIxOTQ4LCJzY29wZSI6ImV4cG9ydDpyZWFkIn0.wQJYFtN3UkbiZrBBU-1v8FG1Nen1ZFtqecKSg5mcNl8"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "5594ba5338adda12e5614077592c542367e4dcc5136dbdaf813082c1e69f52f0"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3.0.30"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 10,
+   "value": "platform@grallely-labs.cloud"
+  },
+  {
+   "file": "cmd/harbor/main.go",
+   "source": "synthetic",
+   "line": 12,
+   "value": "64567e8b-5773-4620-9ed5-c6d7d1a88bcd"
+  },
+  {
+   "file": "cmd/harbor/main.go",
+   "source": "synthetic",
+   "line": 22,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "cmd/harbor/main.go",
+   "source": "synthetic",
+   "line": 24,
+   "value": "9.9.37"
+  },
+  {
+   "file": "configs/harbor.toml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "reporter"
+  },
+  {
+   "file": "configs/harbor.toml",
+   "source": "synthetic",
+   "line": 22,
+   "value": "login.microsoftonline.com"
+  },
+  {
+   "file": "configs/harbor.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "775a4537-becd-4dae-a413-e2c14dfa9d11"
+  },
+  {
+   "file": "configs/harbor.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "source": "synthetic",
+   "line": 5,
+   "value": "glpat-XXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.27.30"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 8,
+   "value": "www.grallely-labs.cloud"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "0d4fa7929628c03d14e2899c6249694188733d5ef39309f28eba38105dc25d45"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "deploy"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 6,
+   "value": "REPLACE_WITH_TOKEN"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "9.9.17"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 19,
+   "value": "sha512-RGXgpwTaZgF5Z9yP3FyxyjZw/7fb8hkLg61Ll2lNMiFI6zwX9haBXcPqsmHDBc3N0qHmHmjHc04SyHsXOfFq5g=="
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.grallely-labs.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.grallely-labs.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "grallely-labs.cloud"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 12,
+   "value": "3.25.35"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 14,
+   "value": "grallely-agent/5.1.29"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 17,
+   "value": "2eef3b0483721d42ae4655e8731e57cd6d58673e1e5123bbbc4310243fd49400"
+  },
+  {
+   "file": "internal/store/fathom.go",
+   "source": "synthetic",
+   "line": 4,
+   "value": "ba89efb2-4a59-43c0-ace1-926d8f372286"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 17,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 19,
+   "value": "4ba323504927a0f6c358d83185c2a2be428a44d70830192d8dd298f27fa38560"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 23,
+   "value": "Unir n avpr qnl"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 7,
+   "value": "sha384-CVXTGn5jr20xHwyxAfGptpIn43o81m6JnO3DWBGMf2uyqZDk6gHByBgKPONI+mt/"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 9,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 11,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  }
+ ]
+}

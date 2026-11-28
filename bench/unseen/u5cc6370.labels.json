@@ -1,0 +1,552 @@
+{
+ "repo": "u5cc6370",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "falcon#Pebble6004"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "rrvBVzp0G-14"
+   ]
+  },
+  {
+   "id": 3,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "payroll4.dc1.corp.vardouquist.lan"
+   ]
+  },
+  {
+   "id": 4,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.181.121.160"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "sk_live_cpmAIPhWcRDs7fisWUmu062R5VJh"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Ostwi-Wanderweg!1652"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-fathom-alb-5351248822.eu-south-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "harbor^Marble4258"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "TpRlw9i2Ct16ErZ5jZlVd42NEFjSiiekKAbZoZxJQ2"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.20.107.66"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "b11ymHsmoeqvOntzk11NUtSEmEj3yKtyTrvnUG5TCXAI"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Selin Gerdes"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "0170 89648505"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "selin.gerdes@gmx.net"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE94814584171671069245"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Okan Eilers"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Kastanienweg 9, 93759 Freiburg"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "Pebble.4788"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "fathom-db.cluster-ro-box8mkwv5nky.eu-south-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "quarry4.rz-sued.corp.vardouquist.lan"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Password",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "5344+knabdnaS",
+    "Sandbank+4435"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Qnpuobqra!1587",
+    "Dachboden!1587"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 25,
+   "category": "API",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "qrk_TBfx",
+    "U8tco",
+    "7L72eCEixMmiOYWzU2BNjsd1g",
+    "qrk_TBfxU8tco7L72eCEixMmiOYWzU2BNjsd1g"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "test/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tamara Pape"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "test/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "tamarapape87@outlook.de"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "test/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT616746165838300662"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Okan Ortmann"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "okanortmann66@gmx.net"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE36332946787360054057"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 2,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 7,
+   "value": "d8eff648-fb9b-49ce-ac8b-12757b71a4ab"
+  },
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 11,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "3d2d64d4f846052e263ede8e7acc3468e55c684fd4500c74872ddf0898d81b37"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "2.17.21"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@vardouquistapp.com"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "etl_runner"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "svc_forge"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "[local, dev, dev]"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "8.18.37"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "3bb62526d67d40aaa430cac14a9db7c1eb1e5efa556fa16a17f7ff028a4f91f5"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "pypi.org"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 17,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@vardouquistapp.com"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.8.5"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^4.18.5"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^8.10.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 13,
+   "value": "^3.20.7"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 16,
+   "value": "192.0.2.10"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 18,
+   "value": "eb073a812488c0c6d8a2e7ae97289ad75aca4f4c5a1d21911ca03b13fa427bfe"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 23,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 27,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 41,
+   "value": "13, 10"
+  },
+  {
+   "file": "test/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "test/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "test/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "Jane Doe"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "jane.doe@example.com"
+  }
+ ]
+}

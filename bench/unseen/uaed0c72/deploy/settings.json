@@ -1,0 +1,24 @@
+{
+  "apiToken": "REPLACE_WITH_TOKEN",
+  "locales": [["de", "Deutsch"], ["en", "English"]],
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "bundle": {
+    "file": "vendor.min.js",
+    "integrity": "sha512-BNlFbzlBlstjWKXaQSeaMjTihBmnqh8xGurg2JcDnCgAwWYeJpQKpYheYxbUQHy8w6e4DKbeYhds++4L2OjBVQ=="
+  },
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "jorvorum-prod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgclKPne9BmtRPhVrJ\n4zFcYGXu381W1GgUI5lJVMI2g5koUQDQgAEj7bo2qVLp5ucLEFuvST3omaZNKqpJ\nCIZHDSSJNLq/ObQ9qaUFUowpZi0uVbVxDJ2/1K7HfgP3YxPrPjwbX8UtQ\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "features": {
+    "newMeterLayout": false,
+    "asyncExports": true
+  },
+  "apiToken": "REPLACE_WITH_TOKEN",
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "reportsApi": {
+    "baseUrl": "https://lattice.grallely-labs.cloud/v1",
+    "timeoutMs": 8000
+  },
+  "schemaVersion": "9.9.17",
+  "bundle": {
+    "file": "vendor.min.js",
+    "integrity": "sha512-RGXgpwTaZgF5Z9yP3FyxyjZw/7fb8hkLg61Ll2lNMiFI6zwX9haBXcPqsmHDBc3N0qHmHmjHc04SyHsXOfFq5g=="
+  }
+}

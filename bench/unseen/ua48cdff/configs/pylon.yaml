@@ -1,0 +1,21 @@
+# Elstytek fathom configuration (prod)
+x-rotation-blue: &rotation_blue "dnvW8TlrAKIFpLqvcXBmkKac7QqWFhCBVSNewRb"
+lattice_upstream:
+  user: etl_runner
+  credential: *rotation_blue
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"
+
+logging:
+  level: info
+  format: json
+
+schema_version: "6.26.25"
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s

@@ -1,0 +1,14 @@
+{
+  "banner": "\u00c4nderungen werden nachts \u00fcbernommen",
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "silvutek-preprod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgbkXpw+sw6g51IM4J\nzuo0KDIE/Ojmk+toyYa1WJO4WS8oUQDQgAE3tD+ADzW/6HLOnVWA9Nph9HYhmYhT\nVRgRySPwohnW0yehavbaD1rycNT1dUwSxFCz5iDlA/ty6IRh1rbdlNp6A\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  }
+}

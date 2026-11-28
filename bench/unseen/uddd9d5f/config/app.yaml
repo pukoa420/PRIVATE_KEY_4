@@ -1,0 +1,26 @@
+# Wexlemar beacon configuration (preprod)
+schema_version: "5.19.25"
+
+features:
+  new_customer_layout: false
+  async_exports: true
+
+crypto:
+  ldap_bind_password: "\x53\x63\x68\x6e\x65\x21\x4b\x72\x61\x6e\x69\x63\x68\x2e\x34\x35\x35\x32"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+upstream_mirror: https://hooks.slack.com/
+
+webhooks:
+  billing_api_key: "zk-live-O7\
+    bn4gnWNvbTS7tEW7sj2gNPFStp2"
+
+x-shared-ref: &shared_ref "5cf0c8a418ec5c81539b2138e63f5c963606a5a5"
+cargo_upstream:
+  user: etl_runner
+  credential: *shared_ref

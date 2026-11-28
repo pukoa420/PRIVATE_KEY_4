@@ -1,0 +1,19 @@
+# Vardoorum bastion configuration (staging)
+upstream_mirror: https://objects.githubusercontent.com/
+
+# example from the vendor docs, not ours
+example_peer: "198.51.100.7"
+
+x-upstream-val: &upstream_val "1Ox4SOHJJZoPgh4hEg9vZ2zyrbGa5eEtXWErL"
+lattice_upstream:
+  user: backup
+  credential: *upstream_val
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+vault_lookup:
+  token: "{{ vault_token }}"

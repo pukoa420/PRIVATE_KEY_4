@@ -1,0 +1,19 @@
+{
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "silvilis-preprod",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgl4bznn/RnMS16eDC\nNH05xrrOMg4yYocqugtPLL+085IoUQDQgAEnzgnXASOvXcKxGZZwVV6bx2DEG6Nv\n2iL7Xsf4/X7Z5JcMOyrQXDcCJqxn2CJVoQju3+Dvx22vL34y/TBJ5DkEw\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "features": {
+    "newInvoiceLayout": false,
+    "asyncExports": true
+  },
+  "statusPage": "https://s3.eu-central-1.amazonaws.com/status",
+  "apiToken": "REPLACE_WITH_TOKEN"
+}

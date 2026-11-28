@@ -1,0 +1,16 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      BROKER_PASSWORD: "Pebbl=Hafenkran*3416"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

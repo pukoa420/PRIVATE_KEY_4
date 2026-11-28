@@ -1,0 +1,24 @@
+x-db-rotation: &db_rotation "557=Teekanne!"
+
+services:
+  beacon:
+    image: ghcr.io/corvewick/beacon:8.8.23
+    environment:
+      LOG_LEVEL: info
+      CACHE_URL: "rediss://:gewitter!Glacier3974@172.31.152.76:6380/1"
+      LOG_LEVEL: info
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      DB_PASSWORD: *db_rotation
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:1f8f4107a32d6bd28052c5bdf54bfb890e3073b7ff3861955e5d18d235e92b94
+    environment:
+      POSTGRES_USER: backup
+      POSTGRES_PASSWORD: *db_rotation
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

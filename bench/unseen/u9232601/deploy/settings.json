@@ -1,0 +1,19 @@
+{
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "silvemar-qa",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgXm8+QbydyyPzC1kW\ncA+IYonLe5Mk2SavqzHr/BkOQJsoUQDQgAEGeUvkAnlCwgXzbTMV5/ZlijcgMCUp\nPPFfdX6pSaLQEbzvYLIwWkKretin4/ZUwqNiORIZmMJ7dYEop4xktDXuw\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "apiToken": "REPLACE_WITH_TOKEN",
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "replicaLogins": [
+    ["eu-1", ["svc_pylon", "Ostwi*Schneeflocke~6992"]],
+    ["local", ["dev", "dev"]]
+  ],
+  "statusPage": "https://api.stripe.com/status"
+}

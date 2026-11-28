@@ -1,0 +1,18 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      ZUGANGSSCHLUESSEL: "sgw_prod_XS6LtcYAdd07R5L2jCqkdHpgvB3B"
+      MAPS_API_KEY: "${MAPS_API_KEY:-qrk_PPT6Cq4k4btnTyf917ADRKgfUsBjbx3l}"
+      PUBLIC_URL: https://www.wexlosto-labs.io
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

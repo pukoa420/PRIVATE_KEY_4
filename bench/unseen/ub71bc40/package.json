@@ -1,0 +1,14 @@
+{
+  "name": "@quenuvia/nexus",
+  "version": "1.23.18",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.17.7",
+    "pg": "^8.12.0",
+    "zod": "^3.20.9"
+  }
+}

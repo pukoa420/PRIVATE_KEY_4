@@ -1,0 +1,515 @@
+{
+ "repo": "u0551f0f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "sorrel.Lantern9092"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cargo-db.cluster-ro-7bybw1d3257a.eu-central-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "AKIAVY67YQNSVW4JLVW2"
+   ]
+  },
+  {
+   "id": 4,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "13!Schneeflocke@"
+   ]
+  },
+  {
+   "id": 5,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Strandkorb?6772"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "6146_Meadow*"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "API",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "vxp_live_iQnD1Qaq970HXdd12ktEnV3TBcgMqJ9Zv6"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Secret",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "0f5f084a9aec042e1bb84d295c0673e5"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "Hafen!Kastanie-5447"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0f13d15dbb5378633-tl32gz99.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-abacus-alb-2298980516.eu-central-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:pgpass-netrc",
+   "forms": [
+    "Moorlilie=7509"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "bastion-db.cluster-ro-c58pshkmtj0u.eu-central-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "API",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "kbko-398337385983-3130867793179-PqP1e0T5vJ3ffhRep54fAbe6",
+    "xoxb-398337385983-3130867793179-CdC1r0G5iW3ssuErc54sNor6"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "server/fathom.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Token",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x66\\x34\\x6f\\x37\\x55\\x6c\\x50\\x54\\x31\\x65\\x75\\x58\\x51\\x53\\x39\\x68\\x30\\x32\\x58\\x70\\x75\\x6c\\x53\\x31\\x59\\x6d\\x41\\x47\\x4d\\x62\\x75\\x39\\x36\\x33\\x57\\x54\\x72\\x34\\x75\\x49\\x41",
+    "f4o7UlPT1euXQS9h02XpulS1YmAGMbu963WTr4uIA"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "server/fathom.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 36,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "fröschlein_Juniper3061"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/api/droverClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Regenbogen.9711"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/api/droverClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cargo-cache.jrexhn.ng.0001.euc1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtZmF0aG9tIiwib3JnIjoibHVtb2VzdG8iLCJpYXQiOjE3Njg5NzkwNjcsInNjb3BlIjoiYWRtaW4ifQ",
+    "kW98cD3u1n4qtSNZuNZNQGOkfzkRdZs7p4yOWI5QXz0",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtZmF0aG9tIiwib3JnIjoibHVtb2VzdG8iLCJpYXQiOjE3Njg5NzkwNjcsInNjb3BlIjoiYWRtaW4ifQ.kW98cD3u1n4qtSNZuNZNQGOkfzkRdZs7p4yOWI5QXz0"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:charcode-vars",
+   "forms": [
+    "98, 101, 114, 110, 115, 116, 101, 105, 110, 95, 90, 101, 112",
+    "104, 121, 114, 56, 51, 54, 51",
+    "bernstein_Zephyr8363"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Token",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "vcqpfX",
+    "53Pd1w57bb",
+    "6bG",
+    "ADfDn6H5qrQGTSLINnfD",
+    "vcqpfX53Pd1w57bb6bGADfDn6H5qrQGTSLINnfD"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "test/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Jarne Quast"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "test/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "j.quast@web.de"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "test/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT649963503333532811"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Malte Reinke"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "maltereinke78@icloud.com"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT249566048238606239"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 4,
+   "value": "www.lumoesto.eu"
+  },
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 8,
+   "value": "glpat-XXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 4,
+   "value": "svc_cargo"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "svc_cargo"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "5fa00dd2b7a3fc2a705b815624d33fc1f9e27927e977ac379df2fc1b9f968051"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 26,
+   "value": "changeme"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.13.21"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^4.17.3"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^8.8.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 13,
+   "value": "^3.22.6"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 10,
+   "value": "svc_warden"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "198.51.100.23"
+  },
+  {
+   "file": "server/fathom.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "\"api\", \"v2\", \"meters\""
+  },
+  {
+   "file": "server/fathom.js",
+   "source": "synthetic",
+   "line": 7,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "server/fathom.js",
+   "source": "synthetic",
+   "line": 36,
+   "value": "backup"
+  },
+  {
+   "file": "server/fathom.js",
+   "source": "synthetic",
+   "line": 38,
+   "value": "backup"
+  },
+  {
+   "file": "src/api/droverClient.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "svc_abacus"
+  },
+  {
+   "file": "src/api/droverClient.ts",
+   "source": "synthetic",
+   "line": 9,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 10,
+   "value": "13, 10"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 16,
+   "value": "registry.npmjs.org"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 38,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 17,
+   "value": "9.22.39"
+  },
+  {
+   "file": "test/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "test/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "test/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "Jane Doe"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "jane.doe@example.com"
+  }
+ ]
+}

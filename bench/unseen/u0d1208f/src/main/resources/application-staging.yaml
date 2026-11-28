@@ -1,0 +1,15 @@
+# Lumoovia tally configuration (staging)
+reporting:
+  jwt_secret: "${LUMOOVIA_JWT_SECRET:-rzNPWF4i3-z0lWNyCrRr9dRcFCySUF0qxGyOd4psDj4}"
+
+integration:
+  material: "\u0065\u0064\u0031\u0038\u0065\u0038\u0066\u0030\u0031\u0061\u0034\u0036\u0039\u0037\u0036\u0033\u0033\u0066\u0033\u0066\u0066\u0034\u0034\u0063\u0038\u0066\u0036\u0038\u0066\u0064\u0032\u0061"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+# example from the vendor docs, not ours
+example_peer: "198.51.100.23"

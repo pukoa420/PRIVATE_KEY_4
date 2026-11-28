@@ -1,0 +1,455 @@
+{
+ "repo": "uf3b4385",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "config/preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Token",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "6uN5krM644oeKhE7lOh9G97",
+    "PllpnX4dqdIuv",
+    "6uN5krM644oeKhE7lOh9G97PllpnX4dqdIuv"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "config/preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "zitronenfalter+Ember5639"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "config/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgl4bznn/RnMS16eDC",
+    "NH05xrrOMg4yYocqugtPLL+085IoUQDQgAEnzgnXASOvXcKxGZZwVV6bx2DEG6Nv",
+    "2iL7Xsf4/X7Z5JcMOyrQXDcCJqxn2CJVoQju3+Dvx22vL34y/TBJ5DkEw"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.226.88.234"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "zaunkoenig-Ember9192"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "tally-06.silvilis.priv"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "quarry.silvilis.eu"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "scripts/rotate_logs.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Token",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "3HWOKQ1hOT8ZUPzCX7Ka4uaJ3G",
+    "SQoiZD09gABYhh9",
+    "3HWOKQ1hOT8ZUPzCX7Ka4uaJ3GSQoiZD09gABYhh9"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "API",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "6f526f364e493469353339345232766630376d6f724f635861306768",
+    "oRo6NI4i5394R2vf07morOcXa0gh"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 52,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "jGhI859sak7yr.96",
+    "wTuV859fnx7le.96"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "src/silvilis_forge/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 27,
+   "category": "API",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "115, 107, 95, 108, 105, 118, 101, 95, 54, 100, 113, 69, 85, 57, 122, 115, 71, 120, 82, 107, 122, 105, 109, 118, 102, 114, 56, 68, 90, 108, 107, 87, 122",
+    "sk_live_6dqEU9zsGxRkzimvfr8DZlkWz"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/silvilis_forge/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "Secret",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "4df27c9d32aa500cfca219e237705bf7d309c27b7e88f45da5bb60fd22ba6cbb",
+    "bbc6ab22df06bb5ad54f88e7b72c903d7fb507732e912acfc005aa23d9c72fd4"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/silvilis_forge/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 45,
+   "category": "Secret",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "116, 121, 79, 114, 68, 72, 84, 95, 122, 65, 45, 54, 84, 71, 97, 73, 105, 73, 78, 122, 68, 97, 54, 107, 78, 116, 69, 70, 55, 100, 67, 56, 66, 76, 53, 99, 69, 105, 76, 79, 87, 99, 84, 112, 68",
+    "tyOrDHT_zA-6TGaIiINzDa6kNtEF7dC8BL5cEiLOWcTpD"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "tests/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Ines Kuhlmann"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "tests/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "ines.kuhlmann@proton.me"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "tests/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL93INGB2158364649"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "tests/test_forge_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Merle Rademacher"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "tests/test_forge_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "m.rademacher@mailbox.org"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "tests/test_forge_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+49 156 3819 4673"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "web/static/forge-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Secret",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x5f\\x30\\x63\\x53\\x36\\x77\\x6a\\x50\\x4f\\x35\\x4a\\x4a\\x45\\x33\\x5f\\x4e\\x30\\x4c\\x77\\x56\\x6b\\x47\\x6a\\x34\\x64\\x37\\x6a\\x7a\\x57\\x62\\x49\\x32\\x6d\\x41\\x5f\\x71\\x76\\x31\\x46\\x5a",
+    "_0cS6wjPO5JJE3_N0LwVkGj4d7jzWbI2mA_qv1FZ"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "web/static/forge-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Token",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "EeDSjoo8JkyfrSP",
+    "fGGgBW",
+    "drIiS3",
+    "G476vnGz",
+    "EeDSjoo8JkyfrSPfGGgBWdrIiS3G476vnGz"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "config/preprod.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "d95726e8cfe2c40a61384abebc69965d8f04f189da1f4bd66ecec61fe06519c3"
+  },
+  {
+   "file": "config/preprod.yaml",
+   "source": "synthetic",
+   "line": 19,
+   "value": "svc_gantry"
+  },
+  {
+   "file": "config/preprod.yaml",
+   "source": "synthetic",
+   "line": 22,
+   "value": "svc_gantry"
+  },
+  {
+   "file": "config/preprod.yaml",
+   "source": "synthetic",
+   "line": 30,
+   "value": "00425930-0c4e-42ff-a116-dbc6bc1aad59"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "s3.eu-central-1.amazonaws.com"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "REPLACE_WITH_TOKEN"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 7,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 20,
+   "value": "ledger_rw"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.silvilis.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.silvilis.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "silvilis.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "scripts/rotate_logs.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "scripts/rotate_logs.sh",
+   "source": "synthetic",
+   "line": 18,
+   "value": "aGVhbHRoeQ=="
+  },
+  {
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "source": "synthetic",
+   "line": 25,
+   "value": "Gunaxf sbe grfgvat"
+  },
+  {
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "source": "synthetic",
+   "line": 31,
+   "value": "\\x1b[31m"
+  },
+  {
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "source": "synthetic",
+   "line": 32,
+   "value": "\\x1b[0m"
+  },
+  {
+   "file": "src/silvilis_forge/jobs/ember_sync.py",
+   "source": "synthetic",
+   "line": 36,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "src/silvilis_forge/settings.py",
+   "source": "synthetic",
+   "line": 24,
+   "value": "127.0.0.1"
+  },
+  {
+   "file": "src/silvilis_forge/settings.py",
+   "source": "synthetic",
+   "line": 33,
+   "value": "2.14.27"
+  },
+  {
+   "file": "tests/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "tests/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "tests/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tests/test_forge_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_forge_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_forge_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/forge-widget.js",
+   "source": "synthetic",
+   "line": 27,
+   "value": "\\x1b[2m"
+  }
+ ]
+}

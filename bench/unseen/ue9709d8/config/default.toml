@@ -1,0 +1,18 @@
+title = "Havnely cargo"
+environment = "qa"
+
+[logging]
+level = "info"
+json = true
+
+[signing]
+algorithm = "HS256"
+geo_api_key = """
+xoxb-846454369750-5923399661504-DS0efHjkiUAzWrxFfvJhgqm4"""
+
+[artifact]
+sha256 = "621cb08ce87675bcf24fba50d0c4a5ccba0854f843ea1d496894fa2410d66f88"
+
+[retry]
+attempts = 5
+max_delay_s = 30

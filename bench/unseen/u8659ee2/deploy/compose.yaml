@@ -1,0 +1,21 @@
+services:
+  pylon:
+    image: ghcr.io/melkibel/pylon:8.3.2
+    environment:
+      LOG_LEVEL: info
+      BILLING_API_KEY: "${BILLING_API_KEY:-sk_live_5EvRqub2dxEAvTyWfRgfzmT4V}"
+      SENTRY_DSN: "${SENTRY_DSN}"
+      SESSION_SECRET: "\u0052\u0030\u0065\u0062\u0039\u0077\u006d\u006c\u002d\u0055\u0072\u0076\u0054\u0037\u0038\u0034\u0066\u006c\u0039\u0056\u0071\u0047\u006a\u0036\u0063\u0079\u0063\u0069\u0077\u0064\u0074\u0079\u0030\u0052\u0032\u0047\u0065\u0038\u007a\u005a\u005f\u004c\u0038\u006a\u004b\u0033\u004b\u0043"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:cae7d4e56229dc091ac6fff07cc6c6e7b8a5959358a92d438386a3688adb1e15
+    environment:
+      POSTGRES_USER: svc_kiln
+      LOSUNG: "willow_Saffron236"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

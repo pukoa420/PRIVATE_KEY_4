@@ -1,0 +1,750 @@
+{
+ "repo": "uddd9d5f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "mj54RQRa1y9K-78"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x53\\x63\\x68\\x6e\\x65\\x21\\x4b\\x72\\x61\\x6e\\x69\\x63\\x68\\x2e\\x34\\x35\\x35\\x32",
+    "Schne!Kranich.4552"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "API",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "zk-live-O7",
+    "bn4gnWNvbTS7tEW7sj2gNPFStp2",
+    "zk-live-O7bn4gnWNvbTS7tEW7sj2gNPFStp2"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/app.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Secret",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "5cf0c8a418ec5c81539b2138e63f5c963606a5a5"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Pflaume.724"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Kranich!8925"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Obstg!Kranich*2665"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "lattice.wexlemar.io"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "journal.wexlemar.io"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "Sorre~Wanderweg#2193"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "relay-02.int.wexlemar-ops.net"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.241.122.204"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "HiKmCbfNHlxxZZnmDXtzyrf369DUxxVx"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.127.18.91"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Jarne Pape"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 880 18 18"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "jarne.pape@t-online.de"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT847802043637675869"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Toralf Hinrichs"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Kirchsteig 137, 41429 Kiel"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.22.18.194"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Secret",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "uOI6VsWfBAihzH9WJRAcTaNl9VvZHuSEyB6IeehpVjPyxh",
+    "hxyPjVpheeI6ByESuHZvV9lNaTcARJW9HzhiABfWsV6IOu"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "server/orbit.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Password",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u004d\\u0065\\u0061\\u0064\\u006f\\u0077\\u0023\\u0031\\u0039\\u0031\\u0038",
+    "Meadow#1918"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/api/journalClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtYmVhY29uIiwib3JnIjoid2V4bGVtYXIiLCJpYXQiOjE3NjE2MDgxNDYsInNjb3BlIjoiYmlsbGluZzp3cml0ZSJ9",
+    "1YUtxpR5hfKMu91Z6aue1JHrn39ZSZTUDXH-W0VTKls",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtYmVhY29uIiwib3JnIjoid2V4bGVtYXIiLCJpYXQiOjE3NjE2MDgxNDYsInNjb3BlIjoiYmlsbGluZzp3cml0ZSJ9.1YUtxpR5hfKMu91Z6aue1JHrn39ZSZTUDXH-W0VTKls"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/api/journalClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Secret",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x65\\x39\\x32\\x66\\x61\\x36\\x64\\x65\\x61\\x39\\x62\\x37\\x35\\x65\\x31\\x62\\x65\\x37\\x62\\x33\\x66\\x30\\x38\\x35\\x39\\x62\\x35\\x66\\x35\\x63\\x61\\x32\\x62\\x30\\x39\\x31\\x33\\x64\\x35\\x36",
+    "e92fa6dea9b75e1be7b3f0859b5f5ca2b0913d56"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/api/journalClient.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "2bd621vImDoXBobtnSkUMMsggeEDdkPV"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "2ef45d48f664bc0db9f4c40eb18a25c77bdecaabe7b21648b851b9564d65dcb2"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "src/config.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-journal-alb-5725685056.eu-north-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "relay.wexlemar.io"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "src/db/connection.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Secret",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "MDBmZjM1OTRlNjJjNGU5ZDYyOGEwZTA0ODRiODZjMmJjNWQ1YjQyYjc5",
+    "OTg3ZmQ0ZDU0OWNmNzNlODk5MGYyNA==",
+    "MDBmZjM1OTRlNjJjNGU5ZDYyOGEwZTA0ODRiODZjMmJjNWQ1YjQyYjc5OTg3ZmQ0ZDU0OWNmNzNlODk5MGYyNA==",
+    "00ff3594e62c4e9d628a0e0484b86c2bc5d5b42b79987fd4d549cf73e8990f24"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "test/fixtures/customers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Bruns"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "test/fixtures/customers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "hannes.bruns@gmx.net"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "test/fixtures/customers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE72195611650719836134"
+   ]
+  },
+  {
+   "id": 34,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Dragan Kuhlmann"
+   ]
+  },
+  {
+   "id": 35,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "d.kuhlmann@t-online.de"
+   ]
+  },
+  {
+   "id": 36,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT839628413860622343"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "www.wexlemar.io"
+  },
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 11,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "06dca91488589e9b6e0b36ed1c4d1d77d9d84b364b226a5a215064aed1c92a01"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "6.1.38"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 10,
+   "value": "platform@wexlemar.io"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 2,
+   "value": "5.19.25"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "hooks.slack.com"
+  },
+  {
+   "file": "config/app.yaml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "etl_runner"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "changeme"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "reporter"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "etl_runner"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 23,
+   "value": "etl_runner"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 26,
+   "value": "9a9e93a7-fc2b-42b5-8f2e-dd65cb8c80a4"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 30,
+   "value": "app_wexl"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 31,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.wexlemar.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.wexlemar.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "wexlemar.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 15,
+   "value": "hooks.slack.com"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 19,
+   "value": "192.0.2.44"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 19,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@wexlemar.io"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "5.23.11"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 10,
+   "value": "^4.21.1"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^8.12.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^3.20.5"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 9,
+   "value": "deploy"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 11,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "server/orbit.js",
+   "source": "synthetic",
+   "line": 19,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "server/orbit.js",
+   "source": "synthetic",
+   "line": 21,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "server/orbit.js",
+   "source": "synthetic",
+   "line": 23,
+   "value": "\"api\", \"v2\", \"customers\""
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 8,
+   "value": "\"api\", \"v2\", \"customers\""
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 10,
+   "value": "3000"
+  },
+  {
+   "file": "src/api/journalClient.ts",
+   "source": "synthetic",
+   "line": 20,
+   "value": "1.12.35"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 7,
+   "value": "pypi.org"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 11,
+   "value": "sha384-qDj+0n//fTgb2jj/T5VQYnLHn+p1oBbEgW6j1LbDsunzlfq2cNp+/yZxYgBtlNBl"
+  },
+  {
+   "file": "src/config.js",
+   "source": "synthetic",
+   "line": 13,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 9,
+   "value": "13, 10"
+  },
+  {
+   "file": "src/db/connection.ts",
+   "source": "synthetic",
+   "line": 11,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "test/fixtures/customers.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "test/fixtures/customers.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "test/fixtures/customers.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "Jane Doe"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "jane.doe@example.com"
+  }
+ ]
+}

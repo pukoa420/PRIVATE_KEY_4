@@ -1,0 +1,15 @@
+{
+  "statusPage": "https://fonts.gstatic.com/status",
+  "tenantId": "0e650504-f900-4d1c-a970-309308c84d9e",
+  "allowedPeers": ["10.67.78.52"],
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  }
+}

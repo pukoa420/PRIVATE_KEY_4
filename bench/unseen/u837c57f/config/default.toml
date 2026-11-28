@@ -1,0 +1,21 @@
+title = "Grallelis abacus"
+environment = "prod"
+
+[artifact]
+sha256 = "482679586cc1b3f0687523b8685d80e7a2c7b65b9cb70f824d02d2f9f2e6b1d1"
+
+[signing]
+algorithm = "HS256"
+partner_api_key = """
+tlm-pk-P6wtNYGHz4AfBCfhtKeqGpjuuTbArO"""
+
+[retry]
+attempts = 5
+max_delay_s = 30
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[mirror]
+url = "https://objects.githubusercontent.com/simple"

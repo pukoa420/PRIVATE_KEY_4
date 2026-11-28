@@ -1,0 +1,322 @@
+{
+ "repo": "u6e7c36f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "configs/drover.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "pflaume.Orchid2410"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "configs/drover.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "umbra-db.cluster-ro-5brvh5da8awj.eu-south-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "deploy/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "harbor!Lantern5524"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "deploy/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-037332933a0366538-m6cgoeav.execute-api.eu-south-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "deploy/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.16.186.165"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Vogel_Glockenturm#928"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.19.203.58"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Svenja Zeller"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 640 8827"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "API",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "orx-AkmIGbdJHNvL7u1ILG884hB8ulebwsEa6"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'O', 's', 't', 'w', 'i', '^', 'E', 'i', 's', 'v', 'o', 'g', 'e', 'l', '*', '4', '0', '1', '6'",
+    "Ostwi^Eisvogel*4016"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "internal/store/journal.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'b', '2', 'D', 'D', 'Z', '4', 'F', 'U', 'q', 'Q', 'S', 'j', 'h', 'M', 'y', 'N', 'f', 'G', 'x', 'Q', 'C', 'w', 'Q', 'i', 'A', 'c', 'g', 'b', 'I', 'W', 'c', 'Q', '4', '0', 'J', 'g', 'T', 'y', '6', 'I', 'V', 'Y'",
+    "b2DDZ4FUqQSjhMyNfGxQCwQiAcgbIWcQ40JgTy6IVY"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Svenja Claassen"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "s.claassen@icloud.com"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "testdata/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE70587550800440911313"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 33,
+   "category": "Secret",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%65%34%37%38%31%34%34%32%66%66%63%62%63%62%31%33%61%32%37%37%32%31%65%65%38%36%35%38%36%63%64%32%34%37%61%33%35%39%37%64%36%32%65%32%66%39%35%65%64%32%32%30%62%38%31%39%39%62%38%38%30%66%38%39",
+    "e4781442ffcbcb13a27721ee86586cd247a3597d62e2f95ed220b8199b880f89"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "configs/drover.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "ddc020873d9eab5f6134246e1b291e78c06f926cc4c109485656e0a33393fa38"
+  },
+  {
+   "file": "configs/drover.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "ce31c21c-cd75-4afa-a02c-229c8761fa50"
+  },
+  {
+   "file": "configs/drover.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "backup"
+  },
+  {
+   "file": "configs/drover.yaml",
+   "source": "synthetic",
+   "line": 11,
+   "value": "proxy.golang.org"
+  },
+  {
+   "file": "deploy/.env.qa",
+   "source": "synthetic",
+   "line": 2,
+   "value": "www.naldinixhq.cloud"
+  },
+  {
+   "file": "deploy/.env.qa",
+   "source": "synthetic",
+   "line": 4,
+   "value": "e8de06c8-2611-4645-b768-79163ce34028"
+  },
+  {
+   "file": "deploy/.env.qa",
+   "source": "synthetic",
+   "line": 6,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 2,
+   "value": "REPLACE_WITH_TOKEN"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "\\u00c4nderungen werden nachts \\u00fcbernommen"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 10,
+   "value": "etl_runner"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "dev"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 23,
+   "value": "f096751a-c7ac-4df1-8c2d-78ebc573c158"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 25,
+   "value": "7.17.35"
+  },
+  {
+   "file": "internal/store/journal.go",
+   "source": "synthetic",
+   "line": 9,
+   "value": "706f6e67"
+  },
+  {
+   "file": "internal/store/journal.go",
+   "source": "synthetic",
+   "line": 19,
+   "value": "0x50, 0x4b, 0x03, 0x04"
+  },
+  {
+   "file": "internal/store/journal.go",
+   "source": "synthetic",
+   "line": 23,
+   "value": ":8080"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/shipments.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "27ec6187-67e5-4dda-8a4d-0bc022d80f61"
+  }
+ ]
+}

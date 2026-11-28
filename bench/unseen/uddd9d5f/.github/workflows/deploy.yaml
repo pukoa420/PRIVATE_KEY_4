@@ -1,0 +1,17 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_URL: https://www.wexlemar.io
+      LOSUNG: "mj54RQRa1y9K-78"
+      SENTRY_DSN: "${SENTRY_DSN}"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh
