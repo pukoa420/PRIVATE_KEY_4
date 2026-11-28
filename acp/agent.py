@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import Future, TimeoutError
+from dataclasses import dataclass, field
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,14 +19,20 @@ from uuid import uuid4
 
 if __package__:
     from .model import ProviderError, chat, configure_provider
-    from .workspace import Edit, ToolError, Workspace, excluded
+    from .workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
     from model import ProviderError, chat, configure_provider
-    from workspace import Edit, ToolError, Workspace, excluded
+    from workspace import Edit, PlaceholderMap, ToolError, Workspace, excluded
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GATEWAY = ROOT / "starter" / "gateway.py"
 TEMP_PREFIX = "privacy-gateway-acp-"
+
+
+@dataclass
+class Session:
+    cwd: Path
+    placeholders: PlaceholderMap = field(default_factory=PlaceholderMap)
 
 
 TOOL_ARGUMENTS = {
@@ -195,9 +202,10 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
 
 
 def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
-               debug_log: Path | None, on_masked_prompt=None) -> tuple[str | None, str]:
-    workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled))
-    masked_prompt = workspace.mask(prompt)
+               debug_log: Path | None, on_masked_prompt=None,
+               *, placeholders: PlaceholderMap | None = None) -> tuple[str | None, str]:
+    workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled), placeholders)
+    masked_prompt = workspace.mask(prompt, allow_references=True)
     if on_masked_prompt is not None:
         on_masked_prompt(masked_prompt)
     messages = [
@@ -248,14 +256,14 @@ class Agent:
         self.use_model = use_model
         self.debug_log = debug_log
         self.initialized = False
-        self.sessions: dict[str, Path] = {}
+        self.sessions: dict[str, Session] = {}
         self.titled_sessions: set[str] = set()
         self.turns: dict[str, tuple[Event, Thread]] = {}
         self.permissions: dict[str, Future] = {}
         self.closed = False
         self.lock = Lock()
 
-    def prompt(self, request_id, session_id: str, cwd: Path, text: str, cancelled: Event):
+    def prompt(self, request_id, session_id: str, session: Session, text: str, cancelled: Event):
         stop_reason = "end_turn"
         error_message = "Could not sanitize the prompt or complete the provider request" if self.use_model else (
             "Could not prepare the workspace or complete the demo turn"
@@ -270,10 +278,11 @@ class Agent:
             if self.use_model:
                 edit_handler = partial(self.apply_edit, session_id, cancelled)
                 reply, stop_reason = model_turn(
-                    cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log, set_title
+                    session.cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log, set_title,
+                    placeholders=session.placeholders,
                 )
             else:
-                reply = run_turn(cwd, text, self.gateway_command, cancelled, set_title)
+                reply = run_turn(session.cwd, text, self.gateway_command, cancelled, set_title)
         except ProviderError as error:
             error_message = str(error)
             reply = None
@@ -390,7 +399,7 @@ class Agent:
             send_error(request_id, -32602, "cwd must be an existing absolute directory")
             return
         session_id = uuid4().hex
-        self.sessions[session_id] = Path(cwd).resolve()
+        self.sessions[session_id] = Session(Path(cwd).resolve())
         send(id=request_id, result={"sessionId": session_id})
         self.update_title(session_id, "New chat")
 

@@ -207,8 +207,9 @@ After approval, the agent checks that the file still matches the original and re
 as it writes the edit. File creation checks that the path is still free. Try asking
 Air to explain `main.cpp` or to rename a function in that file.
 
-The agent keeps a single local placeholder map for the turn. Model-backed mode keeps no shadow repo
-and carries no chat history between turns. The file tools skip symlinks and protected paths such as
+The agent keeps a local, in-memory placeholder map for each model-backed chat. The same value keeps
+its placeholder across turns, and later prompts can refer to earlier placeholders. Model-backed
+mode keeps no shadow repo and carries no message history between turns. The file tools skip symlinks and protected paths such as
 `.git` and `.env`.
 
 #### Inspect model traffic and choose a gateway

@@ -5,7 +5,7 @@ import json
 import os
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from stat import S_IMODE
 from tempfile import NamedTemporaryFile, TemporaryDirectory
@@ -30,23 +30,47 @@ class Edit:
     new: str
 
 
+@dataclass
+class PlaceholderMap:
+    mapping: dict[str, str] = field(default_factory=dict)
+    tokens: dict[str, str] = field(default_factory=dict)
+    reserved: set[str] = field(default_factory=set)
+    next_token: int = 1
+
+
 class Workspace:
-    def __init__(self, cwd: Path, sanitize):
+    def __init__(self, cwd: Path, sanitize, placeholders: PlaceholderMap | None = None):
         self.cwd = cwd
         self.sanitize = sanitize
-        self.mapping: dict[str, str] = {}
-        self.tokens: dict[str, str] = {}
-        self.reserved: set[str] = set()
-        self.next_token = 1
+        self.placeholders = placeholders if placeholders is not None else PlaceholderMap()
 
     def restore(self, text: str) -> str:
-        return PLACEHOLDER.sub(lambda match: self.mapping.get(match[0], match[0]), text)
+        return PLACEHOLDER.sub(lambda match: self.placeholders.mapping.get(match[0], match[0]), text)
 
-    def mask(self, text: str, filename: str = "prompt.txt") -> str:
+    def mask(self, text: str, filename: str = "prompt.txt", *, allow_references: bool = False) -> str:
+        state = self.placeholders
+        references = {}
+        if allow_references:
+            original = text
+            index = 0
+
+            def protect(match):
+                nonlocal index
+                if match[0] not in state.mapping:
+                    return match[0]
+                while True:
+                    index += 1
+                    marker = f"< ACP reference {index} >"
+                    if marker not in original:
+                        break
+                references[marker] = match[0]
+                return marker
+
+            text = PLACEHOLDER.sub(protect, text)
         literals = set(PLACEHOLDER.findall(text))
-        if literals.intersection(self.mapping):
-            raise ToolError("A literal placeholder conflicts with a token already used in this turn")
-        self.reserved.update(literals)
+        if literals.intersection(state.mapping):
+            raise ToolError("A literal placeholder conflicts with a token already used in this chat")
+        state.reserved.update(literals)
         with TemporaryDirectory(prefix="privacy-gateway-acp-") as tmp:
             root = Path(tmp)
             source = root / "in"
@@ -61,17 +85,23 @@ class Workspace:
 
         if PLACEHOLDER.sub(lambda match: local.get(match[0], match[0]), masked) != text:
             raise ToolError("The gateway could not safely round-trip this text")
+        if any(masked.count(marker) != 1 for marker in references):
+            raise ToolError("The gateway could not preserve a placeholder reference")
 
-        replacements = {}
+        replacements = dict(references)
         for local_token, value in local.items():
-            if value not in self.tokens:
-                while (token := f"<SECRET_{self.next_token}>") in self.reserved:
-                    self.next_token += 1
-                self.next_token += 1
-                self.tokens[value] = token
-                self.mapping[token] = value
-            replacements[local_token] = self.tokens[value]
-        return PLACEHOLDER.sub(lambda match: replacements.get(match[0], match[0]), masked)
+            if value not in state.tokens:
+                while (token := f"<SECRET_{state.next_token}>") in state.reserved:
+                    state.next_token += 1
+                state.next_token += 1
+                state.tokens[value] = token
+                state.mapping[token] = value
+            replacements[local_token] = state.tokens[value]
+        # Mask previously identified values even when this occurrence has no credential context.
+        known_values = sorted(state.tokens, key=len, reverse=True)
+        pattern = re.compile("|".join([*(re.escape(marker) for marker in references),
+                                       PLACEHOLDER.pattern, *(re.escape(value) for value in known_values)]))
+        return pattern.sub(lambda match: replacements.get(match[0], state.tokens.get(match[0], match[0])), masked)
 
     def resolve(self, relative: str) -> Path:
         path = self.cwd
@@ -158,8 +188,8 @@ class Workspace:
             raise ToolError("File creation requires a new path in an existing directory")
         if "\0" in text or len(text.encode("utf-8")) > MAX_FILE_BYTES:
             raise ToolError("Only text files up to 128 KiB are supported")
-        if set(PLACEHOLDER.findall(text)) - self.mapping.keys():
-            raise ToolError("Use only placeholders from this turn")
+        if set(PLACEHOLDER.findall(text)) - self.placeholders.mapping.keys():
+            raise ToolError("Use only placeholders from this chat")
         return Edit(path, None, None, text)
 
     def prepare_edit(self, relative: str, old_text: str, new_text: str) -> Edit:
@@ -179,8 +209,8 @@ class Workspace:
         revised = prefix + new_text + suffix
         new_tokens = Counter(PLACEHOLDER.findall(new_text))
         inserted = new_tokens - Counter(PLACEHOLDER.findall(old_text))
-        if inserted.keys() - self.mapping.keys():
-            raise ToolError("Use only placeholders from this turn")
+        if inserted.keys() - self.placeholders.mapping.keys():
+            raise ToolError("Use only placeholders from this chat")
         expected = Counter(PLACEHOLDER.findall(prefix)) + new_tokens + Counter(PLACEHOLDER.findall(suffix))
         if splits_placeholder or Counter(PLACEHOLDER.findall(revised)) != expected:
             raise ToolError("Keep every placeholder in the edited text intact")
