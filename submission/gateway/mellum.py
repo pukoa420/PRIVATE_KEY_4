@@ -1,4 +1,4 @@
-"""Mellum2 client for the gateway: box pool, shared verdict cache and the simulated official budget.
+"""Mellum2 client for the gateway: the official endpoint, a shared verdict cache and the simulated official budget.
 
     client = MellumClient.from_env()          # None when MELLUM_MODE is off/unset (or no URL)
     verdicts = client.judge(items, prompt_version="secret-v1",

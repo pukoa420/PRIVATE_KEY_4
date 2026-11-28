@@ -108,7 +108,7 @@ proposal id inside the prompt.
    else. The template is `.env.example`.
    ```
    MELLUM_KEY=<your key>
-   MELLUM_URL=<base URL of your self-hosted Mellum2, or https://tum-hackathon-api.labs.jb.gg>
+   MELLUM_URL=https://tum-hackathon-api.labs.jb.gg      # the default, can be left out
    # MELLUM_MODEL=JetBrains/Mellum2.1-12B-A2.5B-Thinking
    ```
    The endpoint must be OpenAI-compatible (`/v1/chat/completions`). The key is sent as

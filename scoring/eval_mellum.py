@@ -8,7 +8,7 @@
 Key and URL: put them in `.env` at the repo root (git-ignored, never committed), one per line:
 
     MELLUM_KEY=<your key>
-    MELLUM_URL=https://tum-hackathon-api.labs.jb.gg      # or your self-hosted OpenAI-compatible base URL
+    MELLUM_URL=https://tum-hackathon-api.labs.jb.gg      # the default, can be left out
     # MELLUM_MODEL=JetBrains/Mellum2.1-12B-A2.5B-Thinking
 
 The script reads `.env` itself (values already in the environment win) and never prints the key.
