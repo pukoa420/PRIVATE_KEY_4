@@ -239,8 +239,10 @@ every level. For a standalone Medium-level scan, run
 
 #### Inspect model traffic and choose a gateway
 
-The default High privacy level uses the submission's rules-only `R2-BEST-combined` detector with
-`MELLUM_MODE=off`. A custom `--gateway` command replaces the built-in levels and their selector.
+The default High privacy level runs the submission's gateway with its config
+(`submission/configs/M-final-on-v2-add-strict.json`: the v2 rules plus the Mellum2 final judge), with Mellum2 off
+unless `PGW_AGENT_MELLUM_MODE=official` is set. A custom `--gateway` command replaces the built-in levels and their
+selector.
 To log model traffic, pass these arguments in `acp.json` with paths for your machine.
 
 ```json
