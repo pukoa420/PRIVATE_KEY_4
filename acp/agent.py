@@ -58,14 +58,7 @@ class Session:
             del self.history[:2]
 
 
-def level_label(level: str) -> str:
-    """The short label Air shows in its session selector, e.g. "Privacy level: High"."""
-    return f"Privacy level: {LEVELS[level].name}"
-
-
 def level_config_options(level: str) -> list[dict]:
-    # The list shows plain level names inside a "Privacy level" group, so a client that labels the
-    # closed selector with the group or selector name reads "Privacy level: High".
     options = [{"group": "privacy_level", "name": "Privacy level", "options": [
         {"value": key, "name": info.name, "description": info.description} for key, info in LEVELS.items()
     ]}]
@@ -83,7 +76,7 @@ def level_modes(level: str) -> dict:
     return {
         "currentModeId": level,
         "availableModes": [
-            {"id": key, "name": level_label(key), "description": info.description}
+            {"id": key, "name": info.name, "description": info.description}
             for key, info in LEVELS.items()
         ],
     }
@@ -454,7 +447,7 @@ class Agent:
         with self.lock:
             send(method="session/update", params={"sessionId": session_id, "update": {
                 "sessionUpdate": "tool_call_update", "toolCallId": call["toolCallId"],
-                "status": "completed", "title": level_label(level),
+                "status": "completed", "title": LEVELS[level].name,
             }})
         return None if reply is None else level
 

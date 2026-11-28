@@ -222,17 +222,17 @@ The agent fetches repository content on demand. The file tools skip symlinks and
 
 Each chat has an anonymization level. The ACP agent asks for it before the first prompt of a chat,
 in a form if Air supports ACP elicitation, or else in a dialog with one button per level. Declining or
-closing the question keeps **High**.
+closing the question keeps **High anonymization**.
 
 | Level | Masks |
 |---|---|
-| **High** (default) | The submission rules cover credentials, private infrastructure, and personal data. |
-| **Medium** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
-| **Low** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
+| **High anonymization** (default) | The submission rules cover credentials, private infrastructure, and personal data. |
+| **Medium anonymization** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
+| **Low anonymization** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
 
 Lower levels run fewer rules, so they are a little faster and mask fewer values. To change the level
-during a chat, pick it in the session's **Privacy level** selector (High, Medium or Low, sent as ACP config option and
-session mode), or send `/level low`, `/level medium` or `/level high`; `/level` alone shows the current
+during a chat, pick it in the session's **Privacy level** selector or send `/level low`, `/level medium`,
+or `/level high`. The `/level` command by itself shows the current
 level. The change applies from the next prompt. Values the chat has already masked stay masked at
 every level. For a standalone Medium-level scan, run
 `python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json`.

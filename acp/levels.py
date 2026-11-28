@@ -30,12 +30,12 @@ class Level:
 
 # Display order in Air: strongest first, so the default sits at the top.
 LEVELS = {
-    "high": Level("High", "Default. Uses the offline submission rules to mask credentials, private infrastructure "
+    "high": Level("High anonymization", "Default. Uses the offline submission rules to mask credentials, private infrastructure "
                           "and personal data."),
-    "medium": Level("Medium", "Masks known token formats, private keys, credentials in URLs and values assigned to "
+    "medium": Level("Medium anonymization", "Masks known token formats, private keys, credentials in URLs and values assigned to "
                               "strong keywords (password, secret, token, API key, client secret, access or private key, "
                               "credential). Weak keywords such as pass, pwd, auth, salt and nonce are not masked."),
-    "low": Level("Low", "Masks only unambiguous formats: vendor tokens (AWS, GitHub, Slack, Stripe, Google, GitLab), "
+    "low": Level("Low anonymization", "Masks only unambiguous formats: vendor tokens (AWS, GitHub, Slack, Stripe, Google, GitLab), "
                         "JWTs and private key blocks. Fastest; passwords in plain assignments stay visible."),
 }
 
