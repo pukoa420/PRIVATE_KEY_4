@@ -167,6 +167,66 @@ agents read files from disk themselves, not through ACP. One way that fits the g
 on the copy, `restore` its edits and answers back into the real workspace. Bring your own key for the
 LLM behind it; the hackathon key only serves Mellum2. Show it live in the demo.
 
+#### Run the ACP agent in Air
+
+Add this entry under `agent_servers` in `~/.jetbrains/acp.json` and select **Mellum Privacy Gateway**
+in Air. Use the absolute paths to Python and the script on your machine. Air launches the agent and
+exchanges ACP messages with it over stdin and stdout.
+[JetBrains Air setup guide](https://www.jetbrains.com/help/air/air-in-ides-manage-agents.html#add-a-custom-acp-agent)
+
+```json
+{
+  "agent_servers": {
+    "Mellum Privacy Gateway": {
+      "command": "/usr/bin/python3",
+      "args": ["/absolute/path/to/PRIVATE_KEY_4/acp/agent.py"],
+      "use_idea_mcp": false,
+      "use_custom_mcp": false
+    }
+  }
+}
+```
+
+The agent reads provider settings from the repository's `.env` and gives exported environment
+variables precedence. `GROQ_KEY` or `GROQ_API_KEY` selects Groq with `openai/gpt-oss-20b` by default.
+Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatible provider, set
+`OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` if the provider requires a key.
+`OPENAI_BASE_URL` accepts a base URL such as `https://api.openai.com/v1` or a full `/chat/completions` URL.
+
+Send `Repeat this line exactly: password = "ACP_demo_value_758!"` in Air. The ACP agent sanitizes the
+prompt, sends the masked text directly to the configured provider, and restores the reply before
+returning it to Air over ACP.
+This mode handles one text prompt at a time and does not read the workspace, edit files, or carry chat
+history between turns.
+
+#### Inspect model traffic and choose a gateway
+
+The ACP agent defaults to `starter/gateway.py` with the `regex` detector. To log the model traffic,
+pass these arguments in `acp.json` with paths for your machine.
+
+```json
+"args": [
+  "/absolute/path/to/PRIVATE_KEY_4/acp/agent.py",
+  "--debug-log", "/home/you/.jetbrains/mellum-gateway-debug.jsonl"
+]
+```
+
+To override the default gateway command, put `--gateway` last because it takes the rest of the
+arguments as its command. Start a fresh Air session and use `tail -f` on the log file after
+the first prompt. Each turn records a `sanitized_request` and an `unrestored_response` with the same
+turn ID. The log contains JSON bodies only. Keep it local since a missed secret could appear in the
+sanitized text.
+
+#### Offline ACP echo demo
+
+Pass `--echo` to use the local echo demo. Each turn sanitizes the prompt and project together before
+passing the masked text and temporary workspace to `run_backend()`. The stub counts placeholders and
+echoes the prompt. The ACP agent restores the reply and cleans up the temporary workspace and map.
+
+The echo demo uses the same gateway by default and skips symlinks, `.git`, dotenv files, `.aws`,
+`.ssh`, and `__pycache__`. To change the detector, pass an alternative command with `--gateway`, for
+example `python3 acp/agent.py --echo --gateway python3 starter/gateway.py --detector regex`.
+
 ## Quick start
 
 Python 3.9+ and the standard library are enough (with PyYAML and `node` installed the scorer also checks
