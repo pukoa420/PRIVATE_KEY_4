@@ -257,8 +257,8 @@ class OfficialClient(unittest.TestCase):
         self.assertEqual(c.real_parallel, 2)
         self.assertEqual(c.breaker_fails, 4)
         self.assertIsNone(c.sim)
-        c = MellumClient.from_env({"MELLUM_MODE": "official", "MELLUM_URL": "http://box:8000", "MELLUM_MODEL": "m"})
-        self.assertEqual((c.urls, c.model), (["http://box:8000"], "m"))
+        c = MellumClient.from_env({"MELLUM_MODE": "official", "MELLUM_URL": "http://mellum.test:8000", "MELLUM_MODEL": "m"})
+        self.assertEqual((c.urls, c.model), (["http://mellum.test:8000"], "m"))
 
     def test_breaker_unreachable_endpoint(self):
         s = socket.socket()

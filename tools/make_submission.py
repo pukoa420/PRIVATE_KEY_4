@@ -22,8 +22,8 @@ Mellum mode baked into the image (overridable at `docker run -e MELLUM_MODE=...`
                   MELLUM_MODEL (default JetBrains/Mellum2.1-12B-A2.5B-Thinking), MELLUM_KEY, REAL clock with
                   GATEWAY_BUDGET_S seconds per repo, 2 requests in flight, Retry-After on 429, HTTPS_PROXY via urllib.
   off             no Mellum client at all.
-  live / replay   refused: the factory's simulation modes (virtual clock, 1500 s real-time valve, sqlite cache
-                  on the runner) can exceed the 300 s limit against the real endpoint. --force to override.
+  live / replay   refused: the development simulation modes (virtual clock, 1500 s real-time valve, local
+                  sqlite cache) can exceed the 300 s limit against the real endpoint. --force to override.
 
 After generating, a self test runs the bundle from a temporary copy (no access to this repo) with Mellum off.
 Standard library only.
