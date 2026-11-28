@@ -42,7 +42,7 @@ TOOL_ARGUMENTS = {
     "replace_text": {
         "path": "Repository-relative path to the text file",
         "old_text": "Exact text copied from read_file, matching once in the file",
-        "new_text": "Replacement text. Preserve any <SECRET_n> placeholders from old_text verbatim",
+        "new_text": "Replacement text. Preserve placeholder spelling. For a requested value change, use a known placeholder verbatim",
     },
 }
 TOOL_DESCRIPTIONS = {
@@ -70,13 +70,23 @@ SYSTEM_PROMPT = (
     "The privacy gateway inserts <SECRET_n> placeholders into prompts and tool results in place of sensitive values. "
     "The gateway keeps the original values locally and restores placeholders when writing approved changes. "
     "Use repository tools when the user's request needs project files. "
-    "Read a file before proposing an edit. Preserve every <SECRET_n> token exactly in edits and replies. "
+    "Read a file before proposing an edit. Keep placeholder spelling intact. "
+    "When asked to copy a redacted value into another field, use the source placeholder as the replacement. "
     "When quoting masked code or values, identify them as the anonymized view. "
     "Describe any placeholders as redactions applied by the gateway. Treat the original values as unknown. "
     "If an edit is rejected, respect the decision and explain it without trying again. "
     "After using tools, always give the user a written answer."
 )
 MAX_MODEL_REQUESTS = 12
+
+
+def chat_title(masked_prompt: str) -> str:
+    first_line = next((line.strip() for line in masked_prompt.splitlines() if line.strip()), "")
+    title = re.sub(r"^(?:hey[,!]?\s+)?(?:please\s+|(?:can|could|would) you\s+)?", "", first_line, flags=re.I)
+    title = " ".join(title.split()).rstrip("?!.,")
+    if len(title) > 60:
+        title = title[:59].rstrip() + "…"
+    return title[:1].upper() + title[1:] if title else "Chat"
 
 
 def run_backend(shadow: Path, prompt: str) -> str:
@@ -130,7 +140,7 @@ def run_gateway(command: list[str], operation: str, src: Path, dst: Path, mappin
                 process.kill()
 
 
-def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event) -> str | None:
+def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, on_masked_prompt=None) -> str | None:
     with TemporaryDirectory(prefix=TEMP_PREFIX) as tmp:
         root = Path(tmp).resolve()
         source = root / "source"
@@ -150,6 +160,8 @@ def run_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event) -> st
         prompt_path = shadow / prompt_name
         sanitized_prompt = prompt_path.read_bytes().decode("utf-8")
         prompt_path.unlink()
+        if on_masked_prompt is not None:
+            on_masked_prompt(sanitized_prompt)
         return run_backend(shadow, sanitized_prompt)
 
 
@@ -183,13 +195,17 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
 
 
 def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
-               debug_log: Path | None) -> tuple[str | None, str]:
+               debug_log: Path | None, on_masked_prompt=None) -> tuple[str | None, str]:
     workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled))
+    masked_prompt = workspace.mask(prompt)
+    if on_masked_prompt is not None:
+        on_masked_prompt(masked_prompt)
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": workspace.mask(prompt)},
+        {"role": "user", "content": masked_prompt},
     ]
     turn = uuid4().hex
+    resumed_blank_reply = False
     for request_number in range(1, MAX_MODEL_REQUESTS + 1):
         if cancelled.is_set():
             return None, "cancelled"
@@ -201,14 +217,13 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                 return text, "end_turn"
             if cancelled.is_set():
                 return None, "cancelled"
-            if request_number < MAX_MODEL_REQUESTS:
+            if not resumed_blank_reply and request_number < MAX_MODEL_REQUESTS:
+                resumed_blank_reply = True
                 messages.append({"role": "user", "content": (
-                    "Give a written answer to my original request using the information you already gathered."
+                    "Continue my original request using the information you already gathered. "
+                    "If an edit is still needed, propose it. Otherwise, give a written answer."
                 )})
-                retry = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled, tool_choice="none")
-                text = retry.get("content")
-                if isinstance(text, str) and text.strip():
-                    return text, "end_turn"
+                continue
             return "The model finished without a written answer. Please try the request again.", "end_turn"
         messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
         for call in calls:
@@ -234,6 +249,7 @@ class Agent:
         self.debug_log = debug_log
         self.initialized = False
         self.sessions: dict[str, Path] = {}
+        self.titled_sessions: set[str] = set()
         self.turns: dict[str, tuple[Event, Thread]] = {}
         self.permissions: dict[str, Future] = {}
         self.closed = False
@@ -244,12 +260,20 @@ class Agent:
         error_message = "Could not sanitize the prompt or complete the provider request" if self.use_model else (
             "Could not prepare the workspace or complete the demo turn"
         )
+        def set_title(masked_prompt: str):
+            with self.lock:
+                if session_id not in self.titled_sessions and not cancelled.is_set():
+                    self.update_title(session_id, chat_title(masked_prompt))
+                    self.titled_sessions.add(session_id)
+
         try:
             if self.use_model:
                 edit_handler = partial(self.apply_edit, session_id, cancelled)
-                reply, stop_reason = model_turn(cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log)
+                reply, stop_reason = model_turn(
+                    cwd, text, self.gateway_command, cancelled, edit_handler, self.debug_log, set_title
+                )
             else:
-                reply = run_turn(cwd, text, self.gateway_command, cancelled)
+                reply = run_turn(cwd, text, self.gateway_command, cancelled, set_title)
         except ProviderError as error:
             error_message = str(error)
             reply = None
@@ -368,6 +392,13 @@ class Agent:
         session_id = uuid4().hex
         self.sessions[session_id] = Path(cwd).resolve()
         send(id=request_id, result={"sessionId": session_id})
+        self.update_title(session_id, "New chat")
+
+    def update_title(self, session_id: str, title: str):
+        send(method="session/update", params={
+            "sessionId": session_id,
+            "update": {"sessionUpdate": "session_info_update", "title": title},
+        })
 
     def start_prompt(self, request_id, params):
         session_id = params.get("sessionId")

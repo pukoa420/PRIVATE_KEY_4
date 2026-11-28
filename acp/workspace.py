@@ -175,8 +175,14 @@ class Workspace:
             for match in PLACEHOLDER.finditer(masked)
             for boundary in (start, end)
         )
-        revised = masked[:start] + new_text + masked[end:]
-        if splits_placeholder or Counter(PLACEHOLDER.findall(masked)) != Counter(PLACEHOLDER.findall(revised)):
+        prefix, suffix = masked[:start], masked[end:]
+        revised = prefix + new_text + suffix
+        new_tokens = Counter(PLACEHOLDER.findall(new_text))
+        inserted = new_tokens - Counter(PLACEHOLDER.findall(old_text))
+        if inserted.keys() - self.mapping.keys():
+            raise ToolError("Use only placeholders from this turn")
+        expected = Counter(PLACEHOLDER.findall(prefix)) + new_tokens + Counter(PLACEHOLDER.findall(suffix))
+        if splits_placeholder or Counter(PLACEHOLDER.findall(revised)) != expected:
             raise ToolError("Keep every placeholder in the edited text intact")
         if revised == masked:
             raise ToolError("The proposed edit makes no changes")
