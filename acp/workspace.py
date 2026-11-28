@@ -37,6 +37,23 @@ class PlaceholderMap:
     reserved: set[str] = field(default_factory=set)
     next_token: int = 1
 
+    def translate(self, masked: str, local: dict[str, str], references: dict[str, str]) -> str:
+        replacements = dict(references)
+        for local_token, value in local.items():
+            if value not in self.tokens:
+                while (token := f"<SECRET_{self.next_token}>") in self.reserved:
+                    self.next_token += 1
+                self.next_token += 1
+                self.tokens[value] = token
+                self.mapping[token] = value
+            replacements[local_token] = self.tokens[value]
+        # Protect gateway tokens before masking other occurrences of known values.
+        gateway_tokens = sorted(replacements, key=len, reverse=True)
+        known_values = sorted(self.tokens, key=len, reverse=True)
+        pattern = re.compile("|".join([*(re.escape(token) for token in gateway_tokens),
+                                       PLACEHOLDER.pattern, *(re.escape(value) for value in known_values)]))
+        return pattern.sub(lambda match: replacements.get(match[0], self.tokens.get(match[0], match[0])), masked)
+
 
 class Workspace:
     def __init__(self, cwd: Path, sanitize, placeholders: PlaceholderMap | None = None):
@@ -83,25 +100,21 @@ class Workspace:
             local = json.loads(mapping_path.read_text(encoding="utf-8"))
             masked = (output / filename).read_bytes().decode("utf-8")
 
-        if PLACEHOLDER.sub(lambda match: local.get(match[0], match[0]), masked) != text:
+        restored = masked
+        if not isinstance(local, dict) or not all(
+            isinstance(token, str) and token and isinstance(value, str) and value
+            for token, value in local.items()
+        ):
+            raise ToolError("The gateway did not return a valid placeholder map")
+        if local:
+            pattern = "|".join(re.escape(token) for token in sorted(local, key=len, reverse=True))
+            restored = re.sub(pattern, lambda match: local[match[0]], masked)
+        if restored != text:
             raise ToolError("The gateway could not safely round-trip this text")
         if any(masked.count(marker) != 1 for marker in references):
             raise ToolError("The gateway could not preserve a placeholder reference")
 
-        replacements = dict(references)
-        for local_token, value in local.items():
-            if value not in state.tokens:
-                while (token := f"<SECRET_{state.next_token}>") in state.reserved:
-                    state.next_token += 1
-                state.next_token += 1
-                state.tokens[value] = token
-                state.mapping[token] = value
-            replacements[local_token] = state.tokens[value]
-        # Mask previously identified values even when this occurrence has no credential context.
-        known_values = sorted(state.tokens, key=len, reverse=True)
-        pattern = re.compile("|".join([*(re.escape(marker) for marker in references),
-                                       PLACEHOLDER.pattern, *(re.escape(value) for value in known_values)]))
-        return pattern.sub(lambda match: replacements.get(match[0], state.tokens.get(match[0], match[0])), masked)
+        return state.translate(masked, local, references)
 
     def resolve(self, relative: str) -> Path:
         path = self.cwd

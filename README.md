@@ -188,7 +188,7 @@ exchanges ACP messages with it over stdin and stdout.
 ```
 
 The agent reads provider settings from the repository's `.env` and gives exported environment
-variables precedence. `GROQ_KEY` or `GROQ_API_KEY` selects Groq with `openai/gpt-oss-20b` by default.
+variables precedence. `GROQ_KEY` or `GROQ_API_KEY` selects Groq with `openai/gpt-oss-120b` by default.
 The default Groq setup asks for one tool call at a time. A tool-output parse error retries once with
 the same model at a lower temperature.
 Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatible provider, set
@@ -208,8 +208,9 @@ as it writes the edit. File creation checks that the path is still free. Try ask
 Air to explain `main.cpp` or to rename a function in that file.
 
 The agent keeps a local, in-memory placeholder map for each model-backed chat. The same value keeps
-its placeholder across turns, and later prompts can refer to earlier placeholders. Model-backed
-mode keeps no shadow repo and carries no message history between turns. The file tools skip symlinks and protected paths such as
+its placeholder across turns, and later prompts can refer to earlier placeholders. The model sees
+up to eight previous exchanges of sanitized prompts and visible replies, bounded to 24,000 characters.
+The agent fetches repository content on demand. The file tools skip symlinks and protected paths such as
 `.git` and `.env`.
 
 #### Choose the anonymization level
@@ -220,7 +221,7 @@ closing the question keeps **High**.
 
 | Level | Masks |
 |---|---|
-| **High** (default) | The starter `regex` detector unchanged: known token formats, private keys, credentials in URLs, values assigned to any secret-like keyword (`password`, `pass`, `pwd`, `auth`, `token`, `secret`, `salt`, `nonce`, …) |
+| **High** (default) | The submission rules cover credentials, private infrastructure, and personal data. |
 | **Medium** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
 | **Low** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
 
@@ -228,14 +229,14 @@ Lower levels run fewer rules, so they are a little faster and mask fewer values.
 during a chat, pick it in the session's **Privacy level** selector (High, Medium or Low, sent as ACP config option and
 session mode), or send `/level low`, `/level medium` or `/level high`; `/level` alone shows the current
 level. The change applies from the next prompt. Values the chat has already masked stay masked at
-every level. `acp/levels.py` holds the levels and is the gateway command the agent runs:
+every level. For a standalone Medium-level scan, run
 `python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json`.
 
 #### Inspect model traffic and choose a gateway
 
-The ACP agent defaults to `acp/levels.py`, which runs the starter detectors at the chosen level. A
-custom `--gateway` command replaces it and turns off the level selector and question. To log the model traffic,
-pass these arguments in `acp.json` with paths for your machine.
+The default High privacy level uses the submission's rules-only `R2-BEST-combined` detector with
+`MELLUM_MODE=off`. A custom `--gateway` command replaces the built-in levels and their selector.
+To log model traffic, pass these arguments in `acp.json` with paths for your machine.
 
 ```json
 "args": [
