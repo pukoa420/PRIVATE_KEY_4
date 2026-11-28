@@ -19,23 +19,37 @@ from uuid import uuid4
 
 if __package__:
     from .levels import DEFAULT_LEVEL, LEVELS, gateway_command
-    from .model import ProviderError, RateLimitError, chat, configure_provider
+    from .model import ProviderError, RateLimitBudget, RateLimitError, chat, configure_provider
     from .workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
     from levels import DEFAULT_LEVEL, LEVELS, gateway_command
-    from model import ProviderError, RateLimitError, chat, configure_provider
+    from model import ProviderError, RateLimitBudget, RateLimitError, chat, configure_provider
     from workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 
 ROOT = Path(__file__).resolve().parents[1]
 SUBMISSION = ROOT / "submission"
 DEFAULT_GATEWAY = SUBMISSION / "gateway" / "cli.py"
 DEFAULT_CONFIG = SUBMISSION / "configs" / "M-final-on-v2-add-strict.json"
-HISTORY_MAX_TURNS = 8
-HISTORY_MAX_CHARS = 24_000
-HISTORY_MESSAGE_MAX_CHARS = 4_000
+HISTORY_MAX_TURNS = 2
+HISTORY_MESSAGE_MAX_CHARS = 500
+OLDER_READ_MAX_CHARS = 180
+TOOL_RESULT_MAX_CHARS = 600
+EDIT_ARGUMENT_MAX_CHARS = 160
 TEMP_PREFIX = "privacy-gateway-acp-"
 LEVEL_CONFIG_ID = "anonymization_level"
 LEVEL_COMMAND = "level"
+
+
+def context_excerpt(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    suffix = "\n[Clipped for context]"
+    end = limit - len(suffix)
+    opening = text.rfind("<", 0, end)
+    token = PLACEHOLDER.match(text, opening) if opening >= 0 else None
+    if token and token.end() > end:
+        end = opening
+    return text[:end] + suffix
 
 
 @dataclass
@@ -49,12 +63,8 @@ class Session:
 
     def remember_exchange(self, prompt: str, reply: str):
         for role, text in (("user", prompt), ("assistant", reply)):
-            if len(text) > HISTORY_MESSAGE_MAX_CHARS:
-                suffix = "\n[Message truncated in history]"
-                text = text[:HISTORY_MESSAGE_MAX_CHARS - len(suffix)] + suffix
-            self.history.append({"role": role, "content": text})
-        while (len(self.history) > 2 * HISTORY_MAX_TURNS
-               or sum(len(message["content"]) for message in self.history) > HISTORY_MAX_CHARS):
+            self.history.append({"role": role, "content": context_excerpt(text, HISTORY_MESSAGE_MAX_CHARS)})
+        if len(self.history) > 2 * HISTORY_MAX_TURNS:
             del self.history[:2]
 
 
@@ -141,8 +151,10 @@ SYSTEM_PROMPT = (
     "You work with an anonymized view of the repository. "
     "The privacy gateway inserts <SECRET_n> placeholders into prompts and tool results in place of sensitive values. "
     "The gateway keeps the original values locally and restores placeholders when writing approved changes. "
-    "Use repository tools when the user's request needs project files. "
-    "Use earlier messages for context. Read the current file before proposing an edit. Keep placeholder spelling intact. "
+    "Use repository tools when the user's request needs project files. Read known paths directly. "
+    "Use targeted searches and reuse their results for the rest of the turn. "
+    "Use earlier messages for context. Re-read clipped files when you need exact text for an edit. "
+    "Read the current file before proposing an edit. Keep placeholder spelling intact. "
     "When asked to copy a redacted value into another field, use the source placeholder as the replacement. "
     "When quoting masked code or values, identify them as the anonymized view. "
     "Describe any placeholders as redactions applied by the gateway. Treat the original values as unknown. "
@@ -300,6 +312,8 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
     resumed_blank_reply = False
     tools_processed = 0
     writes_applied = 0
+    latest_read = None
+    retry_budget = RateLimitBudget()
 
     def progress(reason: str) -> str:
         return (f"{reason}\n\nProcessed {tools_processed} tool calls and applied {writes_applied} approved writes. "
@@ -315,7 +329,7 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                 "Explain any work left unfinished and make no more tool calls."
             )})
         try:
-            reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled)
+            reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled, retry_budget=retry_budget)
         except ProviderError as error:
             if not final_round and not isinstance(error, RateLimitError):
                 raise
@@ -338,15 +352,36 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                 return progress("The model finished without a written answer."), "end_turn"
         if final_round:
             break
-        messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
+        recorded_calls = []
+        messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": recorded_calls})
         for call in calls:
             if cancelled.is_set():
                 return None, "cancelled"
             result = run_tool(workspace, call, apply_edit)
             tools_processed += 1
-            if result in {"Edit applied", "File created"} and call["function"]["name"] in {"replace_text", "create_file"}:
+            function = call.get("function")
+            name = function.get("name") if isinstance(function, dict) else None
+            if result in {"Edit applied", "File created"} and name in {"replace_text", "create_file"}:
                 writes_applied += 1
-            messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+            if name in {"replace_text", "create_file"}:
+                # The write already used the original arguments. Keep only excerpts for later rounds.
+                try:
+                    arguments = json.loads(function["arguments"])
+                    for key in ("old_text", "new_text", "text"):
+                        if isinstance(arguments.get(key), str):
+                            arguments[key] = context_excerpt(arguments[key], EDIT_ARGUMENT_MAX_CHARS)
+                    call = {**call, "function": {**function, "arguments": json.dumps(arguments)}}
+                except (AttributeError, KeyError, TypeError, ValueError):
+                    pass
+            recorded_calls.append(call)
+            tool_message = {"role": "tool", "tool_call_id": call["id"], "content": result}
+            if name == "read_file" and not result.startswith("Tool failed:"):
+                if latest_read is not None:
+                    latest_read["content"] = context_excerpt(latest_read["content"], OLDER_READ_MAX_CHARS)
+                latest_read = tool_message
+            else:
+                tool_message["content"] = context_excerpt(result, TOOL_RESULT_MAX_CHARS)
+            messages.append(tool_message)
     return progress(f"The turn reached its limit of {max_model_requests} model requests."), "max_turn_requests"
 
 

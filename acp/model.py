@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shlex
+from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
 from urllib.error import HTTPError
@@ -16,7 +17,12 @@ GROQ_UPSTREAM = "https://api.groq.com/openai/v1"
 GROQ_MODEL = "openai/gpt-oss-120b"
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 MAX_RATE_LIMIT_RETRIES = 3
-MAX_RATE_LIMIT_WAIT_SECONDS = 30
+MAX_RATE_LIMIT_WAIT_SECONDS = 6.0
+
+
+@dataclass
+class RateLimitBudget:
+    remaining_seconds: float = MAX_RATE_LIMIT_WAIT_SECONDS
 
 
 class ProviderError(RuntimeError):
@@ -122,7 +128,8 @@ def write_debug_log(path: Path, turn: str, stage: str, payload: dict):
 
 
 def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: str,
-         *, cancelled: Event, tool_choice: str | None = None) -> dict:
+         *, cancelled: Event, tool_choice: str | None = None,
+         retry_budget: RateLimitBudget | None = None) -> dict:
     url = upstream_url()
     model = upstream_model(url)
     headers = {"Content-Type": "application/json", "User-Agent": "MellumPrivacyGateway/0.1"}
@@ -130,11 +137,13 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
         headers["Authorization"] = f"Bearer {key}"
     retried_parse = False
     rate_limit_retries = 0
-    rate_limit_wait = 0.0
+    if retry_budget is None:
+        retry_budget = RateLimitBudget()
     while not cancelled.is_set():
         payload = {"model": model, "stream": False, "messages": messages, "tools": tools}
         if urlsplit(url).hostname == "api.groq.com" and model in {"openai/gpt-oss-20b", GROQ_MODEL}:
             payload["parallel_tool_calls"] = False
+            payload["reasoning_effort"] = "low"
         if tool_choice is not None:
             payload["tool_choice"] = tool_choice
         if retried_parse:
@@ -153,7 +162,7 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
             if error.code == 429 and delay is not None and rate_limit_retries < MAX_RATE_LIMIT_RETRIES:
                 # Leave a small margin for the provider's rate-limit window to roll over.
                 wait = delay + 0.25
-                if rate_limit_wait + wait <= MAX_RATE_LIMIT_WAIT_SECONDS:
+                if wait <= retry_budget.remaining_seconds:
                     details["retry_wait_seconds"] = wait
             if debug_log is not None:
                 write_debug_log(debug_log, turn, "provider_error", details)
@@ -163,7 +172,7 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
                 continue
             if "retry_wait_seconds" in details:
                 rate_limit_retries += 1
-                rate_limit_wait += details["retry_wait_seconds"]
+                retry_budget.remaining_seconds -= details["retry_wait_seconds"]
                 cancelled.wait(details["retry_wait_seconds"])
                 continue
             suffix = f" ({code})" if code else ""

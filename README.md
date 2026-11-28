@@ -214,7 +214,9 @@ Air to explain `main.cpp` or to rename a function in that file.
 
 The agent keeps a local, in-memory placeholder map for each model-backed chat. The same value keeps
 its placeholder across turns, and later prompts can refer to earlier placeholders. The model sees
-up to eight previous exchanges of sanitized prompts and visible replies, bounded to 24,000 characters.
+the two most recent exchanges, clipped to 500 characters per message. Within a turn, the agent keeps
+the newest file read intact and sends short excerpts of older reads, long tool results, and completed
+write arguments.
 The agent fetches repository content on demand. The file tools skip symlinks and protected paths such as
 `.git` and `.env`.
 
@@ -261,8 +263,9 @@ arguments as its command. Start a fresh Air session and use `tail -f` on the log
 the first prompt. Each provider call records a `sanitized_request` and an `unrestored_response`,
 or a `provider_error` with the model, HTTP status, and available diagnostic fields. For HTTP 400, the
 debug log includes the provider's error message and `failed_generation` when supplied. For a 429 the agent
-honors numeric `Retry-After` values for up to three retries and 30 seconds of total waiting per model request.
-The log records the retry delay and available quota counters. Delays beyond the retry budget are shown in Air.
+honors numeric `Retry-After` values within a six-second wait budget shared across the whole turn.
+Each request can retry up to three times within that budget. The log records the retry delay and
+available quota counters. Air shows progress when Groq asks for a longer wait.
 Tool calls and replies in the same turn share a turn ID. The log contains JSON bodies only. Keep it
 local since a missed secret could appear in the sanitized text.
 
