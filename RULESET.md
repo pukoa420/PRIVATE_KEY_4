@@ -122,8 +122,10 @@ The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.jso
    in order of expected points.
 3. **Apply the verdict.** REPLACE adds a mask. KEEP removes a mask only if the rules scored it below 0.8 (above that,
    Mellum2 also unmasks real secrets). No answer keeps the rules' decision.
-4. **Stay in budget.** Official mode: 2 requests in flight, 210 s of Mellum2 per repo (`GATEWAY_BUDGET_S`); an
-   empty answer (thinking used up the token allowance) is split into smaller batches and asked again.
+4. **Stay in budget.** Official mode: at most 60 questions per repo (`max_items`: the 60 most useful, so at most 4
+   requests), 2 requests in flight, 210 s of Mellum2 per repo (`GATEWAY_BUDGET_S`); an empty answer (thinking used
+   up the token allowance) is split into smaller batches and asked again. On open that is a median of 16 questions
+   (2 requests) per repo; the cap only touches the 20 largest of 141 repos.
 
 Measured with a simulation of the official limits (2 in flight, 10 requests and 50k tokens per minute, 240 s per
 repo), against v2 rules-only on the same repos:

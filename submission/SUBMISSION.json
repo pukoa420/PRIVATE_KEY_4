@@ -6,7 +6,7 @@
  "files": {
   ".dockerignore": "71b851dee1f86fab638ee67719324c34067e34ec313cd7fc5e2ae3899ec76bc4",
   "Dockerfile": "67667583c0a483be553003f1762da38d720425f8f123e9046069c0549d58a955",
-  "configs/M-final-on-v2-add-strict.json": "9704e30690e2674ad5df82e95cdf3ca7dba845f834c2313f0357ea81dd662f05",
+  "configs/M-final-on-v2-add-strict.json": "f1381840a55c3bfda4cb825da3a199dc7841fa3c2e27f9d1cff67902af8ace3c",
   "entrypoint.py": "2bbd678bc0ab04c0b7561942216b4f6b2fb8e6656959effdac15de20d9a1f9e3",
   "gateway/__init__.py": "8f9eb1f090b073bfb25b2fd7c5873a8d0675bfb12f7b972d30ffdb29c277986f",
   "gateway/cli.py": "6f60593f807f647dbdc46d56a384b35526cf81721ed12dadda73ceeb52b70a8e",

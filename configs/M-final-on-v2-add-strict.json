@@ -294,7 +294,7 @@
     "no_verdict": "prior",
     "window_chars": 60,
     "value_chars": 80,
-    "batch_size": 15,
+    "batch_size": 15, "max_items": 60,
     "prompt_version": "m10-final-v1"
    }
   }
