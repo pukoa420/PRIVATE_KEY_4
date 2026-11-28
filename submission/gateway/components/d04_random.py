@@ -7,8 +7,8 @@
                  method "entropy"  Shannon entropy against a charset-specific threshold (hex / base64 / alnum)
                  method "rand"     length-aware test: probability that a uniformly random string of this
                                    length over the detected alphabet shows a character-class mix and a
-                                   distinct-char count at least as extreme as observed (own take on the
-                                   idea behind ripsecrets' p_random)
+                                   distinct-char count at least as extreme as observed (binomial tests per
+                                   character class, distinct-count z-test, common-bigram test)
                  method "combo"    geometric mean of the two
                optional word-coverage filter ("words": true): strings mostly made of English/code words
                (small built-in list) are not random and their score is scaled down.
@@ -210,7 +210,7 @@ def _norm_cdf(z: float) -> float:
     return 0.5 * math.erfc(-z / math.sqrt(2))
 
 
-def p_random(tok: str) -> float:
+def randomness_p(tok: str) -> float:
     """Probability-like measure that a uniformly random string over the detected alphabet looks at least as
     'unbalanced' as tok (class mix and distinct-char count). 1 = perfectly typical, tiny = not random."""
     body = tok.rstrip("=")
@@ -258,7 +258,7 @@ def entropy_score(tok: str, thr: dict) -> float:
 
 
 def rand_score(tok: str) -> float:
-    p = p_random(tok)
+    p = randomness_p(tok)
     if p <= 0:
         return 0.0
     # p = 1 -> 1.0, p = 1e-2 -> 0.6, p = 1e-4 -> 0.2, p < 1e-5 -> 0
