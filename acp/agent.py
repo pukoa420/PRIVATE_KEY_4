@@ -19,11 +19,11 @@ from uuid import uuid4
 
 if __package__:
     from .levels import DEFAULT_LEVEL, LEVELS, gateway_command
-    from .model import ProviderError, chat, configure_provider
+    from .model import ProviderError, RateLimitError, chat, configure_provider
     from .workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 else:
     from levels import DEFAULT_LEVEL, LEVELS, gateway_command
-    from model import ProviderError, chat, configure_provider
+    from model import ProviderError, RateLimitError, chat, configure_provider
     from workspace import PLACEHOLDER, Edit, PlaceholderMap, ToolError, Workspace, excluded
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,7 +149,7 @@ SYSTEM_PROMPT = (
     "If an edit is rejected, respect the decision and explain it without trying again. "
     "After using tools, always give the user a written answer."
 )
-DEFAULT_MAX_MODEL_REQUESTS = 24
+DEFAULT_MAX_MODEL_REQUESTS = 14
 
 
 def chat_title(masked_prompt: str) -> str:
@@ -298,10 +298,28 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
     ]
     turn = uuid4().hex
     resumed_blank_reply = False
+    tools_processed = 0
+    writes_applied = 0
+
+    def progress(reason: str) -> str:
+        return (f"{reason}\n\nProcessed {tools_processed} tool calls and applied {writes_applied} approved writes. "
+                "The request may be incomplete.")
+
     for request_number in range(1, max_model_requests + 1):
         if cancelled.is_set():
             return None, "cancelled"
-        reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled)
+        final_round = request_number == max_model_requests
+        if final_round:
+            messages.append({"role": "user", "content": (
+                "Give a final answer using the results already available. "
+                "Explain any work left unfinished and make no more tool calls."
+            )})
+        try:
+            reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled)
+        except ProviderError as error:
+            if not final_round and not isinstance(error, RateLimitError):
+                raise
+            return progress(str(error)), "end_turn"
         calls = reply.get("tool_calls")
         if not calls:
             text = reply.get("content")
@@ -316,14 +334,20 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                     "If an edit is still needed, propose it. Otherwise, give a written answer."
                 )})
                 continue
-            return "The model finished without a written answer. Please try the request again.", "end_turn"
+            if not final_round:
+                return progress("The model finished without a written answer."), "end_turn"
+        if final_round:
+            break
         messages.append({"role": "assistant", "content": reply.get("content"), "tool_calls": calls})
         for call in calls:
             if cancelled.is_set():
                 return None, "cancelled"
             result = run_tool(workspace, call, apply_edit)
+            tools_processed += 1
+            if result in {"Edit applied", "File created"} and call["function"]["name"] in {"replace_text", "create_file"}:
+                writes_applied += 1
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
-    return f"The turn reached its limit of {max_model_requests} model requests.", "max_turn_requests"
+    return progress(f"The turn reached its limit of {max_model_requests} model requests."), "max_turn_requests"
 
 
 def send(**message):

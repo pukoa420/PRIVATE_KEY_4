@@ -15,9 +15,15 @@ DEFAULT_UPSTREAM = "https://api.openai.com/v1"
 GROQ_UPSTREAM = "https://api.groq.com/openai/v1"
 GROQ_MODEL = "openai/gpt-oss-120b"
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+MAX_RATE_LIMIT_RETRIES = 3
+MAX_RATE_LIMIT_WAIT_SECONDS = 30
 
 
 class ProviderError(RuntimeError):
+    pass
+
+
+class RateLimitError(ProviderError):
     pass
 
 
@@ -29,6 +35,11 @@ def provider_error_details(error: HTTPError, *, capture_generation: bool = False
     retry_after = error.headers.get("Retry-After", "") if error.headers else ""
     if re.fullmatch(r"[0-9]{1,9}(?:\.[0-9]{1,3})?", retry_after):
         details["retry_after_seconds"] = float(retry_after)
+    if error.code == 429 and error.headers:
+        for resource in ("requests", "tokens"):
+            remaining = error.headers.get(f"x-ratelimit-remaining-{resource}", "")
+            if re.fullmatch(r"[0-9]{1,12}", remaining):
+                details[f"remaining_{resource}"] = int(remaining)
     limit = 1024 * 1024 if capture_generation else 16384
     try:
         body = error.read(limit + 1)
@@ -118,7 +129,8 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
     if key := upstream_key(url):
         headers["Authorization"] = f"Bearer {key}"
     retried_parse = False
-    retried_rate_limit = False
+    rate_limit_retries = 0
+    rate_limit_wait = 0.0
     while not cancelled.is_set():
         payload = {"model": model, "stream": False, "messages": messages, "tools": tools}
         if urlsplit(url).hostname == "api.groq.com" and model in {"openai/gpt-oss-20b", GROQ_MODEL}:
@@ -137,21 +149,28 @@ def chat(messages: list[dict], tools: list[dict], debug_log: Path | None, turn: 
             with error:
                 details = provider_error_details(error, capture_generation=debug_log is not None)
             details["model"] = model
+            delay = details.get("retry_after_seconds")
+            if error.code == 429 and delay is not None and rate_limit_retries < MAX_RATE_LIMIT_RETRIES:
+                # Leave a small margin for the provider's rate-limit window to roll over.
+                wait = delay + 0.25
+                if rate_limit_wait + wait <= MAX_RATE_LIMIT_WAIT_SECONDS:
+                    details["retry_wait_seconds"] = wait
             if debug_log is not None:
                 write_debug_log(debug_log, turn, "provider_error", details)
             code = details.get("code") or details.get("type")
             if error.code == 400 and code in {"output_parse_failed", "tool_use_failed"} and not retried_parse:
                 retried_parse = True
                 continue
-            delay = details.get("retry_after_seconds")
-            if error.code == 429 and delay is not None and delay <= 15 and not retried_rate_limit:
-                retried_rate_limit = True
-                cancelled.wait(delay)
+            if "retry_wait_seconds" in details:
+                rate_limit_retries += 1
+                rate_limit_wait += details["retry_wait_seconds"]
+                cancelled.wait(details["retry_wait_seconds"])
                 continue
             suffix = f" ({code})" if code else ""
             if error.code == 429 and delay is not None:
                 suffix += f". Retry after {delay:g} seconds"
-            raise ProviderError(f"The model provider returned HTTP {error.code}{suffix}") from None
+            error_type = RateLimitError if error.code == 429 else ProviderError
+            raise error_type(f"The model provider returned HTTP {error.code}{suffix}") from None
         if debug_log is not None:
             write_debug_log(debug_log, turn, "unrestored_response", result)
         return result["choices"][0]["message"]
