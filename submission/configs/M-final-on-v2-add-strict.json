@@ -1,7 +1,7 @@
 {
- "name": "R2-BEST-combined",
- "family": "D",
- "description": "factory/best: R2-03-generalisation (class generators r2g_* + placeholder keep) + R2-02-calibration (r2_calibrate after r2_corroborate), on R2-01-tuned; threshold 0.7",
+ "name": "M-final-on-v2-add-strict",
+ "family": "H",
+ "description": "R2-BEST-v2 + mellum_final_judge (teammate's Mellum final judge, unchanged params) as the last step; verdict variant: add masks, unmask only below 0.8",
  "pipeline": [
   {
    "use": "d09_infra_policy"
@@ -129,6 +129,9 @@
   },
   {
    "use": "d08_scheme_fix"
+  },
+  {
+   "use": "d13_pw_pairs"
   },
   {
    "use": "dedupe"
@@ -267,6 +270,32 @@
      "private_key": 0.9
     },
     "revisit_corr": 0.8
+   }
+  },
+  {
+   "use": "d14_name_filters"
+  },
+  {
+   "use": "d13_value_consistency",
+   "params": {
+    "kinds": [
+     "password"
+    ]
+   }
+  },
+  {
+   "use": "mellum_final_judge",
+   "params": {
+    "ask_min": 0.3,
+    "sure_score": 0.95,
+    "can_mask": true,
+    "can_unmask": true,
+    "unmask_max": 0.8,
+    "no_verdict": "prior",
+    "window_chars": 60,
+    "value_chars": 80,
+    "batch_size": 15,
+    "prompt_version": "m10-final-v1"
    }
   }
  ],

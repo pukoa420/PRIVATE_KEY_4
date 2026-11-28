@@ -4,7 +4,8 @@ A rules-only privacy gateway: standard library only, no dependencies, no Mellum2
 configuration. It masks secrets, PII and internal infrastructure inline, keeps every line, and restores the
 original bytes from `mapping.json` alone.
 
-- Config: `configs/R2-BEST-v2.json` (the default; `configs/R2-BEST-combined.json` is the overnight version it builds on)
+- Rules config: `configs/R2-BEST-v2.json` (`configs/R2-BEST-combined.json` is the overnight version it builds on).
+  The submitted image runs the hybrid `configs/M-final-on-v2-add-strict.json`: these rules plus the Mellum2 final judge (see below).
 - Code: `gateway/` (CLI `gateway/cli.py`, pipeline `gateway/pipeline.py`, detectors `gateway/components/`)
 - Submission build context: `submission/` (generated from the config by `tools/make_submission.py`)
 
@@ -109,26 +110,30 @@ The pipeline in `configs/R2-BEST-v2.json` runs in this order:
    `.toml` files still parse, with placeholders replaced by `0` the way the scorer does it, and drops any span
    that would break parsing.
 
-## Mellum2
+## Mellum2: the submission is the hybrid
 
-The default config makes no Mellum2 calls. Two optional hybrids sit on top of the same engine and fail closed,
-so any value Mellum2 does not answer keeps the engine's decision:
+The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.json`) runs the v2 rules and then the
+**Mellum2 final judge** (`mellum_final_judge`, from `gw/mellum-judge`):
 
-- `configs/H-03-on-R2-BEST.json`: Mellum2 judges the candidates the agreement rule demoted (lone hits of one
-  broad detector), so it acts as the missing second vote.
-- `configs/R2-H-on-R2-BEST.json`: a router that asks Mellum2 about the uncertain score band and about those
-  demoted lone hits, in priority order of expected points.
+1. **Sort every value.** Sure ones (exact formats, score ≥ 0.95) are masked; public values are kept; the rest is asked.
+2. **Ask compactly.** One line per value: the file plus ±60 characters around the value, 15 values per request,
+   in order of expected points.
+3. **Apply the verdict.** REPLACE adds a mask. KEEP removes a mask only if the rules scored it below 0.8 (above that,
+   Mellum2 also unmasks real secrets). No answer keeps the rules' decision.
+4. **Stay in budget.** Official mode: 2 requests in flight, 210 s of Mellum2 per repo (`GATEWAY_BUDGET_S`); an
+   empty answer (thinking used up the token allowance) is split into smaller batches and asked again.
 
-They are measured on fixed 12-repo samples under a simulated official budget that matches the endpoint's own
-limits (2 requests in flight, 10 requests and 50k tokens per minute, 240 s per repo). On large repos Mellum2 can
-spend its whole thinking allowance and return an empty answer; a split-and-retry for those batches is being
-finalised (first result: H-03 +1.11 over rules-only on 12 blind repos). Both hybrids currently build on
-`R2-BEST-combined`, not yet on v2. To try one against the real endpoint:
+Measured with a simulation of the official limits (2 in flight, 10 requests and 50k tokens per minute, 240 s per
+repo), against v2 rules-only on the same repos:
 
-```bash
-MELLUM_MODE=official MELLUM_KEY=... python3 gateway/cli.py --config configs/H-03-on-R2-BEST.json \
-  sanitize --in <repo> --out <out> --map <map.json>
-```
+| Blind sample | v2 rules only | hybrid | gain |
+|---|---|---|---|
+| 12 repos (the verdict policy was chosen here) | 89.79 | 90.90 | +1.11 |
+| 12 other blind repos | 93.13 | 94.72 | +1.59 |
+
+Without network the image falls back to the rules (open sample 20 seed 7: 96.95, the same as rules-only, at most
+18 s per repo). Rules only, without Mellum2: `configs/R2-BEST-v2.json`. To check against the real endpoint with
+your key: `docs/HYBRID_CHECK.md`.
 
 ## Run it and compare
 

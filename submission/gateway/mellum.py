@@ -193,7 +193,7 @@ class BudgetSimulator:
         self.tpm = int(tpm)
         self.count_wall = bool(count_wall)
         self.lanes = [0.0] * max(1, int(lanes))
-        self.window = []          # (virtual start, tokens) of every reserved request
+        self.window = []          # (virtual start, tokens, is_request): reserved requests and later token charges
         self.vnow = 0.0           # virtual time at the last sync point
         self.vmax = 0.0           # latest virtual finish of any reserved request
         self._active = 0          # Mellum calls in progress (their real wait time does not count)
@@ -240,12 +240,12 @@ class BudgetSimulator:
     def _rate_start(self, t: float, tokens: int) -> float:
         """Earliest start >= t that keeps the sliding-minute request and token limits."""
         while True:
-            recent = [(s, k) for s, k in self.window if t - 60.0 < s <= t]
+            recent = [(s, k, r) for s, k, r in self.window if t - 60.0 < s <= t]
             if not recent:
                 return t
-            if len(recent) < self.rpm and sum(k for _, k in recent) + tokens <= self.tpm:
+            if sum(1 for _, _, r in recent if r) < self.rpm and sum(k for _, k, _ in recent) + tokens <= self.tpm:
                 return t
-            t = min(s for s, _ in recent) + 60.0 + 1e-6
+            t = min(s for s, _, _ in recent) + 60.0 + 1e-6
 
     def reserve(self, duration: float, tokens: int, not_before: float, commit: bool = True):
         """Put one request on the earliest free lane. Returns (lane, start, finish) or None when it would
@@ -258,12 +258,19 @@ class BudgetSimulator:
                 return None
             if commit:
                 self.lanes[lane] = finish
-                self.window.append((start, tokens))
+                self.window.append((start, tokens, True))
                 cut = start - 120.0
                 if len(self.window) > 64 and self.window[0][0] < cut:
                     self.window = [w for w in self.window if w[0] >= cut]
                 self.vmax = max(self.vmax, finish)
             return lane, start, finish
+
+    def charge(self, start: float, extra_tokens: int) -> None:
+        """Tokens a request used beyond its estimate, booked at its start: the real endpoint counts actual
+        tokens (thinking included) against the per-minute limit, so later requests must see them too."""
+        if extra_tokens > 0:
+            with self._lock:
+                self.window.append((start, int(extra_tokens), False))
 
 
 # --------------------------------------------------------------------------------------------------
@@ -372,6 +379,7 @@ def _float(env, name, default):
 
 
 _FROM_ENV = {}
+_EMPTY = object()  # _fetch result: the server answered, but with empty content (thinking used up max_tokens)
 _FROM_ENV_LOCK = threading.Lock()
 
 
@@ -379,7 +387,7 @@ class MellumClient:
     def __init__(self, urls=(), key="", model=DEFAULT_MODEL, mode="live", cache_dir=None, speed=1.0,
                  budget_s=240.0, real_parallel=6, thinking=True, stats_file=None, run_id="",
                  http_timeout=900.0, real_deadline_s=1500.0, max_tokens=12000, sim_wall=True, lanes=2,
-                 rpm=10, tpm=50000, max_tries=3, breaker_fails=4):
+                 rpm=10, tpm=50000, max_tries=3, breaker_fails=4, retry_sizes=(5, 1)):
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
         self.urls = [u.rstrip("/") for u in urls if u]
@@ -394,6 +402,10 @@ class MellumClient:
         self.http_timeout = float(http_timeout)
         self.max_tokens = int(max_tokens)
         self.max_tries = max(1, int(max_tries))
+        # split-and-retry: a judge batch without an answer (thinking used up max_tokens, an error) is split into
+        # batches of these sizes, largest first, and asked again; smaller batches need far less thinking.
+        # Every retry is scheduled on the same budget as the first try, so it never exceeds the official limits.
+        self.retry_sizes = tuple(sorted({int(x) for x in (retry_sizes or ()) if int(x) >= 1}, reverse=True))
         # official mode only: after this many consecutive connection-level failures (DNS, refused, proxy
         # tunnel refused, reset) with no answer in between, the endpoint counts as unreachable for the rest of
         # the repo and every later request is "no verdict" at once (no network = fail closed fast, not 240 s)
@@ -413,7 +425,7 @@ class MellumClient:
         self.stats = {"verdicts": 0, "unanswered": 0, "requests": 0, "cache_hits": 0, "pool_requests": 0,
                       "pool_errors": 0, "empty_answers": 0, "budget_skipped_batches": 0, "real_deadline_misses": 0,
                       "parse_misses": 0, "judge_calls": 0, "complete_calls": 0, "completion_tokens": 0,
-                      "prompt_tokens": 0, "pool_wait_s": 0.0, "breaker_skips": 0}
+                      "prompt_tokens": 0, "pool_wait_s": 0.0, "breaker_skips": 0, "retry_batches": 0}
         self._used = False
         self._stats_written = False
         if stats_file:
@@ -454,6 +466,8 @@ class MellumClient:
             lanes=int(_float(env, "MELLUM_SIM_LANES", 2)), rpm=int(_float(env, "MELLUM_SIM_RPM", 10)),
             tpm=int(_float(env, "MELLUM_SIM_TPM", 50000)),
             breaker_fails=int(_float(env, "MELLUM_BREAKER_FAILS", 4)),
+            retry_sizes=tuple(int(x) for x in (env.get("MELLUM_RETRY_SIZES", "5,1") or "").replace(" ", "").split(",")
+                              if x.isdigit()),
         )
         if not memo:
             return cls(**kw)
@@ -505,28 +519,80 @@ class MellumClient:
         bs = max(1, int(batch_size))
         batches = [order[i:i + bs] for i in range(0, len(order), bs)]
 
-        plan = []  # (unique indices, prompt)
+        plan = []  # (unique indices, prompt, virtual end of its slot)
         vstart = self.sim.enter() if self.sim is not None else 0.0
         vend = vstart
+
+        def schedule(b, not_before):
+            nonlocal vend
+            prompt = build_prompt([uitems[j] for j in b])
+            end = not_before
+            est = estimate_tokens(prompt, len(b), self.thinking)
+            if self.sim is not None:
+                slot = self.sim.reserve(self.sim.judge_duration(len(b)), est, not_before)
+                if slot is None:
+                    with self._lock:
+                        self.stats["budget_skipped_batches"] += 1
+                    return None
+                vend = max(vend, slot[2])
+                end = slot[2]
+                starts[id(prompt)] = (slot[1], est)
+            return (b, prompt, end)
+
+        def charge_actual(entries, used):
+            # book what each request really used beyond its estimate (never refund), so later requests
+            # and retries meet the per-minute token limit the way the real endpoint would enforce it
+            if self.sim is None:
+                return
+            for j, (_, prompt, _) in enumerate(entries):
+                if j in used and id(prompt) in starts:
+                    st, est = starts[id(prompt)]
+                    self.sim.charge(st, used[j] - est)
+
+        answers = []
+        starts = {}  # id(prompt) -> (virtual start, estimated tokens)
         try:
             for b in batches:
-                prompt = build_prompt([uitems[j] for j in b])
-                if self.sim is not None:
-                    slot = self.sim.reserve(self.sim.judge_duration(len(b)),
-                                            estimate_tokens(prompt, len(b), self.thinking), vstart)
-                    if slot is None:
-                        with self._lock:
-                            self.stats["budget_skipped_batches"] += 1
-                        continue
-                    vend = max(vend, slot[2])
-                plan.append((b, prompt))
-            answers = self._answer_all([p for _, p in plan], prompt_version, self.max_tokens)
+                entry = schedule(b, vstart)
+                if entry is not None:
+                    plan.append(entry)
+            empties, used = set(), {}
+            answers = self._answer_all([p for _, p, _ in plan], prompt_version, self.max_tokens, empties, used)
+            charge_actual(plan, used)
+            # split-and-retry: a batch whose answer came back EMPTY (thinking used up max_tokens) is asked again
+            # in smaller batches, each scheduled after the failed one ended (when its failure is known), on the
+            # same budget. Errors and timeouts are not retried: a smaller batch does not fix a broken endpoint.
+            frontier = list(range(len(plan)))
+            for size in self.retry_sizes:
+                todo = [i for i in frontier if i in empties]
+                split = [i for i in todo if len(plan[i][0]) > size]
+                keep = [i for i in todo if len(plan[i][0]) <= size]
+                if not split or self._breaker_open or time.monotonic() > self.real_deadline - 3:
+                    break
+                sub = []
+                for i in split:
+                    b, _, end = plan[i]
+                    for k in range(0, len(b), size):
+                        entry = schedule(b[k:k + size], end)
+                        if entry is not None:
+                            sub.append(entry)
+                if not sub:
+                    break
+                with self._lock:
+                    self.stats["retry_batches"] += len(sub)
+                base = len(plan)
+                plan += sub
+                sub_empties, sub_used = set(), {}
+                answers += self._answer_all([p for _, p, _ in sub], prompt_version, self.max_tokens, sub_empties, sub_used)
+                charge_actual(sub, sub_used)
+                empties |= {base + j for j in sub_empties}
+                frontier = keep + list(range(base, len(plan)))
         finally:
             if self.sim is not None:
                 self.sim.exit(vend)
 
         parse_misses = 0
-        for (b, _), ans in zip(plan, answers):
+        for (b, _, _), ans in zip(plan, answers):
             if ans is None:
                 continue
             try:
@@ -573,7 +639,7 @@ class MellumClient:
                         self.stats["budget_skipped_batches"] += 1
                     return None
                 res = self._fetch(prompt, max_tokens)
-                if res is None:
+                if res is None or res is _EMPTY:
                     return None
                 answer, ctoks, ptoks = res
                 self.cache.put(key, answer, ctoks, ptoks, model=self.model, prompt_version=prompt_version,
@@ -628,8 +694,11 @@ class MellumClient:
             _log(f"mellum stats: {e}")
 
     # internals -------------------------------------------------------------------------------------
-    def _answer_all(self, prompts, prompt_version, max_tokens):
-        """Raw answers (thinking stripped) for prompts, cache first, misses through the pool; None = no answer."""
+    def _answer_all(self, prompts, prompt_version, max_tokens, empties=None, used=None):
+        """Raw answers (thinking stripped) for prompts, cache first, misses through the pool; None = no answer.
+        empties: optional set that receives the indices whose answer came back empty (thinking ran out).
+        used: optional dict that receives index -> actual tokens (prompt + completion; an empty answer counts
+        as max_tokens of thinking, which is what it consumed)."""
         out = [None] * len(prompts)
         keys = [cache_key(self.model, prompt_version, self.thinking_tag, p) for p in prompts]
         misses = []
@@ -639,6 +708,8 @@ class MellumClient:
             if hit is not None:
                 out[i] = strip_think(hit[0]) or None
                 hits += 1
+                if used is not None:
+                    used[i] = int(hit[1] or 0) + int(hit[2] or 0)
             elif self.mode != "replay":
                 misses.append(i)
         with self._lock:
@@ -648,9 +719,17 @@ class MellumClient:
         def run(i):
             try:
                 res = self._fetch(prompts[i], max_tokens)
+                if res is _EMPTY:
+                    if empties is not None:
+                        empties.add(i)
+                    if used is not None:
+                        used[i] = len(prompts[i]) // 3 + int(max_tokens)
+                    return i, None
                 if res is None:
                     return i, None
                 answer, ctoks, ptoks = res
+                if used is not None:
+                    used[i] = int(ctoks or 0) + int(ptoks or 0)
                 self.cache.put(keys[i], answer, ctoks, ptoks, model=self.model, prompt_version=prompt_version,
                                thinking=self.thinking_tag, prompt=prompts[i])
                 return i, strip_think(answer) or None
@@ -700,7 +779,7 @@ class MellumClient:
                     self.stats["pool_requests"] += 1
                     self.stats["empty_answers"] += 1
                     self._net_fails = 0
-                return None  # temperature 0: asking again thinks the same way into the same wall
+                return _EMPTY  # temperature 0: the same prompt thinks the same way into the same wall
             except urllib.error.HTTPError as e:
                 try:
                     e.close()
