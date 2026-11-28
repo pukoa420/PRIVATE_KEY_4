@@ -1,0 +1,134 @@
+# Best rule set from the overnight runs: `R2-BEST-combined`
+
+A rules-only privacy gateway: standard library only, no dependencies, no Mellum2 calls in its default
+configuration. It masks secrets, PII and internal infrastructure inline, keeps every line, and restores the
+original bytes from `mapping.json` alone.
+
+- Config: `configs/R2-BEST-combined.json`
+- Code: `gateway/` (CLI `gateway/cli.py`, pipeline `gateway/pipeline.py`, detectors `gateway/components/`)
+- Submission build context: `submission/` (generated from the config by `tools/make_submission.py`)
+
+## Results
+
+All numbers come from the unmodified `organizers/score.py`. Integrity is 1.0 everywhere and no repo failed or
+timed out.
+
+| Set | Repos | Score | Recall (weighted) | Decoy precision |
+|---|---|---|---|---|
+| Full `bench/dev` | 236 | 93.05 | 0.925 | 0.937 |
+| Open (tuned on) | 141 | 94.46 | 0.942 | 0.948 |
+| Blind (never inspected) | 59 | **89.80** | 0.868 | 0.931 |
+| Lockbox (run once, at the end) | 36 | **89.56** | 0.902 | 0.890 |
+| Unseen (generated, new disguise types) | 40 | 99.86 | 0.998 | 0.999 |
+| Docker image, no network, open sample 20 seed 7 | 20 | 95.60 | 0.936 | 0.977 |
+
+- **Blind and lockbox are the honest estimates for the hidden set.** Open is optimistic, because it is the set
+  we tuned on.
+- **Unseen is optimistic too.** It is 40 repos from our own generator, with 32 disguise types that dev does not
+  contain (branch `data/unseen-bench`, PR #1). Some rules were written while looking at its misses. Before
+  that work the engine scored 90.00 there.
+- **Time per repo** on open: median 0.8 s, 90% under 3 s, slowest 29 s (one very large repo). The limit is 300 s.
+- The starter's regex detector scores 30.5 on blind and 28.0 on unseen.
+
+## How we got there
+
+1. **We split dev so we always had an honest number.** The 236 dev repos were split once, stratified by repo
+   type, into open (141), blind (59) and lockbox (36).
+   - Rules were developed by looking only at open repos.
+   - Blind returned one aggregate score per run, never files or labels.
+   - The lockbox was scored once, on the final engine.
+2. **Twelve independent detector ideas, each on its own branch and measured alone.** Each was written by
+   hand and scored on its own: token formats, keyword context, false-positive filters, randomness tests,
+   decoders, string folding, authentication sinks, config parsers, internal hosts and IPs, PII, password shapes,
+   and secrets in comments or near related keys. Alone they scored 32 to 57 on blind.
+3. **Merging all twelve gave high recall but too many false positives.** Blind was 80.9, with recall 0.94 and
+   decoy precision 0.71.
+4. **The agreement rule was the biggest single step.** A candidate proposed by only one of the broad
+   detectors (keyword context, randomness, config keys, password shapes, cluster partners) stays unmasked unless
+   a second, independent detector family also finds it. Exact formats such as vendor tokens, PEM keys and URL
+   credentials don't need a second vote. This raised blind to 87.8 (recall 0.83, precision 0.93).
+5. **Calibration** added +0.9 on blind. Each source's raw score goes through a small hand-set table, and each
+   kind of secret has its own threshold (passwords 0.75, private keys 0.9).
+6. **Generalisation to new disguises** added +1.3 on blind and took unseen from 90.0 to 99.9. The new classes:
+   - multi-line values (line continuations, YAML and TOML block strings, implicit concatenation)
+   - `${VAR:-default}` and `getenv("X", "default")` values
+   - credential words in 30+ languages
+   - de-obfuscation: reversed, rot13, byte and char arrays, hex escapes, base32, joined chunks
+   - connection strings, `.pgpass` and `.netrc` lines, cookie and login pairs
+7. **Robustness.** Every step has a time cap, and a supervisor process falls back to a safe mode, or to a
+   verbatim copy, before the 300 s limit. Quadratic hot spots on very long lines were fixed. On 11
+   deliberately pathological repos (6 MB minified lines, JSON nested 200k levels deep, binary files) nothing
+   crashes or times out.
+8. **The final combination.** Steps 4 to 7 merged: blind 89.80, lockbox 89.56.
+
+**Which ideas mattered most** (measured by removing one at a time): internal hosts and IPs (−7.1 on open
+without it) and PII (−5.3). Every other idea adds 0.2 to 0.7 once the agreement rule is in place.
+
+**No dev values in the code.** Allow and deny lists hold only generic words, formats and well-known public
+examples. We audited the code against every secret and decoy value in the dev labels, and tests use invented
+values.
+
+## How it works
+
+`sanitize` reads every file as bytes (binary or oversize files are copied unchanged), runs the pipeline from
+the config, and replaces each selected value inline with a placeholder such as `<PGW_PASSWORD_0001>`. Each
+distinct value gets exactly one placeholder across the whole repo. `restore` puts the original bytes back from
+`mapping.json`, with no network needed.
+
+The pipeline in `configs/R2-BEST-combined.json` runs in this order:
+
+1. **Propose candidates (generators).**
+   - Exact formats: vendor tokens, PEM bodies, URL credentials, auth headers, base64 key material.
+   - Context: keyword assignments per file type, config-file parsers (env, ini, properties, YAML, JSON,
+     TOML), values passed to authentication calls.
+   - Shape: password shapes, randomness tests, secrets in comments and near related keys.
+   - Infrastructure and PII: internal hosts and private IPs, emails, phones, IBANs, names in context.
+   - Decoders and folding: base64, hex, char codes, split and concatenated strings. A decoded secret masks
+     its encoded source span.
+   - The generalisation classes from step 6 above.
+2. **`dedupe`** merges identical spans and records which sources proposed each one.
+3. **Keep filters** unmask public and example values: placeholders and templates (`<your-key>`, `${VAR}`,
+   `changeme`), UUIDs, hashes in hash contexts, version strings, algorithm names, identifiers, values equal
+   to their key, sequential runs, documentation example keys and the jwt.io sample token.
+4. **`r2_corroborate`**, the agreement rule from step 4 above.
+5. **`r2_calibrate`**: per-source score tables and per-kind thresholds decide everything still open.
+6. **The masker** replaces inline and refuses spans that contain a newline. It checks that `.py`, `.json` and
+   `.toml` files still parse, with placeholders replaced by `0` the way the scorer does it, and drops any span
+   that would break parsing.
+
+## Mellum2
+
+The default config makes no Mellum2 calls. Two optional hybrids sit on top of the same engine and fail closed,
+so any value Mellum2 does not answer keeps the engine's decision:
+
+- `configs/H-03-on-R2-BEST.json`: Mellum2 judges the candidates the agreement rule demoted (lone hits of one
+  broad detector), so it acts as the missing second vote.
+- `configs/R2-H-on-R2-BEST.json`: a router that asks Mellum2 about the uncertain score band and about those
+  demoted lone hits, in priority order of expected points.
+
+On fixed 12-repo samples, under a simulated official budget (2 requests in flight, 240 s per repo), they scored
++0.06 to +0.50 over the rules-only engine. That is below the noise level, and only part of the questions got
+an answer. They are worth re-measuring against the real endpoint before choosing a default:
+
+```bash
+MELLUM_MODE=official MELLUM_KEY=... python3 gateway/cli.py --config configs/H-03-on-R2-BEST.json \
+  sanitize --in <repo> --out <out> --map <map.json>
+```
+
+## Run it and compare
+
+```bash
+# full dev set, offline
+python3 organizers/score.py --bench bench/dev --gateway "python3 gateway/cli.py --config configs/R2-BEST-combined.json" --jobs 8 --report /tmp/best.json
+
+# the submission image, without network (the way scoring runs it)
+python3 tools/make_submission.py R2-BEST-combined --check
+docker build -t pgw-best submission/
+python3 organizers/score.py --bench bench/dev --gateway "organizers/docker_gateway.sh pgw-best" --jobs 8
+
+# tests (standard library unittest)
+python3 -m unittest discover -s tests
+```
+
+To compare another gateway fairly, score both on the same repos with the same `--sample/--seed`, or on the full
+`bench/dev`, and use the same scorer.
