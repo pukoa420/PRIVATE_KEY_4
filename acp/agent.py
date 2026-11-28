@@ -156,7 +156,7 @@ SYSTEM_PROMPT = (
     "If an edit is rejected, respect the decision and explain it without trying again. "
     "After using tools, always give the user a written answer."
 )
-MAX_MODEL_REQUESTS = 12
+DEFAULT_MAX_MODEL_REQUESTS = 24
 
 
 def chat_title(masked_prompt: str) -> str:
@@ -289,7 +289,8 @@ def run_tool(workspace: Workspace, call: dict, apply_edit) -> str:
 def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, apply_edit,
                debug_log: Path | None, on_masked_prompt=None,
                *, placeholders: PlaceholderMap | None = None,
-               history: list[dict[str, str]] | None = None) -> tuple[str | None, str]:
+               history: list[dict[str, str]] | None = None,
+               max_model_requests: int = DEFAULT_MAX_MODEL_REQUESTS) -> tuple[str | None, str]:
     workspace = Workspace(cwd, partial(run_gateway, command, "sanitize", cancelled=cancelled), placeholders)
     masked_prompt = workspace.mask(prompt, allow_references=True)
     if on_masked_prompt is not None:
@@ -304,7 +305,7 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
     ]
     turn = uuid4().hex
     resumed_blank_reply = False
-    for request_number in range(1, MAX_MODEL_REQUESTS + 1):
+    for request_number in range(1, max_model_requests + 1):
         if cancelled.is_set():
             return None, "cancelled"
         reply = chat(messages, TOOLS, debug_log, turn, cancelled=cancelled)
@@ -315,7 +316,7 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                 return text, "end_turn"
             if cancelled.is_set():
                 return None, "cancelled"
-            if not resumed_blank_reply and request_number < MAX_MODEL_REQUESTS:
+            if not resumed_blank_reply and request_number < max_model_requests:
                 resumed_blank_reply = True
                 messages.append({"role": "user", "content": (
                     "Continue my original request using the information you already gathered. "
@@ -329,7 +330,7 @@ def model_turn(cwd: Path, prompt: str, command: list[str], cancelled: Event, app
                 return None, "cancelled"
             result = run_tool(workspace, call, apply_edit)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
-    return "The turn reached its tool request limit.", "max_turn_requests"
+    return f"The turn reached its limit of {max_model_requests} model requests.", "max_turn_requests"
 
 
 def send(**message):
@@ -342,12 +343,13 @@ def send_error(request_id, code: int, message: str):
 
 class Agent:
     def __init__(self, gateway_command: list[str] | None = None, use_model: bool = False,
-                 debug_log: Path | None = None):
+                 debug_log: Path | None = None, *, max_model_requests: int = DEFAULT_MAX_MODEL_REQUESTS):
         # A custom gateway command has no levels; without one, each session picks a level.
         self.gateway_command = gateway_command
         self.levels_enabled = gateway_command is None
         self.use_model = use_model
         self.debug_log = debug_log
+        self.max_model_requests = max_model_requests
         self.initialized = False
         self.can_elicit_form = False
         self.sessions: dict[str, Session] = {}
@@ -485,6 +487,7 @@ class Agent:
                 reply, stop_reason = model_turn(
                     session.cwd, text, command, cancelled, edit_handler, self.debug_log, on_masked_prompt,
                     placeholders=session.placeholders, history=session.history,
+                    max_model_requests=self.max_model_requests,
                 )
             else:
                 reply = run_turn(session.cwd, text, command, cancelled, on_masked_prompt)
@@ -715,6 +718,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--echo", action="store_true", help="run the offline workspace echo demo")
     parser.add_argument("--debug-log", type=Path, help="append provider request and response JSON to a local file")
+    parser.add_argument("--max-model-requests", type=int, default=DEFAULT_MAX_MODEL_REQUESTS,
+                        help="maximum model requests per prompt (default: %(default)s)")
     parser.add_argument(
         "--gateway", nargs=argparse.REMAINDER, metavar="COMMAND",
         help="use a custom gateway command, supplied last",
@@ -722,6 +727,8 @@ def main():
     args = parser.parse_args()
     if args.gateway == []:
         parser.error("--gateway requires a command")
+    if args.max_model_requests < 1:
+        parser.error("--max-model-requests must be positive")
     use_model = not args.echo
     if use_model:
         try:
@@ -729,7 +736,8 @@ def main():
         except (OSError, ValueError) as error:
             sys.exit(str(error))
     debug_log = args.debug_log.expanduser() if args.debug_log is not None else None
-    Agent(args.gateway, use_model=use_model, debug_log=debug_log).serve()
+    Agent(args.gateway, use_model=use_model, debug_log=debug_log,
+          max_model_requests=args.max_model_requests).serve()
 
 
 if __name__ == "__main__":
