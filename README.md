@@ -167,6 +167,108 @@ agents read files from disk themselves, not through ACP. One way that fits the g
 on the copy, `restore` its edits and answers back into the real workspace. Bring your own key for the
 LLM behind it; the hackathon key only serves Mellum2. Show it live in the demo.
 
+#### Run the ACP agent in Air
+
+Add this entry under `agent_servers` in `~/.jetbrains/acp.json` and select **🛡️ Mellum Privacy Gateway**
+in Air. Use the absolute paths to Python and the script on your machine. Air launches the agent and
+exchanges ACP messages with it over stdin and stdout.
+[JetBrains Air setup guide](https://www.jetbrains.com/help/air/air-in-ides-manage-agents.html#add-a-custom-acp-agent)
+
+```json
+{
+  "agent_servers": {
+    "🛡️ Mellum Privacy Gateway": {
+      "command": "/usr/bin/python3",
+      "args": ["/absolute/path/to/PRIVATE_KEY_4/acp/agent.py"],
+      "use_idea_mcp": false,
+      "use_custom_mcp": false
+    }
+  }
+}
+```
+
+The agent reads provider settings from the repository's `.env` and gives exported environment
+variables precedence. `GROQ_KEY` or `GROQ_API_KEY` selects Groq with `openai/gpt-oss-120b` by default.
+The default Groq setup asks for one tool call at a time. A tool-output parse error retries once with
+the same model at a lower temperature.
+Set `OPENAI_MODEL` to choose another chat model. For OpenAI or another compatible provider, set
+`OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` if the provider requires a key.
+`OPENAI_BASE_URL` accepts a base URL such as `https://api.openai.com/v1` or a full `/chat/completions` URL.
+
+Mellum2 in the agent is off by default, so every turn stays fast and offline. To let the Mellum2 final judge
+decide the uncertain values during a demo, export `PGW_AGENT_MELLUM_MODE=official` and `MELLUM_KEY` before Air
+starts the agent; `PGW_AGENT_BUDGET_S` (default 20) caps the Mellum2 seconds per turn, and values without an
+answer keep the rules' decision.
+
+Send `Repeat this line exactly: password = "ACP_demo_value_758!"` in Air. The ACP agent sanitizes the
+prompt and sends the masked text directly to the configured provider. The Air reply keeps placeholders
+such as `<SECRET_1>` visible.
+
+For a project task, the model can list directories, read UTF-8 files, and search recursively for
+literal text. Search returns up to 20 masked matches with paths and line numbers. The model can also
+propose a new file in an existing directory or replace text in an existing file. When the model proposes an
+edit, the agent sanitizes the current file, checks the replacement, and shows a masked diff in Air.
+After approval, the agent checks that the file still matches the original and restores placeholders
+as it writes the edit. File creation checks that the path is still free. Try asking
+Air to explain `main.cpp` or to rename a function in that file.
+
+The agent keeps a local, in-memory placeholder map for each model-backed chat. The same value keeps
+its placeholder across turns, and later prompts can refer to earlier placeholders. The model sees
+up to eight previous exchanges of sanitized prompts and visible replies, bounded to 24,000 characters.
+The agent fetches repository content on demand. The file tools skip symlinks and protected paths such as
+`.git` and `.env`.
+
+#### Choose the anonymization level
+
+Each chat has an anonymization level. The ACP agent asks for it before the first prompt of a chat,
+in a form if Air supports ACP elicitation, or else in a dialog with one button per level. Declining or
+closing the question keeps **High**.
+
+| Level | Masks |
+|---|---|
+| **High** (default) | The submission rules cover credentials, private infrastructure, and personal data. |
+| **Medium** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
+| **Low** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
+
+Lower levels run fewer rules, so they are a little faster and mask fewer values. To change the level
+during a chat, pick it in the session's **Privacy level** selector (High, Medium or Low, sent as ACP config option and
+session mode), or send `/level low`, `/level medium` or `/level high`; `/level` alone shows the current
+level. The change applies from the next prompt. Values the chat has already masked stay masked at
+every level. For a standalone Medium-level scan, run
+`python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json`.
+
+#### Inspect model traffic and choose a gateway
+
+The default High privacy level uses the submission's rules-only `R2-BEST-combined` detector with
+`MELLUM_MODE=off`. A custom `--gateway` command replaces the built-in levels and their selector.
+To log model traffic, pass these arguments in `acp.json` with paths for your machine.
+
+```json
+"args": [
+  "/absolute/path/to/PRIVATE_KEY_4/acp/agent.py",
+  "--debug-log", "/home/you/.jetbrains/mellum-gateway-debug.jsonl"
+]
+```
+
+To override the default gateway command, put `--gateway` last because it takes the rest of the
+arguments as its command. Start a fresh Air session and use `tail -f` on the log file after
+the first prompt. Each provider call records a `sanitized_request` and an `unrestored_response`,
+or a `provider_error` with the model, HTTP status, and available diagnostic fields. For HTTP 400, the
+debug log includes the provider's error message and `failed_generation` when supplied. For a 429 the agent
+honors a numeric `Retry-After` up to 15 seconds once per model request. Longer delays are shown in Air.
+Tool calls and replies in the same turn share a turn ID. The log contains JSON bodies only. Keep it
+local since a missed secret could appear in the sanitized text.
+
+#### Offline ACP echo demo
+
+Pass `--echo` to use the local echo demo. Each turn sanitizes the prompt and project together before
+passing the masked text and temporary workspace to `run_backend()`. The stub counts placeholders and
+echoes the masked prompt. The ACP agent cleans up the temporary workspace and map.
+
+The echo demo uses the same gateway by default and skips symlinks, `.git`, dotenv files, `.aws`,
+`.ssh`, and `__pycache__`. To change the detector, pass an alternative command with `--gateway`, for
+example `python3 acp/agent.py --echo --gateway python3 starter/gateway.py --detector regex`.
+
 ## Quick start
 
 Python 3.9+ and the standard library are enough (with PyYAML and `node` installed the scorer also checks

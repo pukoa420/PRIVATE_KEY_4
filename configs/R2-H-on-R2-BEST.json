@@ -1,0 +1,294 @@
+{
+ "name": "R2-H-on-R2-BEST",
+ "family": "H",
+ "description": "R2-BEST-combined + r2h_route (R2-H-r2 params unchanged): Mellum2 judges the uncertain band and rescues corroboration-kept lone hits; no Mellum = R2-BEST-combined exactly",
+ "pipeline": [
+  {
+   "use": "d09_infra_policy"
+  },
+  {
+   "use": "known_tokens"
+  },
+  {
+   "use": "d02_kw"
+  },
+  {
+   "use": "url_credentials"
+  },
+  {
+   "use": "pem_body"
+  },
+  {
+   "use": "d01_vendor_tokens"
+  },
+  {
+   "use": "d01_shapes"
+  },
+  {
+   "use": "d01_auth_headers"
+  },
+  {
+   "use": "d01_b64_keys",
+   "params": {
+    "anywhere": true
+   }
+  },
+  {
+   "use": "d01_pem_extra"
+  },
+  {
+   "use": "d08_config_parse",
+   "params": {
+    "shape": true,
+    "hosts": true,
+    "headers": true,
+    "private_ips": true
+   }
+  },
+  {
+   "use": "d07_auth_sinks"
+  },
+  {
+   "use": "d11_pw_assign",
+   "params": {
+    "auth_min": 0.35,
+    "weak_min": 0.5,
+    "neutral_min": 0.75
+   }
+  },
+  {
+   "use": "d11_pw_trigger",
+   "params": {
+    "window": 100,
+    "quoted_min": 0.5,
+    "bare_min": 0.6,
+    "comment_bare_min": 0.7
+   }
+  },
+  {
+   "use": "d11_pw_literal",
+   "params": {
+    "min": 0.85
+   }
+  },
+  {
+   "use": "d12_comment_secrets"
+  },
+  {
+   "use": "d09_infra"
+  },
+  {
+   "use": "d10_pii"
+  },
+  {
+   "use": "d05_decode",
+   "params": {
+    "loose_min_len": 8
+   }
+  },
+  {
+   "use": "d06_fold",
+   "params": {
+    "shape": true
+   }
+  },
+  {
+   "use": "d04_random",
+   "params": {
+    "method": "combo",
+    "words": true,
+    "min_len": 16
+   }
+  },
+  {
+   "use": "r2g_lexicon"
+  },
+  {
+   "use": "r2g_multiline"
+  },
+  {
+   "use": "r2g_envdefault"
+  },
+  {
+   "use": "r2g_tuple"
+  },
+  {
+   "use": "r2g_deobf"
+  },
+  {
+   "use": "r2g_alias"
+  },
+  {
+   "use": "r2g_conn"
+  },
+  {
+   "use": "r2g_cookie"
+  },
+  {
+   "use": "r2g_endpoint_pair"
+  },
+  {
+   "use": "d08_scheme_fix"
+  },
+  {
+   "use": "dedupe"
+  },
+  {
+   "use": "d03_fp_filters",
+   "params": {
+    "apply_to": [
+     "entropy",
+     "keyword_assign",
+     "url_credentials",
+     "d04_random",
+     "d02_kw",
+     "d08_config_parse",
+     "d11_pw_assign",
+     "d11_pw_trigger",
+     "d12_comment_secrets",
+     "d07_auth_sinks"
+    ],
+    "protect": [
+     "known_tokens",
+     "pem_body"
+    ]
+   }
+  },
+  {
+   "use": "d01_public_values"
+  },
+  {
+   "use": "d07_public_examples_keep"
+  },
+  {
+   "use": "r2g_placeholder_keep"
+  },
+  {
+   "use": "dedupe"
+  },
+  {
+   "use": "r2_corroborate",
+   "params": {
+    "min_families": 2,
+    "silent": [
+     "d11"
+    ]
+   }
+  },
+  {
+   "use": "r2_calibrate",
+   "params": {
+    "map": {
+     "d08_config_parse:secret": [
+      [
+       0.7,
+       0.6
+      ],
+      [
+       0.8,
+       0.65
+      ],
+      [
+       0.85,
+       0.85
+      ]
+     ],
+     "kw:secret": [
+      [
+       0.7,
+       0.6
+      ],
+      [
+       0.8,
+       0.65
+      ],
+      [
+       0.85,
+       0.85
+      ]
+     ],
+     "d11:secret": [
+      [
+       0.7,
+       0.6
+      ],
+      [
+       0.8,
+       0.65
+      ],
+      [
+       0.85,
+       0.85
+      ]
+     ],
+     "d11/gibberish": [
+      [
+       0.4,
+       0.8
+      ],
+      [
+       0.7,
+       0.9
+      ]
+     ],
+     "d11/gibberish_digit": [
+      [
+       0.4,
+       0.8
+      ],
+      [
+       0.7,
+       0.9
+      ]
+     ],
+     "d11/gibberish_weak": [
+      [
+       0.4,
+       0.8
+      ],
+      [
+       0.7,
+       0.9
+      ]
+     ],
+     "d11/name_digit_symbol": [
+      [
+       0.4,
+       0.8
+      ],
+      [
+       0.7,
+       0.9
+      ]
+     ]
+    },
+    "by_kind": {
+     "password": 0.75,
+     "private_key": 0.9
+    },
+    "revisit_corr": 0.8
+   }
+  },
+  {
+   "use": "r2h_route",
+   "params": {
+    "low": 0.5,
+    "high": 0.89,
+    "protect_sources": [
+     "known_tokens",
+     "pem_body",
+     "url_credentials",
+     "d01_vendor_tokens",
+     "d01_pem_extra"
+    ],
+    "rescue_features": [
+     "r2_corr"
+    ],
+    "rescue_low": 0.5,
+    "rescue_high": 1.0,
+    "fallback": "calib"
+   }
+  }
+ ],
+ "threshold": 0.7
+}

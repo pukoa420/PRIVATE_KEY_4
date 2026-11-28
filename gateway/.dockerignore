@@ -1,0 +1,16 @@
+# Used by BuildKit for both build contexts (repo root via -f gateway/Dockerfile, or gateway/ itself).
+.git
+.env
+**/.env
+*.key
+**/*.key
+bench
+.eval
+.claude
+results
+starter
+organizers
+eval
+tests
+**/__pycache__
+**/*.pyc
