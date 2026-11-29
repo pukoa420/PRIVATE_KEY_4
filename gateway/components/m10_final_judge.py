@@ -42,7 +42,8 @@ params (defaults):
   can_unmask true         KEEP may remove a mask the engine wanted ...
   unmask_max 0.90         ... only when the engine's score is below this
   unmask_lone false       ... or, at any score, when a single detector proposed the value (decoders,
-                          authentication calls and user/password pairs excepted: their evidence is not on the line)
+                          de-obfuscation, folded values, authentication calls and user/password pairs excepted:
+                          their evidence is not on the line Mellum2 sees)
   no_verdict "prior"      "prior" | "mask"
   window_chars 60         context characters on each side of the value (same line only)
   value_chars 80          longer values are shown as head…tail
@@ -199,7 +200,10 @@ def priority(ctx, group, threshold: float) -> float:
 # --------------------------------------------------------------------------------------------- verdict policy
 
 _NOT_DETECTORS = ("mellum_final_judge", "d13_value_consistency")
-_OFF_LINE_EVIDENCE = frozenset({"d05_decode", "d13_pw_pairs", "d07_auth_sinks"})
+# detectors whose evidence is not readable on the candidate's own line: decoders and de-obfuscation, folded or
+# multi-line values, authentication calls, user/password pairs
+_OFF_LINE_EVIDENCE = frozenset({"d05_decode", "d06_fold", "d13_pw_pairs", "d07_auth_sinks"})
+_OFF_LINE_PREFIXES = ("r2g_",)
 _SHAPE_ONLY = frozenset({"d11_pw_trigger", "d04_random"})
 
 
@@ -230,7 +234,7 @@ def may_unmask(c, params: dict) -> bool:
         return True
     if params.get("unmask_lone", False):
         det = detectors(c)
-        return len(det) <= 1 and not det & _OFF_LINE_EVIDENCE
+        return len(det) <= 1 and not det & _OFF_LINE_EVIDENCE and not any(d.startswith(_OFF_LINE_PREFIXES) for d in det)
     return False
 
 
