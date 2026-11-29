@@ -206,7 +206,8 @@ def run_gateway(command: list[str], operation: str, src: Path, dst: Path, mappin
     args = [*command, operation, "--in", str(src), "--out", str(dst), "--map", str(mapping)]
     deadline = monotonic() + 300
     env = None
-    if command == default_gateway_command():
+    if command in (default_gateway_command(), gateway_command("paranoid")):
+        # High (submission gateway) and Paranoid (repo gateway, configs/PARANOID.json).
         # Interactive reads must fail on a sanitizer error instead of using the scorer's verbatim fallback.
         # Mellum2 is off by default (fast, offline); PGW_AGENT_MELLUM_MODE=official lets the final judge decide the
         # uncertain values within a short budget (PGW_AGENT_BUDGET_S, default 20 s; no answer = the rules decide).
@@ -673,8 +674,8 @@ class Agent:
                 "sessionUpdate": "available_commands_update",
                 "availableCommands": [{
                     "name": LEVEL_COMMAND,
-                    "description": "Show or change the privacy gateway level (low, medium, high)",
-                    "input": {"hint": "low | medium | high"},
+                    "description": f"Show or change the privacy gateway level ({', '.join(reversed(LEVELS))})",
+                    "input": {"hint": " | ".join(reversed(LEVELS))},
                 }],
             }})
 

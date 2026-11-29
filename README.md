@@ -232,13 +232,19 @@ closing the question keeps **High anonymization**.
 
 | Level | Masks |
 |---|---|
+| **Paranoid anonymization** | Everything High masks, plus what the default rules keep on purpose: password hashes, weak or placeholder passwords under any credential key (`changeme`, `admin123`, `password: password` in real config files), key and credential files (`.htpasswd`, `.pgpass`, `.netrc`, `id_rsa`, `*.pem`), every email, IBAN and card number, names in attributions, private IPs and every host on a company domain |
 | **High anonymization** (default) | The submission rules cover credentials, private infrastructure, and personal data. |
 | **Medium anonymization** | Known token formats, private keys, credentials in URLs, values assigned to strong keywords (`password`, `secret`, `token`, API key, client secret, access or private key, `credential`) |
 | **Low anonymization** | Only vendor token formats (AWS, GitHub, Slack, Stripe, Google, GitLab), JWTs and private key blocks |
 
+Paranoid over-masks on purpose. The JetBrains labels count many of these values as decoys, so it gives up
+decoy precision for recall: on the open split it scores 88.3 (recall 0.962, decoy precision 0.816), against
+High's 95.1 (0.951, 0.951). It runs the repo's gateway with `configs/PARANOID.json`, also offline unless
+`PGW_AGENT_MELLUM_MODE=official` is set.
+
 Lower levels run fewer rules, so they are a little faster and mask fewer values. To change the level
 during a chat, pick it in the session's **Privacy level** selector or send `/level low`, `/level medium`,
-or `/level high`. The `/level` command by itself shows the current
+`/level high`, or `/level paranoid`. The `/level` command by itself shows the current
 level. The change applies from the next prompt. Values the chat has already masked stay masked at
 every level. For a standalone Medium-level scan, run
 `python acp/levels.py --level medium sanitize --in DIR --out DIR --map mapping.json`.

@@ -4,12 +4,14 @@
     python acp/levels.py restore --in DIR --out DIR --map mapping.json
 
 The ACP agent routes High to the submission gateway. This standalone CLI uses the starter regex
-for High and subsets of its rules for Medium and Low.
+for High and subsets of its rules for Medium and Low. Paranoid always runs the repo's gateway with
+configs/PARANOID.json (the v2 rules plus stricter ones that also mask decoys), here and in the agent.
 """
 from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,6 +22,8 @@ import detectors  # noqa: E402
 import gateway  # noqa: E402
 
 DEFAULT_LEVEL = "high"
+PARANOID_GATEWAY = ROOT / "gateway" / "cli.py"
+PARANOID_CONFIG = ROOT / "configs" / "PARANOID.json"
 
 
 @dataclass(frozen=True)
@@ -28,8 +32,12 @@ class Level:
     description: str
 
 
-# Display order in Air: strongest first, so the default sits at the top.
+# Display order in Air: strongest first. High stays the default (DEFAULT_LEVEL).
 LEVELS = {
+    "paranoid": Level("Paranoid anonymization", "Masks everything High masks and also what the default rules keep on "
+                              "purpose: password hashes, weak or placeholder passwords under any credential key, "
+                              "key and credential files, every email, IBAN and card number, names in attributions, "
+                              "and every private or unknown IP and hostname. Over-masks on purpose."),
     "high": Level("High anonymization", "Default. Uses the offline submission rules to mask credentials, private infrastructure "
                           "and personal data."),
     "medium": Level("Medium anonymization", "Masks known token formats, private keys, credentials in URLs and values assigned to "
@@ -92,9 +100,15 @@ detectors.REGISTRY["level-medium"] = lambda repo, files: {rel: medium_spans(t, r
 detectors.REGISTRY["level-low"] = lambda repo, files: {rel: low_spans(t, rel) for rel, t in files.items()}
 
 
+def paranoid_command() -> list[str]:
+    return [sys.executable, str(PARANOID_GATEWAY), "--config", str(PARANOID_CONFIG)]
+
+
 def gateway_command(level: str) -> list[str]:
     if level not in LEVELS:
         raise ValueError(f"Unknown anonymization level: {level}")
+    if level == "paranoid":
+        return paranoid_command()
     return [sys.executable, str(Path(__file__).resolve()), "--level", level]
 
 
@@ -108,6 +122,9 @@ def main():
         command.add_argument("--out", dest="dst", required=True, type=Path)
         command.add_argument("--map", dest="map", required=True, type=Path)
     args = parser.parse_args()
+    if args.level == "paranoid":
+        command = [*paranoid_command(), args.cmd, "--in", str(args.src), "--out", str(args.dst), "--map", str(args.map)]
+        raise SystemExit(subprocess.call(command))
     if args.cmd == "sanitize":
         gateway.sanitize(args.src, args.dst, args.map, DETECTORS[args.level])
     else:
