@@ -5,7 +5,7 @@ configuration. It masks secrets, PII and internal infrastructure inline, keeps e
 original bytes from `mapping.json` alone.
 
 - Rules config: `configs/R2-BEST-v2.json` (`configs/R2-BEST-combined.json` is the overnight version it builds on).
-  The submitted image runs the hybrid `configs/M-final-on-v2-add-strict.json`: these rules plus the Mellum2 final judge (see below).
+  The submitted image runs the hybrid `configs/M-final-on-v2-add-strict.json`: these rules, the two R3 steps and the Mellum2 final judge (see below).
 - Code: `gateway/` (CLI `gateway/cli.py`, pipeline `gateway/pipeline.py`, detectors `gateway/components/`)
 - Submission build context: `submission/` (generated from the config by `tools/make_submission.py`)
 
@@ -112,7 +112,7 @@ The pipeline in `configs/R2-BEST-v2.json` runs in this order:
 
 ## Mellum2: the submission is the hybrid
 
-The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.json`) runs the v2 rules and then the
+The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.json`) runs the v2 rules, the two R3 steps (see [R3](#r3-final-day-additions)) and then the
 **Mellum2 final judge** (`mellum_final_judge`, from `gw/mellum-judge`):
 
 1. **Sort every value.** Sure ones (exact formats, score ≥ 0.95) are masked; public values are kept; the rest is asked,
@@ -120,8 +120,11 @@ The submitted image (`submission/`, config `configs/M-final-on-v2-add-strict.jso
    KEEP may not remove it). That skips about 40% of the questions on open with exactly the same output.
 2. **Ask compactly.** One line per value: the file plus ±60 characters around the value, 15 values per request,
    in order of expected points.
-3. **Apply the verdict.** REPLACE adds a mask. KEEP removes a mask only if the rules scored it below 0.8 (above that,
-   Mellum2 also unmasks real secrets). No answer keeps the rules' decision.
+3. **Apply the verdict.** REPLACE adds a mask only for password-type values (a password-shape rule proposed the
+   value, or it stands under a password keyword); bare random strings and generic `secret` / `token` keys are
+   not asked at all. KEEP removes a mask if the rules scored it below 0.8, or at any score if a single detector
+   proposed it and its evidence is on the line (not for decoders, de-obfuscation, folded values, authentication
+   calls, user/password pairs). No answer keeps the rules' decision.
 4. **Stay in budget.** Official mode: at most 60 questions per repo (`max_items`: the 60 most useful, so at most 4
    requests), 2 requests in flight, 210 s of Mellum2 per repo (`GATEWAY_BUDGET_S`); an empty answer (thinking used
    up the token allowance) is split into smaller batches and asked again. On open that is a median of 16 questions
@@ -138,6 +141,38 @@ repo), against v2 rules-only on the same repos:
 Without network the image falls back to the rules (open sample 20 seed 7: 96.95, the same as rules-only, at most
 18 s per repo). Rules only, without Mellum2: `configs/R2-BEST-v2.json`. To check against the real endpoint with
 your key: `docs/HYBRID_CHECK.md`.
+
+## R3: final-day additions
+
+Found by grouping the open misses and the damaged decoys by cause, and by joining 1,650 Mellum2 verdicts on 34
+open repos with the labels.
+
+- **Lab defaults are not company infrastructure (`r3_lab_infra`).** Most damaged "decoys" on open were not
+  labelled decoys but over-masked plain lines. The largest generic group: `.local` names nothing else vouches
+  for, network / gateway / broadcast addresses and loopback. Hosts and addresses the repo's docs call internal,
+  other internal pseudo-TLDs, service-shaped names and cloud private endpoints keep their mask.
+- **Key-name induction (`r3_key_induction`).** A secret under an unusual key name is only found when its value
+  looks like one. If the engine masks at least 2 and at least 60% of a key's literal values in a repo, that key
+  carries secrets in this repo and its other literal values are masked too. No key name is built in; names the
+  keyword rules already know are left to them.
+- **Mellum2 verdict policy.** Mellum2's REPLACE was right about 4 times in 5 for password-type values and about
+  1 time in 5 for bare random strings (hashes, ids, page cursors look the same on one line). So it now adds
+  masks only for the first class and is not asked about the second: a quarter of the questions, better result.
+
+| Set | main before | with R3 |
+|---|---|---|
+| Open, rules only (141) | 95.07 | 95.62 |
+| Blind, rules only (59) | 91.12 | 91.23 |
+| Unseen, rules only (40) | 99.86 | 99.86 |
+| Blind, with Mellum2, simulated official limits (59) | 91.85 | **92.74** (recall 0.907, decoy precision 0.949) |
+| Unseen, with Mellum2 (40) | 99.58 | 99.86 |
+| Open sample 20 seed 22, real endpoint | 93.02 | 94.53 (measured before lone unmasking was narrowed) |
+| Docker image, no network, open sample 20 seed 7 | 96.95 | 97.03 |
+
+Integrity is 1.0 and no repo failed in every run; about 10 Mellum2 questions per repo on blind.
+Tried and dropped: treating all internal pseudo-TLDs and 192.168.0.0/16 as lab defaults (open +0.3 more, unseen
+−1.9: other generators use exactly those for internal hosts); lone unmasking for decoder-type detectors (blind
++0.2, unseen −0.15: it unmasks disguised secrets).
 
 ## Run it and compare
 

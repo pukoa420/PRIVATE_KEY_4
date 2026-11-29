@@ -1,7 +1,7 @@
 {
  "name": "M-final-on-v2-add-strict",
  "family": "H",
- "description": "R2-BEST-v2 + mellum_final_judge (teammate's Mellum final judge, unchanged params) as the last step; verdict variant: add masks, unmask only below 0.8",
+ "description": "R3 rules (R2-BEST-v2 + lab-infra scope + key-name induction) + mellum_final_judge as the last step; verdict policy: REPLACE adds masks for password-type candidates only, KEEP unmasks below 0.8 or lone on-line detector hits",
  "pipeline": [
   {
    "use": "d09_infra_policy"
@@ -273,6 +273,9 @@
    }
   },
   {
+   "use": "r3_lab_infra"
+  },
+  {
    "use": "d14_name_filters"
   },
   {
@@ -282,6 +285,9 @@
      "password"
     ]
    }
+  },
+  {
+   "use": "r3_key_induction"
   },
   {
    "use": "mellum_final_judge",
@@ -294,8 +300,11 @@
     "no_verdict": "prior",
     "window_chars": 60,
     "value_chars": 80,
-    "batch_size": 15, "max_items": 60,
-    "prompt_version": "m10-final-v1"
+    "batch_size": 15,
+    "max_items": 60,
+    "prompt_version": "m10-final-v1",
+    "add_scope": "password",
+    "unmask_lone": true
    }
   }
  ],
