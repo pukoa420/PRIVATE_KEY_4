@@ -3,7 +3,7 @@ network, invented values."""
 import unittest
 
 from gateway.components import m10_final_judge as m10
-from gateway.pipeline import Context, select
+from gateway.pipeline import Candidate, Context, select
 
 
 class FakeClient:
@@ -177,6 +177,110 @@ class SkipNoop(unittest.TestCase):
         self.assertIn("Hq7vLp2eWa4ZkT9u", asked)                       # masked, 0.8 < 0.9: KEEP can unmask
         self.assertNotIn("Rt5uNm8cHs3yB", asked)
         self.assertNotIn("Pd9wKf6gJt1qZ", asked)
+
+
+VTEXT = ("# header\n"
+         "page_cursor = 'Vk3mQz8rTn5wYb2e'\n"
+         "login_word = 'Jw6dHx9cLp4sUa7g'\n"
+         "note_line = 'Zc2fNy5kRv8tMe1q'\n")
+
+
+def _vc(value, sources, kind, score=0.8, decision="", features=None):
+    s = VTEXT.index(value)
+    return Candidate("cfg/v.py", s, s + len(value), value=value, kind=kind, score=score,
+                     sources=list(sources), features=dict(features or {}), decision=decision)
+
+
+def _vctx(client):
+    return Context(None, {"cfg/v.py": VTEXT}, config={"threshold": 0.7}, mellum=client)
+
+
+class VerdictPolicyTest(unittest.TestCase):
+    def test_password_type(self):
+        cases = [(["d11_pw_assign"], "password", True),
+                 (["d02_kw", "d11_pw_assign"], "secret", True),
+                 (["d11_pw_assign"], "token", False),
+                 (["d02_kw"], "password", True),
+                 (["d04_random"], "secret", False),
+                 (["d11_pw_trigger"], "password", False),
+                 (["d04_random", "d11_pw_trigger"], "password", False),
+                 (["d02_kw"], "secret", False),
+                 (["d11_pw_trigger", "d13_value_consistency"], "password", False),
+                 (["d02_kw", "mellum_final_judge"], "password", True)]
+        for sources, kind, want in cases:
+            with self.subTest(sources=sources, kind=kind):
+                c = Candidate("f", 0, 1, value="x", kind=kind, sources=sources)
+                self.assertIs(m10.password_type(c), want)
+
+    def test_may_add(self):
+        pw = Candidate("f", 0, 1, value="x", kind="password", sources=["d11_pw_assign"])
+        rnd = Candidate("f", 0, 1, value="x", kind="secret", sources=["d04_random"])
+        for c in (pw, rnd):
+            self.assertTrue(m10.may_add(c, {}))
+            self.assertFalse(m10.may_add(c, {"can_mask": False}))
+        self.assertTrue(m10.may_add(pw, {"add_scope": "password"}))
+        self.assertFalse(m10.may_add(rnd, {"add_scope": "password"}))
+
+    def test_may_unmask(self):
+        mk = lambda score, sources: Candidate("f", 0, 1, value="x", score=score, sources=sources)  # noqa: E731
+        p = {"unmask_max": 0.8}
+        self.assertTrue(m10.may_unmask(mk(0.75, ["d02_kw"]), p))
+        self.assertFalse(m10.may_unmask(mk(0.85, ["d02_kw"]), p))
+        lone = {"unmask_max": 0.8, "unmask_lone": True}
+        self.assertTrue(m10.may_unmask(mk(0.9, ["d12_comment_secrets"]), lone))
+        self.assertFalse(m10.may_unmask(mk(0.9, ["d02_kw", "d08_config_parse"]), lone))
+        self.assertFalse(m10.may_unmask(mk(0.9, ["d05_decode"]), lone))
+        self.assertFalse(m10.may_unmask(mk(0.9, ["d13_pw_pairs"]), lone))
+        self.assertFalse(m10.may_unmask(mk(0.9, ["d07_auth_sinks"]), lone))
+        self.assertFalse(m10.may_unmask(mk(0.5, ["d02_kw"]), {"can_unmask": False}))
+        self.assertFalse(m10.may_unmask(mk(0.9, ["d12_comment_secrets"]), {**lone, "can_unmask": False}))
+
+    def _add_setup(self, params):
+        client = FakeClient({"Vk3mQz8rTn5wYb2e": "REPLACE", "Jw6dHx9cLp4sUa7g": "REPLACE"})
+        ctx = _vctx(client)
+        rnd = _vc("Vk3mQz8rTn5wYb2e", ["d04_random"], "secret", decision="keep", features={"r2_corr": 1})
+        pw = _vc("Jw6dHx9cLp4sUa7g", ["d11_pw_assign"], "password", decision="keep", features={"r2_corr": 1})
+        m10.mellum_final_judge(ctx, [rnd, pw], params)
+        return client, rnd, pw
+
+    def test_add_scope_password(self):
+        client, rnd, pw = self._add_setup({"add_scope": "password"})
+        self.assertEqual(pw.decision, "mask")
+        self.assertEqual(rnd.decision, "keep")
+        asked = "".join(client.prompts)
+        self.assertIn("Jw6dHx9cLp4sUa7g", asked)
+        self.assertNotIn("Vk3mQz8rTn5wYb2e", asked)
+        self.assertIn("SECRET_1 ", asked)
+        self.assertNotIn("SECRET_2 (", asked)
+
+    def test_add_scope_all(self):
+        client, rnd, pw = self._add_setup({})
+        self.assertEqual(rnd.decision, "mask")
+        self.assertEqual(pw.decision, "mask")
+
+    def _lone(self, sources, params):
+        client = FakeClient({"Zc2fNy5kRv8tMe1q": "KEEP"})
+        ctx = _vctx(client)
+        c = _vc("Zc2fNy5kRv8tMe1q", sources, "password", score=0.9, decision="mask")
+        m10.mellum_final_judge(ctx, [c], params)
+        return client, c
+
+    def test_unmask_lone(self):
+        params = {"unmask_max": 0.8, "unmask_lone": True, "sure_score": 0.95}
+        client, c = self._lone(["d12_comment_secrets"], params)
+        self.assertEqual(c.decision, "keep")
+        self.assertIn("Zc2fNy5kRv8tMe1q", "".join(client.prompts))
+
+    def test_unmask_lone_multiple_detectors_not_asked(self):
+        params = {"unmask_max": 0.8, "unmask_lone": True, "sure_score": 0.95}
+        client, c = self._lone(["d02_kw", "d08_config_parse", "d11_pw_assign"], params)
+        self.assertEqual(c.decision, "mask")
+        self.assertEqual(client.prompts, [])
+
+    def test_unmask_lone_off(self):
+        client, c = self._lone(["d12_comment_secrets"], {"unmask_max": 0.8, "sure_score": 0.95})
+        self.assertEqual(c.decision, "mask")
+        self.assertEqual(client.prompts, [])
 
 
 if __name__ == "__main__":

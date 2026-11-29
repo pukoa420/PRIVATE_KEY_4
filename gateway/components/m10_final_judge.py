@@ -33,9 +33,16 @@ params (defaults):
   sure_score 0.95         engine-selected candidates at or above this score are not asked
   trust_prefixes [...]    sources whose selected spans are never asked (exact formats; see TRUST_PREFIXES)
   ask_demoted true        ask the lone hits r2_corroborate demoted
-  can_mask true           REPLACE may add a mask the engine did not want
+  can_mask true           REPLACE may add a mask the engine did not want ...
+  add_scope "all"         ... for which candidates: "all", or "password" = only password-type candidates (a
+                          password-shape rule proposed the value, or it stands under a password keyword).
+                          For a bare random string or a generic "secret" / "token" key one line of context is
+                          not enough to tell a credential from a hash, an id or a page cursor: there the
+                          engine's decision stands and the value is not asked at all
   can_unmask true         KEEP may remove a mask the engine wanted ...
   unmask_max 0.90         ... only when the engine's score is below this
+  unmask_lone false       ... or, at any score, when a single detector proposed the value (decoders,
+                          authentication calls and user/password pairs excepted: their evidence is not on the line)
   no_verdict "prior"      "prior" | "mask"
   window_chars 60         context characters on each side of the value (same line only)
   value_chars 80          longer values are shown as head…tail
@@ -189,6 +196,44 @@ def priority(ctx, group, threshold: float) -> float:
     return unsure * (2.0 if disguised else 1.0) * (1.0 + 0.1 * min(5, len(group) - 1))
 
 
+# --------------------------------------------------------------------------------------------- verdict policy
+
+_NOT_DETECTORS = ("mellum_final_judge", "d13_value_consistency")
+_OFF_LINE_EVIDENCE = frozenset({"d05_decode", "d13_pw_pairs", "d07_auth_sinks"})
+_SHAPE_ONLY = frozenset({"d11_pw_trigger", "d04_random"})
+
+
+def detectors(c) -> set:
+    return {s for s in c.sources if s not in _NOT_DETECTORS}
+
+
+def password_type(c) -> bool:
+    """A password-shape rule proposed the value, or a keyword / config rule read it as a password."""
+    det = detectors(c)
+    if "d11_pw_assign" in det and c.kind != "token":
+        return True
+    return c.kind == "password" and not det <= _SHAPE_ONLY
+
+
+def may_add(c, params: dict) -> bool:
+    """May REPLACE add a mask for this candidate?"""
+    if not params.get("can_mask", True):
+        return False
+    return str(params.get("add_scope", "all")).lower() != "password" or password_type(c)
+
+
+def may_unmask(c, params: dict) -> bool:
+    """May KEEP remove the engine's mask from this candidate?"""
+    if not params.get("can_unmask", True):
+        return False
+    if c.score < float(params.get("unmask_max", 0.90)):
+        return True
+    if params.get("unmask_lone", False):
+        det = detectors(c)
+        return len(det) <= 1 and not det & _OFF_LINE_EVIDENCE
+    return False
+
+
 # --------------------------------------------------------------------------------------------- step
 
 def _debug_log(rows):
@@ -208,9 +253,6 @@ def mellum_final_judge(ctx, cands, params):
     threshold = float(ctx.config.get("threshold", 0.5))
     window = int(params.get("window_chars", 60))
     vchars = int(params.get("value_chars", 80))
-    can_mask = bool(params.get("can_mask", True))
-    can_unmask = bool(params.get("can_unmask", True))
-    unmask_max = float(params.get("unmask_max", 0.90))
     no_verdict = str(params.get("no_verdict", "prior")).lower()
 
     tiers = {"sure": 0, "public": 0, "low": 0, "ask": 0}
@@ -232,8 +274,8 @@ def mellum_final_judge(ctx, cands, params):
     if no_verdict != "mask":
         for v in list(by_value):
             sel = [is_selected(c, threshold) for c in by_value[v]]
-            useful = (can_mask and not all(sel)) or \
-                (can_unmask and any(s and c.score < unmask_max for s, c in zip(sel, by_value[v])))
+            useful = any((not s and may_add(c, params)) or (s and may_unmask(c, params))
+                         for s, c in zip(sel, by_value[v]))
             if not useful:
                 del by_value[v]
                 noop += 1
@@ -283,9 +325,9 @@ def mellum_final_judge(ctx, cands, params):
                 c.features["mellum"] = verdict
                 if "mellum_final_judge" not in c.sources:
                     c.sources.append("mellum_final_judge")
-            if verdict == "REPLACE" and can_mask:
+            if verdict == "REPLACE" and (prior or may_add(c, params)):
                 c.decision = "mask"
-            elif verdict == "KEEP" and (not prior or (can_unmask and c.score < unmask_max)):
+            elif verdict == "KEEP" and (not prior or may_unmask(c, params)):
                 c.decision = "keep"
             elif verdict is None and no_verdict == "mask":
                 c.decision = "mask"
