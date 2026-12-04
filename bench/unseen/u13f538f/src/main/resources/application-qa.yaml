@@ -1,0 +1,22 @@
+# Quenygen quarry configuration (qa)
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+x-shared-ref: &shared_ref "rti9dXu1sKnooRH1Z2oObk3zOXsicQX03v6CehJiZXdQ"
+lattice_upstream:
+  user: quarry_rw
+  credential: *shared_ref
+
+logging:
+  level: info
+  format: json
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"
+
+# example from the vendor docs, not ours
+example_peer: "198.51.100.23"
+
+events:
+  endpoint: https://tally.quenygenhq.io/v1/events

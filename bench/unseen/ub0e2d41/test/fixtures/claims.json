@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.claimholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Merle Lüders",
+      "email": "merle.lueders@freenet.de",
+      "iban": "NL13ABNA2290214073",
+      "created": "2026-01-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.claimholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

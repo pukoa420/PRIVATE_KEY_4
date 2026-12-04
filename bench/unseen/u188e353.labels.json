@@ -1,0 +1,455 @@
+{
+ "repo": "u188e353",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "configs/warden.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "1546?Pflaume?"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "configs/warden.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "API",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "vxp_live_CxINlofkz07boOQCBc9IFso9UQ6oC"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "us00s6OrtM7XEmS8GnZnIBHtKnxJAeNN66lphH"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgNEMcEkj17AtOnQ10",
+    "tTv+nP/h9ToZCt+iPSXdOT1NXPIoUQDQgAEQd4o9WWiKEoYDXe9UIFdoIQ0XtGXm",
+    "kZGYFRqnMtS6rhPIUUSNzo2Wsk9RWZ7PsPAzBdSJKtyfANe7DCWK90Yow"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Kilian Hinrichs"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 625 2777"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "kilianhinrichs61@t-online.de"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT258228309023082911"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Florian Ostrowski"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Wiesengrund 106, 54177 Leipzig"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Token",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "f5iJy3ZE7AkUkNxtvgJP6k8oyw9Kh6aPi"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 34,
+   "category": "Password",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "6968_nehclieV_ualfP",
+    "Pflau_Veilchen_8696"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 36,
+   "category": "Token",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x61\\x6d\\x52\\x64\\x37\\x67\\x38\\x44\\x58\\x4e\\x52\\x54\\x4d\\x78\\x46\\x4a\\x47\\x47\\x6b\\x6a\\x56\\x30\\x4c\\x76\\x45\\x74\\x53\\x61\\x6c\\x59\\x58\\x45\\x36\\x4a\\x44\\x79\\x71\\x72\\x74",
+    "amRd7g8DXNRTMxFJGGkjV0LvEtSalYXE6JDyqrt"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "internal/store/cargo.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Bastian Jessen"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "internal/store/cargo.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 104 77 28"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "internal/store/cargo.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Secret",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'8', '9', '2', '6', 'b', '8', '4', '4', 'b', '6', 'e', '8', 'f', '8', 'b', '3', '1', '9', 'e', '6', 'b', '3', '3', 'c', 'f', 'e', 'e', 'c', '1', '4', '4', '6', '1', '3', '3', '8', '2', '9', '9', 'b', '0', 'e', '4', 'c', 'd', '3', 'f', '3', '3', '6', 'e', '4', 'a', '0', '1', 'a', '2', '8', '3', '4', '1', '9', '7', 'c'",
+    "8926b844b6e8f8b319e6b33cfeec14461338299b0e4cd3f336e4a01a2834197c"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Frauke Wendland"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "fraukewendland68@posteo.de"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "testdata/vouchers.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT560988440208134980"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Secret",
+   "mutation": "unseen:base32",
+   "forms": [
+    "ONQTEOCNOZXFA2TENRGXM5SKOM2DKRK2GQYG4OBXKREHQTD2MV3GI3RNNBHGOMKSKE======",
+    "sa28MvnPjdlMvvJs45EZ40n87THxLzevdn-hNg1RQ"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 42,
+   "category": "API",
+   "mutation": "unseen:base32",
+   "forms": [
+    "NZRGYX3HIF2XQSLGMFFXIUSBONJGCUDEIFXDMWCIHBCXMR3XN5KXIRCQJRXQ====",
+    "nbl_gAuxIfaKtRAsRaPdAn6XH8EvGwoUtDPLo"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 38,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtdW1icmEiLCJvcmciOiJ2ZXNrZWxpcyIsImlhdCI6MTc2NjU1MjIwMCwic2NvcGUiOiJleHBvcnQ6cmVhZCJ9",
+    "0DP1uKWiTc8CX8BQcLcT1k0ikKe5q2ewXJdae_x4s70",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtdW1icmEiLCJvcmciOiJ2ZXNrZWxpcyIsImlhdCI6MTc2NjU1MjIwMCwic2NvcGUiOiJleHBvcnQ6cmVhZCJ9.0DP1uKWiTc8CX8BQcLcT1k0ikKe5q2ewXJdae_x4s70"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 48,
+   "category": "Secret",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "n32snq04q3712qqr6343n177693sss5213711045",
+    "a32fad04d3712dde6343a177693fff5213711045"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "configs/warden.toml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "backup"
+  },
+  {
+   "file": "configs/warden.toml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "configs/warden.toml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "e8241dfd8b37462b9616c0476f4510f84ff8dd6bb1fa47af9bb855afffb1ada9"
+  },
+  {
+   "file": "configs/warden.toml",
+   "source": "synthetic",
+   "line": 23,
+   "value": "changeme"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 4,
+   "value": "sha512-iELdF+ugddhnOD94pFPYSPH2h0ZdiBaaEidmW3lGWEh2k8AzoHkc8TeYCXRUIn8pnnlsMie1cMidqcrVKJvVEw=="
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 15,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 22,
+   "value": "de"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 22,
+   "value": "Deutsch"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 22,
+   "value": "English"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@veskelis-labs.com"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 10,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 12,
+   "value": "706f6e67"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 14,
+   "value": "deploy"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 15,
+   "value": "deploy"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 21,
+   "value": "9.23.8"
+  },
+  {
+   "file": "internal/store/cargo.go",
+   "source": "synthetic",
+   "line": 31,
+   "value": "ef6006df6bdcd5e5f416860725a747701028c7298cb3533b4c0bc11cae831ebd"
+  },
+  {
+   "file": "internal/store/cargo.go",
+   "source": "synthetic",
+   "line": 33,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/vouchers.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 15,
+   "value": "0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 38,
+   "value": "5.14.9"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 37,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 42,
+   "value": "sha384-hEnQ7HhF0jt2ttmLXR4P8r2P2pPiMZFAQOHM3EB/uoslOZ7L9xAorW2TO9BzHtHW"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 44,
+   "value": "<your-api-token>"
+  }
+ ]
+}

@@ -1,0 +1,593 @@
+{
+ "repo": "u57dd5bb",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.208.98.183"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "conf/obriewick_ledger.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "fExn86bGPERAseoCo90xTUiBqEv571"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "config/staging.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "xoxb-2028866",
+    "56319-0508072117681-ZTgxJ3yVxqcHTVT8MHjsCMK2",
+    "xoxb-202886656319-0508072117681-ZTgxJ3yVxqcHTVT8MHjsCMK2"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/staging.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Password",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "Stran?Kiesel*287"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/staging.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "zephyr-Basalt8344"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "nexus.corp.obriewick.lan"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "186b6588a76132d6b1fb0382909905175d4bce39886cf0671e038ca2ae068e86"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-outpost-alb-1374469259.eu-west-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "JJC9mCsZfff7IFkdO9Wfxec7MjkaW7YVBL"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "harbor.obriewick-labs.io"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "fathom.obriewick-labs.io"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "uWysASWTq#80"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Secret",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "YTFlZDdmOGNmYTYyMTU1OGE4Y2U1N2M0YWRhYmM2MDRlMWUwYzlmOQ==",
+    "a1ed7f8cfa621558a8ce57c4adabc604e1e0c9f9"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 33,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Orchid-9052"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 33,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "outpost4.dc2.corp.obriewick.lan"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 49,
+   "category": "Password",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "120, 56, 84, 108, 88, 103, 117, 90, 79, 82, 69, 49, 105, 126, 51, 48",
+    "x8TlXguZORE1i~30"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 37,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "HE4DKMS6IJSXE3TTORSWS3SA",
+    "9852^Bernstein@"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 40,
+   "category": "Secret",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "0x79, 0x76, 0x74, 0x75, 0x53, 0x76, 0x30, 0x6e, 0x75, 0x5f, 0x31, 0x6f, 0x67, 0x64, 0x35, 0x58, 0x4b, 0x76, 0x57, 0x68, 0x30, 0x71, 0x47, 0x68, 0x74, 0x41, 0x32, 0x2d, 0x41, 0x7a, 0x75, 0x38, 0x7a, 0x73, 0x36, 0x64, 0x55, 0x43, 0x55, 0x35, 0x64, 0x77, 0x79",
+    "yvtuSv0nu_1ogd5XKvWh0qGhtA2-Azu8zs6dUCU5dwy"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/obriewick_ledger/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%61%53%31%4E%39%45%52%4C%46%4A%58%48%77%65%2E%35%38",
+    "aS1N9ERLFJXHwe.58"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/obriewick_ledger/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u004b\\u0045\\u0053\\u0047\\u0066\\u0053\\u0076\\u0064\\u0047\\u0078\\u006b\\u0036\\u006d\\u004f\\u0052\\u0054\\u0063\\u0075\\u0064\\u0073\\u0057\\u0036\\u0048\\u0074\\u0062\\u004a\\u0043\\u0035\\u0078\\u0039\\u0038\\u0062\\u004e\\u0041\\u0039\\u007a\\u0053\\u004b",
+    "KESGfSvdGxk6mORTcudsW6HtbJC5x98bNA9zSK"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/obriewick_ledger/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Secret",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%48%4D%6F%43%49%6C%41%62%37%48%43%6A%67%61%57%62%78%46%41%65%38%37%7A%41%47%4D%63%67%41%58%70%51%43%4B%49%69%2D%65%37%70%2D%76%5F%4B%51%62%4D",
+    "HMoCIlAb7HCjgaWbxFAe87zAGMcgAXpQCKIi-e7p-v_KQbM"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "tests/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Bruns"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "tests/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "hannes.bruns@mailbox.org"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "tests/fixtures/contracts.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL92KNAB7126254957"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "tests/test_ledger_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Joscha Kuhlmann"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "tests/test_ledger_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "j.kuhlmann@gmx.net"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "tests/test_ledger_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 451 8148"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "web/static/ledger-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "6148dihcrO-nedobhcad",
+    "dachboden-Orchid8416"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env.staging",
+   "source": "synthetic",
+   "line": 2,
+   "value": "b22aba68-4cba-4adb-bf24-281fd11207a3"
+  },
+  {
+   "file": "conf/obriewick_ledger.ini",
+   "source": "synthetic",
+   "line": 11,
+   "value": "0a18b3ba68e04bee4e65d03739ffad7053fb10ba"
+  },
+  {
+   "file": "conf/obriewick_ledger.ini",
+   "source": "synthetic",
+   "line": 14,
+   "value": "backup"
+  },
+  {
+   "file": "conf/obriewick_ledger.ini",
+   "source": "synthetic",
+   "line": 18,
+   "value": "6.10.26"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8d608cde228c4d2f5f6e2123f00aa1053527f530ab223648fb757c51bd01b454"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "{{ vault_token }}"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 19,
+   "value": "app_obri"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 22,
+   "value": "backup"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "backup"
+  },
+  {
+   "file": "config/staging.yaml",
+   "source": "synthetic",
+   "line": 28,
+   "value": "68df28b2-97eb-4246-ace4-4c22922cdbe8"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0.18.17"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "71e7519fb9610bc6b817ffca92e5a79f2900272f414888e90125bf4b0132dba8"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "etl_runner"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 16,
+   "value": "8.9.34"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.obriewick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.obriewick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "obriewick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "pyproject.toml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "2.20.32"
+  },
+  {
+   "file": "scripts/backup.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "b40d68f1-3a72-4538-9369-adddee583216"
+  },
+  {
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "source": "synthetic",
+   "line": 30,
+   "value": "s3.eu-central-1.amazonaws.com"
+  },
+  {
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "source": "synthetic",
+   "line": 33,
+   "value": "etl_runner"
+  },
+  {
+   "file": "src/obriewick_ledger/clients/ledger.py",
+   "source": "synthetic",
+   "line": 52,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support"
+  },
+  {
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "source": "synthetic",
+   "line": 25,
+   "value": "Abguvat gb frr urer"
+  },
+  {
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "source": "synthetic",
+   "line": 33,
+   "value": "\"exports\", \"contracts\", \"v2\""
+  },
+  {
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "source": "synthetic",
+   "line": 43,
+   "value": "\\x1b[31m"
+  },
+  {
+   "file": "src/obriewick_ledger/jobs/mint_sync.py",
+   "source": "synthetic",
+   "line": 44,
+   "value": "\\x1b[0m"
+  },
+  {
+   "file": "src/obriewick_ledger/settings.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "d807399e-6608-49f1-9ef1-9f31090905e4"
+  },
+  {
+   "file": "src/obriewick_ledger/settings.py",
+   "source": "synthetic",
+   "line": 18,
+   "value": "127.0.0.1"
+  },
+  {
+   "file": "tests/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "tests/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "tests/fixtures/contracts.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tests/test_ledger_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_ledger_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_ledger_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/ledger-widget.js",
+   "source": "synthetic",
+   "line": 27,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "web/static/ledger-widget.js",
+   "source": "synthetic",
+   "line": 36,
+   "value": "6.12.10"
+  }
+ ]
+}

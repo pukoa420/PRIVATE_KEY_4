@@ -1,0 +1,28 @@
+# Elstora pylon configuration (staging)
+x-upstream-val: &upstream_val "9EszdgUeOAYt23wSI8ryiCkIa8UXTwTLyPQXZPW"
+drover_upstream:
+  user: ember_rw
+  credential: *upstream_val
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+# example from the vendor docs, not ours
+example_peer: "203.0.113.5"
+
+features:
+  new_shipment_layout: false
+  async_exports: true
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+schema_version: "9.16.0"
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"

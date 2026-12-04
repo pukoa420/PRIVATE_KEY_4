@@ -1,0 +1,19 @@
+services:
+  outpost:
+    image: ghcr.io/torvabel/outpost:1.24.23
+    environment:
+      LOG_LEVEL: info
+      SENTRY_DSN: "${SENTRY_DSN}"
+      LOSUNG: "w157ybXLv.45"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:ae59bb38071c311375533f6f6bb7ad3a8ccf2c2941fc5636d8fc670443ba3670
+    environment:
+      POSTGRES_USER: app_torv
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

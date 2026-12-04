@@ -1,0 +1,24 @@
+# Lumoasto hopper configuration (preprod)
+sidecar:
+  image: ghcr.io/lumoasto/sidecar@sha256:9f76579ecd6eb3966c685baa444c68706919e946a64ab0c654759b437af4a807
+
+logging:
+  level: info
+  format: json
+
+replicas:
+  logins: [[primary, deploy, "8954_Sorrel="], [local, dev, dev]]
+
+# example from the vendor docs, not ours
+example_peer: "203.0.113.80"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+upstream_mirror: https://s3.eu-central-1.amazonaws.com/
+
+features:
+  new_meter_layout: false
+  async_exports: true

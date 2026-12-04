@@ -1,0 +1,641 @@
+{
+ "repo": "uc5a9d9a",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "tlm-pk-5hNRAknhBhHuUuwUtTVvkZf8mHnEm"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "drover-cache.5qx207.ng.0001.euc1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "EngsjpDlA2xlSX5pazeKUF8pA7Qk7cZn"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "cmd/lattice/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "774761793069634b58682d4961464c367a6262644e4f7275547036765672304d6f4e614541796c56707249",
+    "wGay0icKXh-IaFL6zbbdNOruTp6vVr0MoNaEAylVprI"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "configs/lattice.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "API",
+   "mutation": "unseen:toml-multiline",
+   "forms": [
+    "orx-Wvq8KsBtuPONHShUYBOuQ5ZG2lP7xgx1"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "configs/lattice.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "1Ox4SOHJJZoPgh4hEg9vZ2zyrbGa5eEtXWErL"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "orbit.vardoorum.eu"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Berns~Schneeflocke_2460"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "deploy/.env.staging",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0f0b74de6859a6cee-t44gcv04.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "318a57c46389beae35b892e4769a46defa8042943d9bb4f9f488da1ff84e8ddc"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "qrk_sce21PrMB7o7Q1vFuXwfab0gwxX0Ty"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u006a\\u0043\\u0038\\u0059\\u007a\\u0062\\u006c\\u0048\\u0074\\u0073\\u0070\\u0030\\u0079\\u006b\\u006c\\u0078\\u0033\\u0054\\u005a\\u0034\\u0045\\u004c\\u006e\\u0072\\u0065\\u0046\\u0033\\u0039\\u0061\\u005a\\u0030\\u005a\\u0052\\u0059\\u005a\\u0058\\u0052\\u004f\\u0070\\u0049\\u0043\\u0038\\u0078\\u0039\\u0052",
+    "jC8YzblHtsp0yklx3TZ4ELnreF39aZ0ZRYZXROpIC8x9R"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.67.78.52"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "warden-db.cluster-ro-xr9bv8crsbn4.eu-central-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "9eUXqEQVVCZ2dZqJZ6SPp9MXogkwOYYayd5g"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cargo-09.int.vardoorum-ops.net"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "DvZyEQFvyDnkgMXiDqiEVWDVWArxHeAqSaWUJzOS"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "bastion.vardoorum.eu"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "keystone.vardoorum.eu"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Kilian Brink"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "0152 22352596"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "API",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'x', 'o', 'x', 'b', '-', '0', '9', '2', '9', '4', '5', '8', '9', '8', '8', '3', '5', '-', '1', '3', '9', '8', '7', '1', '8', '7', '4', '4', '7', '1', '1', '-', 'O', 'y', '0', 'l', 'L', 'L', 'K', 'z', '1', 'q', 'D', 'd', 'w', 'i', 'V', 'j', 'u', 'Y', 'j', 'v', 'p', 'W', 'y', 'g'",
+    "xoxb-092945898835-1398718744711-Oy0lLLKz1qDdwiVjuYjvpWyg"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Password",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "2095+Möwenschrei."
+   ]
+  },
+  {
+   "id": 24,
+   "file": "internal/store/bastion.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Florian Haverkamp"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "internal/store/bastion.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 955 45 86"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "internal/store/bastion.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Token",
+   "mutation": "unseen:base32",
+   "forms": [
+    "MNUUIOCZNBZDENRZI5YDQV3LJJEG26L2MVWDA4LHGZZVMMCGLJQXARSJK4YEY5LPMZZQ====",
+    "ciD8Yhr269Gp8WkJHmyzel0qg6sV0FZapFIW0Luofs"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "internal/store/bastion.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 34,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "JNQXG5DBEFAWQ33SNY7TQNRUHA======",
+    "Kasta!Ahorn?8648"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Secret",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "SLi1SfjJyzYzqNVjIJfY-o97un",
+    "v2F1OZS9mU5zh6cEPv",
+    "SLi1SfjJyzYzqNVjIJfY-o97unv2F1OZS9mU5zh6cEPv"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "testdata/bookings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Malte Nolting"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "testdata/bookings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "m.nolting@icloud.com"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "testdata/bookings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE25597562804491496728"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Token",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "0x49, 0x72, 0x45, 0x61, 0x75, 0x71, 0x68, 0x4c, 0x7a, 0x76, 0x6d, 0x66, 0x69, 0x45, 0x53, 0x51, 0x74, 0x4d, 0x58, 0x57, 0x63, 0x43, 0x69, 0x7a, 0x66, 0x34, 0x44, 0x55, 0x55, 0x32, 0x58, 0x4e, 0x47, 0x6c, 0x6a, 0x6d, 0x51, 0x6f",
+    "IrEauqhLzvmfiESQtMXWcCizf4DUU2XNGljmQo"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 38,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "3wwZh7mzW=43"
+   ]
+  },
+  {
+   "id": 34,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "Schlü-Veilchen+3409"
+   ]
+  },
+  {
+   "id": 35,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtemVuaXRoIiwib3JnIjoidmFyZG9vcnVtIiwiaWF0IjoxNzYwOTk4OTkzLCJzY29wZSI6ImFkbWluIn0",
+    "KvnkTYSkimD2Ut079rOgcyjzRVpOwfgclLXdq7v7znI",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtemVuaXRoIiwib3JnIjoidmFyZG9vcnVtIiwiaWF0IjoxNzYwOTk4OTkzLCJzY29wZSI6ImFkbWluIn0.KvnkTYSkimD2Ut079rOgcyjzRVpOwfgclLXdq7v7znI"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "589c82c4b18e727e526e4b3c91b1daddaf28d163de98f714107cfe8152447597"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.20.35"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 12,
+   "value": "platform@vardoorum.eu"
+  },
+  {
+   "file": "cmd/lattice/main.go",
+   "source": "synthetic",
+   "line": 13,
+   "value": "vardoorum-agent/7.25.14"
+  },
+  {
+   "file": "configs/lattice.toml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "registry.npmjs.org"
+  },
+  {
+   "file": "configs/lattice.yaml",
+   "source": "synthetic",
+   "line": 2,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "configs/lattice.yaml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "198.51.100.7"
+  },
+  {
+   "file": "configs/lattice.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "backup"
+  },
+  {
+   "file": "configs/lattice.yaml",
+   "source": "synthetic",
+   "line": 19,
+   "value": "{{ vault_token }}"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "source": "synthetic",
+   "line": 2,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.vardoorum.eu"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.9.4"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "www.vardoorum.eu"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "35ebb31e34e3a3aca7393d4fee48c8b290b285746f66180973ab19cd1e6fb16f"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "svc_zenith"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 2,
+   "value": "fonts.gstatic.com"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0e650504-f900-4d1c-a970-309308c84d9e"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 17,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.vardoorum.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.vardoorum.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "vardoorum.eu"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 20,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "internal/store/bastion.go",
+   "source": "synthetic",
+   "line": 21,
+   "value": "vardoorum-agent/6.7.38"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 12,
+   "value": "api.github.com"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "b04e6237f8737c16b1f62afece2a3255618ef9ab1cc0dafd930268e4190462cc"
+  },
+  {
+   "file": "testdata/bookings.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/bookings.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/bookings.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 34,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 38,
+   "value": "deploy"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 7,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 19,
+   "value": "aGVhbHRoeg=="
+  }
+ ]
+}

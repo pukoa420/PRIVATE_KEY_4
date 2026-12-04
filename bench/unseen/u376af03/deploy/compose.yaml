@@ -1,0 +1,21 @@
+services:
+  gantry:
+    image: ghcr.io/grallely/gantry:8.27.30
+    environment:
+      LOG_LEVEL: info
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      STATSD_ADDR: "10.22.178.88:8125"
+      PUBLIC_URL: https://www.grallely-labs.cloud
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:0d4fa7929628c03d14e2899c6249694188733d5ef39309f28eba38105dc25d45
+    environment:
+      POSTGRES_USER: deploy
+      JWT_SECRET: "v2qK6T72oR0A00pGkfHCFHHuPnP9FfWPUhfk-28T9"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,380 @@
+{
+ "repo": "u5b203d9",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Token",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "CpCSswpB78OpMIri3Z0xxCnc0KzEHxBi"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "zk-live-gSn4KtlwtNyFaEZ7XHxPJeMLXqBJz2baFn"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "conf/brixawick_pylon.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.17.60.243"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/qa.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "API",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "qrk_AXpc3Q5Bkmh4UQ60jhyePXms35YI2a5u6"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/qa.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Moorl-Veilchen*3093"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/qa.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "nexus-db.cluster-ro-wq7kv7n1k5jl.eu-central-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "config/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg8lLL7j+62tinfkxL",
+    "lLXgtfhmUZHGwWh2OQ+rOWZreU0oUQDQgAExF/jVEmj8qj3utGAmwE54+qtq5sT5",
+    "fE+qCUdg53XcafKvqUeAcb81JyE0sJCxTPNP4cY6FOit05P21EszajrZw"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "orbit.brixawick-labs.io"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "nexus.brixawick-labs.io"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u004c\\u0057\\u006a\\u004a\\u006c\\u0056\\u0032\\u0056\\u0070\\u0072\\u0041\\u004c\\u0046\\u007a\\u0058\\u0067\\u0058\\u004f\\u0030\\u0043\\u0031\\u0070\\u0065\\u0059\\u0051\\u0054\\u0049\\u0073\\u0074\\u0038\\u006a\\u0069\\u0077\\u0039\\u0068\\u006c\\u0051\\u0043\\u0075\\u006a",
+    "LWjJlV2VprALFzXgXO0C1peYQTIst8jiw9hlQCuj"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Password",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "Jrvqraxbeo~9704",
+    "Weidenkorb~9704"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 53,
+   "category": "API",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "8M7sLtpxpayCdnwjpwIhpC8CL2G9OP3",
+    "3PO9G2LC8CphIwpjwndCyapxptLs7M8"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "tests/test_pylon_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Wiebke Fröhlich"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "tests/test_pylon_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "wiebkefroehlich72@freenet.de"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "tests/test_pylon_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 545 2080"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "web/static/pylon-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtbGVkZ2VyIiwib3JnIjoiYnJpeGF3aWNrIiwiaWF0IjoxNzYzMTEwNjM0LCJzY29wZSI6ImFkbWluIn0",
+    "WVfonNIQclzCc_XzM7Kpllb2vQYbl2g0creAm_FCJ_k",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtbGVkZ2VyIiwib3JnIjoiYnJpeGF3aWNrIiwiaWF0IjoxNzYzMTEwNjM0LCJzY29wZSI6ImFkbWluIn0.WVfonNIQclzCc_XzM7Kpllb2vQYbl2g0creAm_FCJ_k"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "f44433e0cb37cfb23b69a19315a7d305f8cd41394709f74b531c81cf03c31603"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.27.27"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 8,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 13,
+   "value": "platform@brixawick-labs.io"
+  },
+  {
+   "file": "conf/brixawick_pylon.ini",
+   "source": "synthetic",
+   "line": 11,
+   "value": "pypi.org"
+  },
+  {
+   "file": "config/qa.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "{{ vault_token }}"
+  },
+  {
+   "file": "config/qa.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "reporter"
+  },
+  {
+   "file": "config/qa.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "time.cloudflare.com"
+  },
+  {
+   "file": "config/qa.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "08944337323abbc181422abded20036a838d649e406ad5fc5e198ce461f56fa0"
+  },
+  {
+   "file": "config/qa.yaml",
+   "source": "synthetic",
+   "line": 20,
+   "value": "reporter"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 8,
+   "value": "REPLACE_WITH_TOKEN"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 9,
+   "value": "4.4.22"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 10,
+   "value": "5546bc64-a2ee-47f6-affa-fe25ddfa86ce"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.brixawick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.brixawick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "brixawick-labs.io"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "source": "synthetic",
+   "line": 19,
+   "value": "e42f1c38b8d3ae6a08b364f004df206a39670c6e36affc4073e0810c564a297c"
+  },
+  {
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "source": "synthetic",
+   "line": 35,
+   "value": "5421e307-a5a2-45c9-9c7a-6df53aeb7ac0"
+  },
+  {
+   "file": "src/brixawick_pylon/clients/pylon.py",
+   "source": "synthetic",
+   "line": 50,
+   "value": "Abguvat gb frr urer"
+  },
+  {
+   "file": "tests/test_pylon_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_pylon_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_pylon_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/pylon-widget.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "web/static/pylon-widget.js",
+   "source": "synthetic",
+   "line": 10,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "web/static/pylon-widget.js",
+   "source": "synthetic",
+   "line": 24,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "web/static/pylon-widget.js",
+   "source": "synthetic",
+   "line": 26,
+   "value": "3cd9d20f-9ba3-4f99-8775-9b298d1be3c4"
+  }
+ ]
+}

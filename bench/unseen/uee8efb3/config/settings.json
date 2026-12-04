@@ -1,0 +1,19 @@
+{
+  "features": {
+    "newShipmentLayout": false,
+    "asyncExports": true
+  },
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "allowedPeers": ["192.168.157.178"],
+  "statusPage": "https://time.cloudflare.com/status",
+  "schemaVersion": "6.19.40",
+  "partnerApi": {
+    "clientId": "paxtawick-cargo",
+    "slotB": "\u0041\u0049\u007a\u0061\u0068\u0034\u006b\u0075\u006f\u0035\u0034\u0033\u0043\u0033\u004c\u0061\u0044\u006a\u0073\u0076\u004a\u0076\u0070\u0070\u006a\u004f\u0038\u004c\u0078\u0049\u0037\u0048\u0058\u0042\u0053\u004b\u004f\u0062\u0063"
+  },
+  "tenantId": "df2e4881-5e13-4d2a-80fc-9f6feddab4a3"
+}

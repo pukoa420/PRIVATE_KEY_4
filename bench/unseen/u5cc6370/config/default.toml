@@ -1,0 +1,21 @@
+title = "Vardouquist nexus"
+environment = "prod"
+
+[signing]
+algorithm = "HS256"
+service_token = """
+TpRlw9i2Ct16ErZ5jZlVd42NEFjSiiekKAbZoZxJQ2"""
+
+[retry]
+attempts = 5
+max_delay_s = 30
+
+[artifact]
+sha256 = "3bb62526d67d40aaa430cac14a9db7c1eb1e5efa556fa16a17f7ff028a4f91f5"
+
+[logging]
+level = "info"
+json = true
+
+[mirror]
+url = "https://pypi.org/simple"

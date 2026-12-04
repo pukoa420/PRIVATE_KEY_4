@@ -1,0 +1,363 @@
+{
+ "repo": "u9315a40",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Tannenzapfen~9591"
+   ]
+  },
+  {
+   "id": 2,
+   "file": ".github/workflows/deploy.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "WB8QLa3dWBFjA-60"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "vxp_live_kOH4AUzw6kEpNImrUJY72S9Zoqzct43WqsY4"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "willow^Pebble5810"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0035\\u0031\\u0037\\u0033\\u0037\\u0032\\u0037\\u0064\\u0036\\u0035\\u0038\\u0030\\u0036\\u0062\\u0036\\u0061\\u0061\\u0039\\u0064\\u0039\\u0034\\u0032\\u0063\\u0061\\u0061\\u0037\\u0031\\u0061\\u0034\\u0065\\u0064\\u0033\\u0039\\u0030\\u0032\\u0065\\u0066\\u0030\\u0062\\u0062",
+    "5173727d65806b6aa9d942caa71a4ed3902ef0bb"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "config/default.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0059\\u0030\\u0072\\u0031\\u0030\\u0063\\u0044\\u0075\\u0031\\u0041\\u0051\\u0052\\u0077\\u006a\\u006f\\u0075\\u0056\\u0068\\u0051\\u0063\\u007a\\u006e\\u0058\\u0031\\u0075\\u0043\\u0034\\u0031\\u0045\\u0072\\u006f\\u0052\\u0049\\u0051\\u0059\\u006c\\u0041\\u0073\\u007a\\u0034\\u0055\\u0071\\u0052\\u0035",
+    "Y0r10cDu1AQRwjouVhQcznX1uC41EroRIQYlAsz4UqR5"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Kiese+Ahorn?5337"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "COKYiaHdR5YWPf=46"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "lattice-04.ber.torvely.intra"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-nexus-alb-4088405252.eu-south-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/SETUP.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "d7NzVE5JvX1Yhxwe4kU3vP4SPqK81qcNo3UekjX"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "Hasel_Wanderweg!6319"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "fathom-12.ber.torvely.intra"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "package.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0a96bc2c458d3fd76-icvr7z7o.execute-api.eu-south-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Password",
+   "mutation": "unseen:pgpass-netrc",
+   "forms": [
+    "Ostwi-Uferweg_7238"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "scripts/seed.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-orbit-alb-3666838118.eu-south-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Okan Kowalczyk"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "okankowalczyk91@icloud.com"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "test/mocks/users.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT664879872222595939"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env",
+   "source": "synthetic",
+   "line": 2,
+   "value": "0.25"
+  },
+  {
+   "file": ".github/workflows/deploy.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "www.torvelyhq.eu"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "c34685291dd3ad69a00061757c2f66d3feb5a899aba2ec8f2d7cd1e951d142d8"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "2.16.23"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@torvelyhq.eu"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "nexus_rw"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "registry.npmjs.org"
+  },
+  {
+   "file": "config/default.toml",
+   "source": "synthetic",
+   "line": 28,
+   "value": "dcb9dab7-a290-4088-bc32-d296f43e2bec"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 7,
+   "value": "etl_runner"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 13,
+   "value": "7.14.1"
+  },
+  {
+   "file": "docs/SETUP.md",
+   "source": "synthetic",
+   "line": 17,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "2.15.25"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "^4.19.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "^8.8.0"
+  },
+  {
+   "file": "package.json",
+   "source": "synthetic",
+   "line": 13,
+   "value": "^3.23.5"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "svc_orbit"
+  },
+  {
+   "file": "scripts/seed.sh",
+   "source": "synthetic",
+   "line": 16,
+   "value": "5.18.38"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "Jane Doe"
+  },
+  {
+   "file": "test/mocks/users.ts",
+   "source": "synthetic",
+   "line": 4,
+   "value": "jane.doe@example.com"
+  }
+ ]
+}

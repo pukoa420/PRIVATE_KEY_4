@@ -1,0 +1,568 @@
+{
+ "repo": "u79c01d7",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-cargo-alb-6226378136.eu-south-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "nbl_uq3gdoWMm4SkLEfUVsOc9iDL48QDOD"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "5800*Zephyr~"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.147.230"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "nexus.silvyquist.io"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "ZTlkOTg0N2Q3Y2YzM2M1MTcwNzZjMzRkMjljM2ZlZGVlZj",
+    "FjNmJmZQ==",
+    "ZTlkOTg0N2Q3Y2YzM2M1MTcwNzZjMzRkMjljM2ZlZGVlZjFjNmJmZQ==",
+    "e9d9847d7cf33c517076c34d29c3fedeef1c6bfe"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "gradle.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "6Gv2LZzTKLqtcU2Zrutk66ScrbSqGGAyzaclGCN"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "tlm-pk-AR6JxHJJCjtYoPKEQexsDJJ60EKCmd3KWYhq"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "orbit.silvyquist.io"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 1,
+   "category": "Password",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "Regen!Zitronenfalter#9931"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Token",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "ZbVMCn5t1y9mwxQiBU4BxFkHJ4dZlaJr5xWbSGe"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Jagdh@Strandkorb=163"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "orbit-cache.zzn662.ng.0001.eus1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:pgpass-netrc",
+   "forms": [
+    "Obstg-Ahorn!8546"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "forge-db.cluster-ro-7ze105jfyzhz.eu-south-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Edda Demir"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "edda.demir@proton.me"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "vxp_live_0XiFPubpcgYYjslWL0clCEBqunYjeFMzALXy"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "API",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "Z2xwYXQtSXM5Y3RsS2JlNnVSbn",
+    "lHaXJSLUc=",
+    "Z2xwYXQtSXM5Y3RsS2JlNnVSbnlHaXJSLUc=",
+    "glpat-Is9ctlKbe6uRnyGirR-G"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "3530!Cobalt."
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "mint-12.silvyquist.priv"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 29,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0039\\u0033\\u0037\\u0032\\u0063\\u0061\\u0034\\u0039\\u0061\\u0035\\u0064\\u0063\\u0032\\u0038\\u0031\\u0039\\u0066\\u0062\\u0032\\u0063\\u0063\\u0038\\u0061\\u0031\\u0033\\u0032\\u0031\\u0038\\u0036\\u0032\\u0037\\u0039\\u0030\\u0032\\u0066\\u0064\\u0066\\u0034\\u0066\\u0061\\u0031\\u0037\\u0063\\u0063\\u0032\\u0038\\u0034\\u0032\\u0063\\u0036\\u0032\\u0039\\u0030\\u0064\\u0066\\u0065\\u0062\\u0038\\u0039\\u0065\\u0031\\u0034\\u0065\\u0034",
+    "9372ca49a5dc2819fb2cc8a13218627902fdf4fa17cc2842c6290dfeb89e14e4"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "Strandkorb*2040"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Brink"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "hannes.brink@freenet.de"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE66404096097324595807"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%33%35%32%30%3F%42%65%72%6E%73%74%65%69%6E%5F",
+    "3520?Bernstein_"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 43,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "KN2HEYLOFNJWG2DOMVSWM3DPMNVWKXRSGI2TM===",
+    "Stran+Schneeflocke^2256"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "679d7bdc37cf64be1ea6be70ba810ef065f9490c257994b6b710464ccce3c702"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "7.11.5"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 12,
+   "value": "platform@silvyquist.io"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "203.0.113.80"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.silvyquist.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.silvyquist.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "silvyquist.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 7,
+   "value": "eefc108d-77fc-4805-b130-b126c3d0ef87"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 6,
+   "value": "hooks.slack.com"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 7,
+   "value": "8.3.4"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 4,
+   "value": "13dd8df4-9066-4795-bfbb-f0a0562e5e2a"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 5,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "2.7.39"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "www.silvyquist.io"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 16,
+   "value": "3a5294a2b96a87b610c28997e6903539a5c65fd4657b7855c48ca01bae0d8ae9"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 18,
+   "value": "svc_cargo"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 2,
+   "value": "app_silv"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 15,
+   "value": "time.cloudflare.com"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 22,
+   "value": "8.19.21"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 9,
+   "value": "reporter"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 12,
+   "value": "061bbac35d9b4bcb072b80a32081ebec291f8849b6b1c0d1f8c54b5359f83f45"
+  },
+  {
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "source": "synthetic",
+   "line": 12,
+   "value": "fbe967a97a95044a8a0864b8c1db9a5ece1df9a9"
+  },
+  {
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "source": "synthetic",
+   "line": 14,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "src/main/java/com/silvyquist/orbit/client/CobbleClient.java",
+   "source": "synthetic",
+   "line": 18,
+   "value": "\\u00e4\\u00f6\\u00fc\\u00df"
+  },
+  {
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "source": "synthetic",
+   "line": 18,
+   "value": "app_silv"
+  },
+  {
+   "file": "src/main/java/com/silvyquist/orbit/config/OrbitConfig.java",
+   "source": "synthetic",
+   "line": 27,
+   "value": "b795184b-c0f2-410b-9ba0-99c2edbba335"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 28,
+   "value": "\"exports\", \"shipments\", \"v2\""
+  }
+ ]
+}

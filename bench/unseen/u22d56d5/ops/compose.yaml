@@ -1,0 +1,23 @@
+x-db-rotation: &db_rotation "Npv5J0TJg5AG?51"
+
+services:
+  lattice:
+    image: ghcr.io/lumoimar/lattice:9.14.6
+    environment:
+      LOG_LEVEL: info
+      LOSUNG: "Tundr?Brombeere=1583"
+      PUBLIC_URL: https://www.lumoimar-labs.io
+      DB_PASSWORD: *db_rotation
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:979478c50e0e254fc436c38b39dca33ebab295b95ed35d797469e5be739c9885
+    environment:
+      POSTGRES_USER: backup
+      POSTGRES_PASSWORD: *db_rotation
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

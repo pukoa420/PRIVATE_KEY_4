@@ -1,0 +1,24 @@
+# Brixawick forge configuration (qa)
+vault_lookup:
+  token: "{{ vault_token }}"
+
+x-rotation-blue: &rotation_blue "qrk_AXpc3Q5Bkmh4UQ60jhyePXms35YI2a5u6"
+pylon_upstream:
+  user: reporter
+  credential: *rotation_blue
+
+upstream_mirror: https://time.cloudflare.com/
+
+sidecar:
+  image: ghcr.io/brixawick/sidecar@sha256:08944337323abbc181422abded20036a838d649e406ad5fc5e198ce461f56fa0
+
+features:
+  new_shipment_layout: false
+  async_exports: true
+
+broker:
+  url: "amqps://reporter:Moorl-Veilchen*3093@nexus-db.cluster-ro-wq7kv7n1k5jl.eu-central-1.rds.amazonaws.com:5671/orbit"
+
+logging:
+  level: info
+  format: json

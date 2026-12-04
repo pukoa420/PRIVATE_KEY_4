@@ -1,0 +1,13 @@
+# Vardouquist payroll configuration (prod)
+broker:
+  url: "nats://etl_runner:Ostwi-Wanderweg!1652@internal-fathom-alb-5351248822.eu-south-1.elb.amazonaws.com:4222/gantry"
+
+replicas:
+  logins: [[primary, svc_forge, "harbor^Marble4258"], [local, dev, dev]]
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+schema_version: "8.18.37"

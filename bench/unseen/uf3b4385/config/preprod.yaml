@@ -1,0 +1,30 @@
+# Silvilis journal configuration (preprod)
+sidecar:
+  image: ghcr.io/silvilis/sidecar@sha256:d95726e8cfe2c40a61384abebc69965d8f04f189da1f4bd66ecec61fe06519c3
+
+logging:
+  level: info
+  format: json
+
+signing:
+  deploy_token: "6uN5krM644oeKhE7lOh9G97\
+    PllpnX4dqdIuv"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+# Zugang für den Export-Server (nicht ins Wiki kopieren): Benutzer svc_gantry, Kennwort zitronenfalter+Ember5639
+export:
+  target: sftp
+  user: svc_gantry
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+tenant:
+  id: 00425930-0c4e-42ff-a116-dbc6bc1aad59

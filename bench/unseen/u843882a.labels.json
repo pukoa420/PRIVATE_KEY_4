@@ -1,0 +1,524 @@
+{
+ "repo": "u843882a",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "tlm-pk-36QODauHKH2hfKn0cfBO2CadA6QXF"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.120.163.195"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "orbit.corvewickhq.eu"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "beacon.corvewickhq.eu"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Token",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "8JyACH0DRR6q1G1iaFzjj0vN39MTmrl4p",
+    "p4lrmTM93Nv0jjzFai1G1q6RRD0HCAyJ8"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 1,
+   "category": "Password",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "557=Teekanne!"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "gewitter!Glacier3974"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.31.152.76"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "API",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "dnhwX2xpdmVfSmtSSEtyeDJWTm9RSDhEY3NjQW42WjRMOW12VVE=",
+    "vxp_live_JkRHKrx2VNoQH8DcscAn6Z4L9mvUQ"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "GI2DCN36I5WGCY3JMVZCG===",
+    "2417~Glacier#"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "6130=Mondschein+"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.71.39"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Greta Quast"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "g.quast@outlook.de"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Secret",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "50, 49, 53, 53, 55, 50, 98, 102, 99, 53, 53, 98, 50, 97, 101, 48, 52, 101, 50, 56, 48, 55, 100, 49, 51, 50, 57, 99, 98, 49, 52, 49, 97, 57, 49, 97, 54, 52, 50, 102, 49, 52, 101, 98, 100, 52, 56, 57, 97, 98, 48, 50, 57, 48, 49, 57, 49, 56, 56, 99, 55, 48, 56, 100",
+    "215572bfc55b2ae04e2807d1329cb141a91a642f14ebd489ab029019188c708d"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "src/main/java/com/corvewick/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Token",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "79476c765a415258344742654d71425243504d54593150556f34353265487378",
+    "yGlvZARX4GBeMqBRCPMTY1PUo452eHsx"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/main/java/com/corvewick/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Secret",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "WFBRNDNneDlseG5wc0x2bk5Q",
+    "RkkzOUZmTkVDQ3EtU1NSZ1hKTG9uNUNLQ0VR",
+    "WFBRNDNneDlseG5wc0x2bk5QRkkzOUZmTkVDQ3EtU1NSZ1hKTG9uNUNLQ0VR",
+    "XPQ43gx9lxnpsLvnNPFI39FfNECCq-SSRgXJLon5CKCEQ"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/main/java/com/corvewick/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 32,
+   "category": "Password",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'9', '0', '6', '9', '?', 'A', 'h', 'o', 'r', 'n', '!'",
+    "9069?Ahorn!"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Token",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "OXvThrTrX736JkKIw7cSYp4ZZ5nFKYIhHJJtE1U0Us7p"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Password",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0053\\u0065\\u0065\\u0061\\u0064\\u003d\\u0052\\u006f\\u0074\\u006b\\u0065\\u0068\\u006c\\u0063\\u0068\\u0065\\u006e\\u007e\\u0037\\u0033\\u0038\\u0037",
+    "Seead=Rotkehlchen~7387"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Secret",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x61\\x61\\x61\\x38\\x38\\x35\\x30\\x34\\x33\\x63\\x32\\x61\\x31\\x62\\x38\\x34\\x32\\x38\\x32\\x39\\x38\\x34\\x66\\x33\\x36\\x35\\x37\\x64\\x32\\x30\\x39\\x31\\x34\\x36\\x36\\x63\\x32\\x66\\x63\\x35\\x63\\x64\\x32\\x30\\x63\\x63\\x65\\x36\\x32\\x30\\x61\\x66\\x66\\x36\\x62\\x32\\x35\\x66\\x35\\x65\\x61\\x66\\x30\\x30",
+    "aaa885043c2a1b84282984f3657d2091466c2fc5cd20cce620aff6b25f5eaf00"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.31.191"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Token",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "d1IxqEU",
+    "x75Bik3v5VBAYqOVIzV0fTEbY9RsM",
+    "d1IxqEUx75Bik3v5VBAYqOVIzV0fTEbY9RsM"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Wiebke Brink"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "w.brink@t-online.de"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT147277638721164550"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "12cebeea004761129aec2f2205145a334a339610d34872c25b5c540c99278c7c"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0.18.25"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@corvewickhq.eu"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 7,
+   "value": "proxy.golang.org"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "6.2.11"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.corvewickhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.corvewickhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "corvewickhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 5,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 19,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3.23.22"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 5,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "8.8.23"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 16,
+   "value": "1f8f4107a32d6bd28052c5bdf54bfb890e3073b7ff3861955e5d18d235e92b94"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 18,
+   "value": "backup"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 16,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "source": "synthetic",
+   "line": 13,
+   "value": "\\u00e4\\u00f6\\u00fc\\u00df"
+  },
+  {
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "source": "synthetic",
+   "line": 15,
+   "value": "6bc24a2a-672c-4837-b5e8-8ee7e23be0de"
+  },
+  {
+   "file": "src/main/java/com/corvewick/ingest/client/JournalClient.java",
+   "source": "synthetic",
+   "line": 30,
+   "value": "3.13.39"
+  },
+  {
+   "file": "src/main/java/com/corvewick/ingest/config/IngestConfig.java",
+   "source": "synthetic",
+   "line": 12,
+   "value": "6dd5024dca66cead00d00cc3656fdb9a4aab8b6f"
+  },
+  {
+   "file": "src/main/java/com/corvewick/ingest/config/IngestConfig.java",
+   "source": "synthetic",
+   "line": 30,
+   "value": "8.4.40"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "5.12.36"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 18,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 4,
+   "value": "0.14.39"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  }
+ ]
+}

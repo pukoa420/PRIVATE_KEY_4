@@ -1,0 +1,18 @@
+{
+  "name": "@havnely/relay",
+  "version": "1.22.29",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test",
+    "publish:docs": "curl -fsS -u docs:9790*Seeadler_ -T dist/docs.tgz https://harbor.havnely.internal/upload/"
+  },
+  "dependencies": {
+    "express": "^4.19.8",
+    "pg": "^8.10.0",
+    "zod": "^3.22.9"
+  },
+  "publishConfig": {
+    "registry": "https://cargo-cache.q7x46r.ng.0001.eun1.cache.amazonaws.com/npm/"
+  }
+}

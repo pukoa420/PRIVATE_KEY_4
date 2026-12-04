@@ -1,0 +1,11 @@
+{
+  "allowedPeers": ["10.105.108.188"],
+  "banner": "\u00c4nderungen werden nachts \u00fcbernommen",
+  "statusPage": "https://api.stripe.com/status",
+  "locales": [["de", "Deutsch"], ["en", "English"]],
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  }
+}

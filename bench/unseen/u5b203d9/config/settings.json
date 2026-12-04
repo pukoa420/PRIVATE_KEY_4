@@ -1,0 +1,21 @@
+{
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "brixawick-qa",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg8lLL7j+62tinfkxL\nlLXgtfhmUZHGwWh2OQ+rOWZreU0oUQDQgAExF/jVEmj8qj3utGAmwE54+qtq5sT5\nfE+qCUdg53XcafKvqUeAcb81JyE0sJCxTPNP4cY6FOit05P21EszajrZw\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  },
+  "apiToken": "REPLACE_WITH_TOKEN",
+  "schemaVersion": "4.4.22",
+  "tenantId": "5546bc64-a2ee-47f6-affa-fe25ddfa86ce",
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  }
+}

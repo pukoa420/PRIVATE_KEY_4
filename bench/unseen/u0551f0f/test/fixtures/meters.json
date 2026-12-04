@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.meterholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Jarne Quast",
+      "email": "j.quast@web.de",
+      "iban": "AT649963503333532811",
+      "created": "2026-03-16T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.meterholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

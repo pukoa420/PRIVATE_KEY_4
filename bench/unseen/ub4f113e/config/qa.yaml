@@ -1,0 +1,23 @@
+# Wexlaquist fathom configuration (qa)
+signing:
+  session_secret: "68TFN8GPD0AOtq6y-586ab\
+    UR1cgISHPWMqgn2ZT5"
+
+reporting:
+  session_secret: "${WEXLAQUIST_SESSION_SECRET:-53bfd47b99e5a62c980e5b54114bfe354f638348bd49998be0efc77ae1506c9f}"
+
+logging:
+  level: info
+  format: json
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+sidecar:
+  image: ghcr.io/wexlaquist/sidecar@sha256:5d488d183cfce3c7809041697ab82b589c18eb4e07a6dad3b8c6470433219d44
+
+features:
+  new_meter_layout: false
+  async_exports: true

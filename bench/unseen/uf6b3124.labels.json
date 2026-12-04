@@ -1,0 +1,395 @@
+{
+ "repo": "uf6b3124",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env.prod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "orx-ILDmaouYKiB13lqm3bLjb9FemMMq1plq"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "conf/vardoara_drover.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "81sIEeUhm5!36"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "conf/vardoara_drover.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "lattice-cache.kouydp.ng.0001.eus1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "ledger9.dc2.int.vardoara-ops.net"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "wmgDKgt7uLyBsUAUjAvJTWpuVW0v128RLHTgPzMj5vZ"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "kranich-Orchid6590"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "payroll4.rz-sued.int.vardoara-ops.net"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.204.133.170"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "beacon.vardoara-labs.cloud"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "abacus.vardoara-labs.cloud"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "src/vardoara_drover/clients/drover.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 44,
+   "category": "Secret",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x4d\\x37\\x35\\x4c\\x32\\x47\\x67\\x78\\x48\\x4c\\x4d\\x30\\x30\\x67\\x76\\x35\\x43\\x50\\x38\\x41\\x76\\x35\\x45\\x58\\x73\\x79\\x67\\x6b\\x76\\x4f\\x46\\x32\\x74\\x56\\x6a\\x56\\x65\\x54\\x37\\x68\\x55\\x66\\x68\\x6d\\x63\\x50\\x38\\x4c",
+    "M75L2GgxHLM00gv5CP8Av5EXsygkvOF2tVjVeT7hUfhmcP8L"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/vardoara_drover/clients/drover.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 47,
+   "category": "API",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "6e626c5f556f51583431484c63364f5644484f775a69594b535574554d784d6d55455674755937",
+    "nbl_UoQX41HLc6OVDHOwZiYKSUtUMxMmUEVtuY7"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "tests/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Fröhlich"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "tests/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "hannesfroehlich92@posteo.de"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "tests/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE19403722843830045834"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "tests/test_drover_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Joscha Quast"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "tests/test_drover_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "joscha.quast@icloud.com"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "tests/test_drover_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 910 7162"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "web/static/drover-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Kiesel~5758"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "web/static/drover-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.110.160.82"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "web/static/drover-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "regenbogen",
+    "!Thistle6040",
+    "regenbogen!Thistle6040"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env.prod",
+   "source": "synthetic",
+   "line": 2,
+   "value": "0.25"
+  },
+  {
+   "file": "conf/vardoara_drover.ini",
+   "source": "synthetic",
+   "line": 3,
+   "value": "oauth2.googleapis.com"
+  },
+  {
+   "file": "conf/vardoara_drover.ini",
+   "source": "synthetic",
+   "line": 7,
+   "value": "deploy"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "192.0.2.10"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "203.0.113.5"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 7,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.vardoara-labs.cloud"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.vardoara-labs.cloud"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "vardoara-labs.cloud"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "pyproject.toml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "9.30.23"
+  },
+  {
+   "file": "src/vardoara_drover/clients/drover.py",
+   "source": "synthetic",
+   "line": 40,
+   "value": "\\x1b[31m"
+  },
+  {
+   "file": "src/vardoara_drover/clients/drover.py",
+   "source": "synthetic",
+   "line": 41,
+   "value": "\\x1b[0m"
+  },
+  {
+   "file": "tests/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "tests/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "tests/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tests/test_drover_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_drover_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_drover_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/drover-widget.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "backup"
+  },
+  {
+   "file": "web/static/drover-widget.js",
+   "source": "synthetic",
+   "line": 28,
+   "value": "13, 10"
+  }
+ ]
+}

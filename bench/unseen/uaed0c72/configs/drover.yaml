@@ -1,0 +1,10 @@
+# Jorvorum hopper configuration (prod)
+logging:
+  level: info
+  format: json
+
+vault_lookup:
+  token: "{{ vault_token }}"
+
+crypto:
+  ldap_bind_password: "\x53\x56\x79\x7a\x4a\x74\x65\x6a\x43\x51\x4d\x4a\x39\x31\x2e\x32\x32"

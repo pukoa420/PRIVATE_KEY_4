@@ -1,0 +1,22 @@
+title = "Silvemar lattice"
+environment = "qa"
+
+[artifact]
+sha256 = "93774a2f6d2007ea63fcc08f31a7a5c7ee4aec82287025da2bd7d97c52135f2a"
+
+# Kennwort für tally_rw steht hier nur übergangsweise: 3425@Veilchen!
+[legacy]
+user = "tally_rw"
+
+[signing]
+algorithm = "HS256"
+webhook_token = """
+w5XnN1BcACVP9LknGgaa0unZHxS4XW5GkXZqnZ"""
+
+[retry]
+attempts = 5
+max_delay_s = 30
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }

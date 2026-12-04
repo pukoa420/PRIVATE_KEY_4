@@ -1,0 +1,22 @@
+# Grallely abacus configuration (staging)
+logging:
+  level: info
+  format: json
+
+reporting:
+  keystore_password: "${GRALLELY_KEYSTORE_PASSWORD:-IeHLIzvSGmOs*44}"
+
+tenant:
+  id: 775a4537-becd-4dae-a413-e2c14dfa9d11
+
+features:
+  new_meter_layout: false
+  async_exports: true
+
+# example from the vendor docs, not ours
+example_peer: "203.0.113.5"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s

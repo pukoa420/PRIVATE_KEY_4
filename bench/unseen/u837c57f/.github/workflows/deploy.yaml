@@ -1,0 +1,17 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      REPORTS_API: https://ember.grallelishq.cloud/api
+      HMAC_SECRET: "2fMYi5qTC11MSNPcixo5Tn1y3q4Ti3451nNVclbBfWISkJ"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

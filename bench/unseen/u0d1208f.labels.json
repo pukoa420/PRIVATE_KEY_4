@@ -1,0 +1,540 @@
+{
+ "repo": "u0d1208f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "juniper*Orchid5141"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-bastion-alb-5371625355.eu-central-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.130.217"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "glacier.Raven9548"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "tally9.rz-nord.ham.lumoovia.intra"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMteWFyZCIsIm9yZyI6Imx1bW9vdmlhIiwiaWF0IjoxNzY3ODAxNzYwLCJzY29wZSI6ImFkbWluIn0",
+    "rjTHvujvaUCWnATKyFKslro2lQ-a_dhh-fFPhED-bXA",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMteWFyZCIsIm9yZyI6Imx1bW9vdmlhIiwiaWF0IjoxNzY3ODAxNzYwLCJzY29wZSI6ImFkbWluIn0.rjTHvujvaUCWnATKyFKslro2lQ-a_dhh-fFPhED-bXA"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "gradle.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Uhrwe_Tannenzapfen!2381"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "gradle.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.202.147"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 1,
+   "category": "Password",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "Regenbogen~4201"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "Holun+Zaunkoenig_22"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Hasel~Rotkehlchen#746"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "Sandbank#9757"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Password",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "IZlqhIdm5t3LcC.25"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/main/java/com/lumoovia/bastion/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tamara Eilers"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/main/java/com/lumoovia/bastion/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "tamaraeilers98@gmx.net"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "src/main/java/com/lumoovia/bastion/client/JournalClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Secret",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "75, 108, 84, 45, 111, 108, 103, 119, 90, 106, 68, 49, 105, 78, 79, 52, 108, 112, 45, 121, 82, 57, 114, 99, 72, 117, 50, 78, 89, 100, 49, 109, 68, 80, 88, 100, 109, 78, 80, 65, 114, 75, 118",
+    "KlT-olgwZjD1iNO4lp-yR9rcHu2NYd1mDPXdmNPArKv"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/main/resources/application-staging.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "rzNPWF4i3-z0lWNyCrRr9dRcFCySUF0qxGyOd4psDj4"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "src/main/resources/application-staging.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0065\\u0064\\u0031\\u0038\\u0065\\u0038\\u0066\\u0030\\u0031\\u0061\\u0034\\u0036\\u0039\\u0037\\u0036\\u0033\\u0033\\u0066\\u0033\\u0066\\u0066\\u0034\\u0034\\u0063\\u0038\\u0066\\u0036\\u0038\\u0066\\u0064\\u0032\\u0061",
+    "ed18e8f01a4697633f3ff44c8f68fd2a"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "bLBhHIZwsy+46"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "ApIPb6fPlW-23"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0b391b3c9e00926e2-xznszvjg.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Secret",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "b006045",
+    "da7b88553fe2b55a6b4982eca",
+    "b006045da7b88553fe2b55a6b4982eca"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Yasmin Brink"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "y.brink@freenet.de"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL40INGB5899211537"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "API",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "7b4selTOivMhAc1pcM",
+    "VSw1wgCK6JG",
+    "7b4selTOivMhAc1pcMVSw1wgCK6JG"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "eHRIcHk1d3FY",
+    "QUJqITg0",
+    "eHRIcHk1d3FYQUJqITg0",
+    "xtHpy5wqXABj!84"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "8b983c1f044b6ce6632a57880321764b73200667de2b3d67f2dfbde1c4fa10ac"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0.1.5"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "reporter"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 7,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 12,
+   "value": "platform@lumooviahq.cloud"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "deploy"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 5,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 10,
+   "value": "13, 10"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 16,
+   "value": "\"api\", \"v2\", \"invoices\""
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 4,
+   "value": "7.0.22"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 5,
+   "value": "fonts.gstatic.com"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 6,
+   "value": "nexus_rw"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 5,
+   "value": "0.7.19"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "2fd4bfeb7d14770b8e71c538eb25b295fbb23fa761b911f619b3b9524281a9e9"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "reporter"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 7,
+   "value": "app_lumo"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.23.29"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 14,
+   "value": "proxy.golang.org"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 21,
+   "value": "svc_yard"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "src/main/java/com/lumoovia/bastion/client/JournalClient.java",
+   "source": "synthetic",
+   "line": 17,
+   "value": "\\u00e4\\u00f6\\u00fc\\u00df"
+  },
+  {
+   "file": "src/main/resources/application-staging.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "198.51.100.23"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "fonts.gstatic.com"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 6,
+   "value": "tally_rw"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 7,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support-Team"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 11,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 17,
+   "value": "0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 39,
+   "value": "9a6de494-f663-40be-919d-d6b52b1c91a4"
+  }
+ ]
+}

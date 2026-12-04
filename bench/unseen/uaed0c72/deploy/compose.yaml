@@ -1,0 +1,21 @@
+services:
+  lattice:
+    image: ghcr.io/jorvorum/lattice:9.15.15
+    environment:
+      LOG_LEVEL: info
+      SENTRY_DSN: "${SENTRY_DSN}"
+      DB_PASSWORD: "\u0047\u0039\u004d\u0046\u004b\u0054\u0071\u006b\u0033\u004c\u005f\u0037\u0037"
+      SALASANA: "Berns#Kastanie.4453"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:0db0aee535c0be279e405361cf9c5c5e1b2313c4a0365e1314c19ddf6f6f5741
+    environment:
+      POSTGRES_USER: hopper_rw
+      WEBHOOK_TOKEN: "${WEBHOOK_TOKEN:-82vtyV4YF2qe0FycCJ7xzanwuBKh7mpF0l7}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

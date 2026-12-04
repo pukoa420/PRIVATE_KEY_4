@@ -1,0 +1,364 @@
+{
+ "repo": "uf21f51c",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Copper!1017"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "warden-db.cluster-ro-o8zlig47hzdi.eu-west-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "sgw_prod_luQeVbUF3SggAL8AK9pppEfqPwfxb"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "ledger.corp.silvirum.lan"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/infrastructure.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "zenith.silvirum.com"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "4YFOzdKNv8m1Di-33"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.192.55"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "ops/.env.prod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "fathom-02.corp.silvirum.lan"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "ops/.env.prod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Zitronenfalter%3D284%23orchid",
+    "Zitronenfalter=284#orchid"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "ops/.env.prod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.141.83.207"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "AIzapTOgTtl3HNeL0bWoATvduy5k7xSmnfl929r"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/main/resources/application-prod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Secret",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "G-tjA1qbn0sQGt4hQeRCUpcgHuG1SHIFvFzb5Z",
+    "dl6Wn1YJ",
+    "G-tjA1qbn0sQGt4hQeRCUpcgHuG1SHIFvFzb5Zdl6Wn1YJ"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/main/resources/application-prod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "tally.silvirum.com"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "src/main/resources/application-prod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 23,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Teeka^Strandkorb!3760"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Kilian Pape"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "kilian.pape@mailbox.org"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "src/test/resources/fixtures/shipments.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "AT962602953940773051"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "c908d5f518a11efe69fdc1001437aa49e2ea05730c5021ba3658a1ed4b5ff454"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0.13.18"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "reporter"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 12,
+   "value": "platform@silvirum.com"
+  },
+  {
+   "file": "docs/infrastructure.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.silvirum.com"
+  },
+  {
+   "file": "docs/infrastructure.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.silvirum.com"
+  },
+  {
+   "file": "docs/infrastructure.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "silvirum.com"
+  },
+  {
+   "file": "docs/infrastructure.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/infrastructure.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.15.6"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 9,
+   "value": "svc_pylon"
+  },
+  {
+   "file": "ops/.env.prod",
+   "source": "synthetic",
+   "line": 2,
+   "value": "changeme"
+  },
+  {
+   "file": "ops/.env.prod",
+   "source": "synthetic",
+   "line": 4,
+   "value": "0.0.0.0"
+  },
+  {
+   "file": "ops/.env.prod",
+   "source": "synthetic",
+   "line": 5,
+   "value": "etl_runner"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "0.3.36"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "f544ef902831e2146d47a1c444585ee5aaae9f5316284eda37ce08a9d1166bbb"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "etl_runner"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "03691c62-b574-41b8-90f3-eed3462d7452"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 23,
+   "value": "app_silv"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 23,
+   "value": "[local, dev, dev]"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 25,
+   "value": "9.24.10"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/shipments.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  }
+ ]
+}

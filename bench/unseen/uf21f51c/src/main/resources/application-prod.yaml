@@ -1,0 +1,25 @@
+# Silvirum tally configuration (prod)
+webhooks:
+  hmac_secret: "G-tjA1qbn0sQGt4hQeRCUpcgHuG1SHIFvFzb5Z\
+    dl6Wn1YJ"
+
+tenant:
+  id: 03691c62-b574-41b8-90f3-eed3462d7452
+
+logging:
+  level: info
+  format: json
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+events:
+  endpoint: https://tally.silvirum.com/v1/events
+
+replicas:
+  logins: [[primary, app_silv, "Teeka^Strandkorb!3760"], [local, dev, dev]]
+
+schema_version: "9.24.10"

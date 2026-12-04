@@ -1,0 +1,18 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_URL: https://www.havnelyapp.com
+      LOG_LEVEL: info
+      ADMIN_PASSWORD: "\u0077\u0039\u004d\u0059\u0044\u0051\u0051\u004c\u0031\u006c\u0070\u0050\u004d\u0066\u002a\u0038\u0032"
+      DATABASE_URL: "postgresql+asyncpg://deploy:8166-Rotkehlchen.@ledger7.dc2.havnely.internal:5432/tariffs"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

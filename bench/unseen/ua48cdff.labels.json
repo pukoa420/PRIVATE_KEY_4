@@ -1,0 +1,326 @@
+{
+ "repo": "ua48cdff",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "AKIAZBQ26CFF65DPSOWM"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0c32d019341ff302a-9lp14y09.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "configs/pylon.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Token",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "dnvW8TlrAKIFpLqvcXBmkKac7QqWFhCBVSNewRb"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "deploy/.env.prod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "5575.Rotkehlchen!"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgrHD89CUd+xzSFW7o",
+    "1c4y0cd3juSCLOmHMhlh3YR1FCYoUQDQgAE/+VDWLWsTHovNoKRkkkWcgZQv2HZB",
+    "Jq3nw+ZhvDpN0JDjmnGdbRPzuI6A/pnbMSnXhdrebf54aLsLQZBWxFTAg"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "Leuchtturm_8473"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "quartz~Copper6750"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "10.121.2.209"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 25,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.114.14"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "pylon.elstytek-labs.io"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "internal/store/cobble.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Token",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "41714842586b47676d4b524c706e62326551395a456e615956306c787352656450",
+    "AqHBXkGgmKRLpnb2eQ9ZEnaYV0lxsRedP"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "internal/store/cobble.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Password",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "7984_retlafnenortiZ^etnaL",
+    "Lante^Zitronenfalter_4897"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Secret",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "548a299b0ab9f50d785ad",
+    "d254dd132e7f018f6f7",
+    "548a299b0ab9f50d785add254dd132e7f018f6f7"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Token",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "zngfjbLykWHLwUWUgcZYBhpK2Npt9ol6TlXsXHXl3",
+    "3lXHXsXlT6lo9tpN2KphBYZcgUWUwLHWkyLbjfgnz"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "402f8238a9407e6595a7d268b4d211d959efdde7c7767a7eda3041e3d5b10be8"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.21.2"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@elstytek-labs.io"
+  },
+  {
+   "file": "configs/pylon.yaml",
+   "source": "synthetic",
+   "line": 4,
+   "value": "etl_runner"
+  },
+  {
+   "file": "configs/pylon.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "configs/pylon.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "6.26.25"
+  },
+  {
+   "file": "configs/pylon.yaml",
+   "source": "synthetic",
+   "line": 16,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "deploy/.env.prod",
+   "source": "synthetic",
+   "line": 3,
+   "value": "changeme"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 2,
+   "value": "api.stripe.com"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 7,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 10,
+   "value": "etl_runner"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 11,
+   "value": "dev"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "c38074a5-34dd-4061-a71d-5ffb4b0f7d35"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 14,
+   "value": "backup"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 19,
+   "value": "0.13.38"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.elstytek-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.elstytek-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "elstytek-labs.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "internal/store/cobble.go",
+   "source": "synthetic",
+   "line": 12,
+   "value": "oauth2.googleapis.com"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 11,
+   "value": "$API_USER:$API_PASS"
+  }
+ ]
+}

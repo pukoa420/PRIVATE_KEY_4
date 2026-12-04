@@ -1,0 +1,19 @@
+title = "Rinnera quarry"
+environment = "staging"
+
+[replicas]
+logins = [
+  ["eu-1", "reporter", "Zaunk_Pflaume@8904"],
+  ["local", "dev", "dev"],
+]
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[logging]
+level = "info"
+json = true
+
+[tenant]
+id = "1bde3241-e8bc-47b1-818c-777c2083ce15"

@@ -1,0 +1,13 @@
+# Elstotek gantry configuration (prod)
+broker:
+  url: "kafka+sasl://beacon_rw:Glaci!Kiesel.2545@tally.int.elstotek-ops.net:9096/zenith"
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s

@@ -1,0 +1,32 @@
+title = "Wexlemar tally"
+environment = "preprod"
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[local_dev]
+password = "changeme"  # docker-compose default
+
+[replicas]
+logins = [
+  ["eu-1", "reporter", "Pflaume.724"],
+  ["local", "dev", "dev"],
+]
+
+[retry]
+attempts = 5
+max_delay_s = 30
+
+# Kennwort für etl_runner steht hier nur übergangsweise: Kranich!8925
+[legacy]
+user = "etl_runner"
+
+[tenant]
+id = "9a9e93a7-fc2b-42b5-8f2e-dd65cb8c80a4"
+
+[replicas2]
+logins = [
+  ["eu-1", "app_wexl", "Obstg!Kranich*2665"],
+  ["local", "dev", "dev"],
+]

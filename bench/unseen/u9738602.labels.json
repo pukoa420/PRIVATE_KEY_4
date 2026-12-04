@@ -1,0 +1,260 @@
+{
+ "repo": "u9738602",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "w157ybXLv.45"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "gantry.torvabel-labs.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "dVzh_kqzkk2HijewtgbGotVC2HgjjBnxTIoeHZKsKFy"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "src/torvabel_relay/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Token",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%62%4F%74%41%38%5A%39%4B%44%6E%39%74%4D%6F%76%72%35%61%68%67%4F%55%36%67%74%5A%41%46%75%71%6B%6D%5A%38%35%52%4C%39%39%48",
+    "bOtA8Z9KDn9tMovr5ahgOU6gtZAFuqkmZ85RL99H"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "src/torvabel_relay/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 36,
+   "category": "API",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%73%6B%5F%6C%69%76%65%5F%34%69%6C%48%53%50%39%35%57%68%34%44%33%59%75%38%61%77%4F%33%78%63%58%79",
+    "sk_live_4ilHSP95Wh4D3Yu8awO3xcXy"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "src/torvabel_relay/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 40,
+   "category": "API",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "ftj_cebq_6MJIrqJRJWXxkGdrHlh7USVoIoWN3jtp7G",
+    "sgw_prod_6ZWVedWEWJKkxTqeUyu7HFIbVbJA3wgc7T"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "tests/test_relay_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Dragan Wendland"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "tests/test_relay_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "draganwendland76@outlook.de"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "tests/test_relay_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+49 161 7484 1777"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "web/static/relay-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Token",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "RGxvOTRmZDQ2bXBYazAza2hoWlFuaUVRUWYwblo",
+    "3eXZ0UkQ=",
+    "RGxvOTRmZDQ2bXBYazAza2hoWlFuaUVRUWYwblo3eXZ0UkQ=",
+    "Dlo94fd46mpXk03khhZQniEQQf0nZ7yvtRD"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "web/static/relay-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Token",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x33\\x53\\x41\\x35\\x5a\\x50\\x42\\x58\\x73\\x6d\\x30\\x73\\x6e\\x64\\x61\\x6d\\x44\\x36\\x67\\x4d\\x64\\x68\\x64\\x62\\x5a\\x6a\\x4e\\x43\\x4f\\x59\\x54\\x66",
+    "3SA5ZPBXsm0sndamD6gMdhdbZjNCOYTf"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "1.24.23"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "ae59bb38071c311375533f6f6bb7ad3a8ccf2c2941fc5636d8fc670443ba3670"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "app_torv"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.torvabel-labs.com"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.torvabel-labs.com"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "torvabel-labs.com"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "pyproject.toml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "6.26.16"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 12,
+   "value": "192.0.2.10"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 14,
+   "value": "aGVhbHRoeQ=="
+  },
+  {
+   "file": "src/torvabel_relay/settings.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "\\x1b[31m"
+  },
+  {
+   "file": "src/torvabel_relay/settings.py",
+   "source": "synthetic",
+   "line": 12,
+   "value": "\\x1b[0m"
+  },
+  {
+   "file": "src/torvabel_relay/settings.py",
+   "source": "synthetic",
+   "line": 19,
+   "value": "127.0.0.1"
+  },
+  {
+   "file": "tests/test_relay_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_relay_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_relay_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/relay-widget.js",
+   "source": "synthetic",
+   "line": 11,
+   "value": "3000"
+  }
+ ]
+}

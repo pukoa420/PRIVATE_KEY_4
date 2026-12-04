@@ -1,0 +1,23 @@
+title = "Veskelis forge"
+environment = "preprod"
+
+[replicas]
+logins = [
+  ["eu-1", "backup", "1546?Pflaume?"],
+  ["local", "dev", "dev"],
+]
+
+[logging]
+level = "info"
+json = true
+
+[artifact]
+sha256 = "e8241dfd8b37462b9616c0476f4510f84ff8dd6bb1fa47af9bb855afffb1ada9"
+
+[signing]
+algorithm = "HS256"
+geo_api_key = """
+vxp_live_CxINlofkz07boOQCBc9IFso9UQ6oC"""
+
+[local_dev]
+password = "changeme"  # docker-compose default

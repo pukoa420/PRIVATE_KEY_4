@@ -1,0 +1,265 @@
+{
+ "repo": "u52c27c2",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Ronja Fröhlich"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+49 161 6229 4079"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "r.froehlich@icloud.com"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL25ABNA2765236534"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Wiebke Fröhlich"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tulpenring 113, 37173 Göttingen"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "umbra.int.elstotek-ops.net"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "wkf0zkf4y^98"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "src/main/java/com/elstotek/tally/config/TallyConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'R', 'o', 't', 'k', 'e', '@', 'E', 'i', 's', 'v', 'o', 'g', 'e', 'l', '?', '3', '9', '7', '3'",
+    "Rotke@Eisvogel?3973"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "src/main/java/com/elstotek/tally/config/TallyConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Token",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'p', 'I', 'y', 'W', '4', 'R', 'G', 'c', 'u', 'C', 'V', '7', 'E', '2', 'i', 'C', 'n', 'S', 'd', 'l', 'P', 'I', '1', 'G', 'A', '9', '4', 'B', '0', 'z', 'd', 'n', 'n', 'r', 'w'",
+    "pIyW4RGcuCV7E2iCnSdlPI1GA94B0zdnnrw"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "src/main/resources/application-prod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Glaci!Kiesel.2545"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "src/main/resources/application-prod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "tally.int.elstotek-ops.net"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "0Wdlzwiob8N0ZwfA74afzL0Hh6x6HCThnV"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "API",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "xoxb-6176",
+    "0484947",
+    "9-1753620626259-DEb",
+    "AlFI3oGIv2TDSKA2Qjce5",
+    "xoxb-617604849479-1753620626259-DEbAlFI3oGIv2TDSKA2Qjce5"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@elstotekapp.cloud"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 3,
+   "value": "pypi.org"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 10,
+   "value": "8c233e3341a9815c49d3f3a33d25dc886a2e6b3b"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 17,
+   "value": "etl_runner"
+  },
+  {
+   "file": "src/main/java/com/elstotek/tally/config/TallyConfig.java",
+   "source": "synthetic",
+   "line": 14,
+   "value": "',', ';', '|'"
+  },
+  {
+   "file": "src/main/java/com/elstotek/tally/config/TallyConfig.java",
+   "source": "synthetic",
+   "line": 16,
+   "value": "fonts.gstatic.com"
+  },
+  {
+   "file": "src/main/java/com/elstotek/tally/config/TallyConfig.java",
+   "source": "synthetic",
+   "line": 18,
+   "value": "\\u00e4\\u00f6\\u00fc\\u00df"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "beacon_rw"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "${CI_DB_PASSWORD}"
+  },
+  {
+   "file": "src/main/resources/application-prod.yaml",
+   "source": "synthetic",
+   "line": 8,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "d45895be-ee13-4226-aece-64fe0478b388"
+  }
+ ]
+}

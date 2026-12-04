@@ -1,0 +1,706 @@
+{
+ "repo": "u13f538f",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Mohnf!Schneeflocke!9382"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "mint-cache.w27vn5.ng.0001.euw1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "Dockerfile",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:build-arg",
+   "forms": [
+    "sgw_prod_b5wkQibcivRSngZEH0Pm5k8Ymt4cyB4Wv4H"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "6149@Raven!"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "keystone-cache.3cuxy8.ng.0001.euw1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "cargo-cache.44lji4.ng.0001.euw1.cache.amazonaws.com"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "4cBsyXZRgqkDa6Ei5ZeVwSwfygFHET6FyEnKfW"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "cargo.quenygenhq.io"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "warden.quenygenhq.io"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Token",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x43\\x61\\x76\\x42\\x42\\x6e\\x56\\x73\\x46\\x44\\x50\\x4d\\x75\\x4a\\x35\\x71\\x33\\x30\\x42\\x77\\x6d\\x46\\x33\\x78\\x51\\x4d\\x77\\x72\\x6b\\x4c\\x54\\x6c\\x36\\x5a\\x50\\x68\\x66\\x75\\x50\\x73",
+    "CavBBnVsFDPMuJ5q30BwmF3xQMwrkLTl6ZPhfuPs"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Secret",
+   "mutation": "unseen:charcode-vars",
+   "forms": [
+    "102, 101, 55, 99, 102, 101, 53",
+    "55, 97, 100, 99, 56, 52, 52, 99, 99, 54, 53, 98, 99, 50, 99, 97, 55, 49, 98, 97, 98, 53, 48, 102, 55, 102, 100, 101, 55, 102, 56, 101, 100",
+    "fe7cfe57adc844cc65bc2ca71bab50f7fde7f8ed"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "gradle.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-078e83a3710d6483b-mg62eguy.execute-api.eu-west-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "ops/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Glacier%40405%3Dfalcon",
+    "Glacier@405=falcon"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "ops/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "mint-db.cluster-ro-yjne3xzgrzt7.eu-west-1.rds.amazonaws.com"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "ops/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Strandkorb%23682%3Fbasalt",
+    "Strandkorb#682?basalt"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "ops/.env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "keystone-06.quenygen.priv"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0063\\u0064\\u0036\\u0037\\u0039\\u0062\\u0035\\u0039\\u0066\\u0037\\u0066\\u0038\\u0036\\u0031\\u0066\\u0038\\u0036\\u0066\\u0036\\u0033\\u0039\\u0063\\u0066\\u0061\\u0061\\u0034\\u0035\\u0032\\u0038\\u0032\\u0065\\u0063",
+    "cd679b59f7f861f86f639cfaa45282ec"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 14,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "73XVwYPjQ0TZsk59fH0KvRiulKUKospx"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "ops/ldap.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "9798^Ember+"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "Password",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "R2xvY2tlbnR1cm1fMjExMg==",
+    "Glockenturm_2112"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/java/com/quenygen/ingest/client/KilnClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Edda Sauter"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/java/com/quenygen/ingest/client/KilnClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "eddasauter86@mailbox.org"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/main/java/com/quenygen/ingest/client/KilnClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Secret",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'3', '4', '6', '1', '0', '4', '6', '3', '6', '9', '9', '9', '5', '6', '9', 'f', '6', '6', '2', '3', 'd', 'a', '8', '1', '9', '2', 'd', 'd', '3', '8', 'a', 'c', '9', '1', 'a', 'f', '5', 'd', 'e', '4'",
+    "346104636999569f6623da8192dd38ac91af5de4"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/main/java/com/quenygen/ingest/client/KilnClient.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "API",
+   "mutation": "unseen:b64-split",
+   "forms": [
+    "dGxtLXBrLWNaR240cGRZcHFiOEZpMEJRSjBNWUR",
+    "jSXg3TGt1QmU0Uw==",
+    "dGxtLXBrLWNaR240cGRZcHFiOEZpMEJRSjBNWURjSXg3TGt1QmU0Uw==",
+    "tlm-pk-cZGn4pdYpqb8Fi0BQJ0MYDcIx7LkuBe4S"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "API",
+   "mutation": "unseen:plain",
+   "forms": [
+    "tlm-pk-zKaI3WjUECLvgARb8Yjrtxip6NXzqDjacT72"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "6l0e3Zea4^39"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 26,
+   "category": "API",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "111, 114, 120, 45, 102, 113, 120, 48, 121, 113, 115, 66, 74, 115, 122, 108, 105, 66, 80, 82, 78, 100, 119, 97, 72, 66, 105, 83, 121, 110, 105, 68",
+    "orx-fqx0yqsBJszliBPRNdwaHBiSyniD"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "src/main/resources/application-qa.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:yaml-anchor",
+   "forms": [
+    "rti9dXu1sKnooRH1Z2oObk3zOXsicQX03v6CehJiZXdQ"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "src/main/resources/application-qa.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "tally.quenygenhq.io"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "API",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "zk-live-",
+    "2OY7Nu5giKmrwYqMnwlluzCbYs9N5Eg96D5",
+    "zk-live-2OY7Nu5giKmrwYqMnwlluzCbYs9N5Eg96D5"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "src/main/resources/application.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "bernstein#Ember9607"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "src/test/resources/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Jarne Claassen"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "src/test/resources/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "jarne.claassen@proton.me"
+   ]
+  },
+  {
+   "id": 34,
+   "file": "src/test/resources/fixtures/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE26374731993223415976"
+   ]
+  },
+  {
+   "id": 35,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 25,
+   "category": "Secret",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "3134633930313132363963326536343139623035633734313963316231306538",
+    "14c9011269c2e6419b05c7419c1b10e8"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "d88220df0041934950701446a489abe3927ec02b460fd6a88dbed4ed57261494"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.4.33"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "app_quen"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 8,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 13,
+   "value": "platform@quenygenhq.io"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 24,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 28,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.quenygenhq.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.quenygenhq.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "quenygenhq.io"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9.9.9.9"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 3,
+   "value": "aGVhbHRoeg=="
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "api.github.com"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 7,
+   "value": "6.16.32"
+  },
+  {
+   "file": "ops/.env.qa",
+   "source": "synthetic",
+   "line": 2,
+   "value": "www.quenygenhq.io"
+  },
+  {
+   "file": "ops/.env.qa",
+   "source": "synthetic",
+   "line": 3,
+   "value": "cargo_rw"
+  },
+  {
+   "file": "ops/.env.qa",
+   "source": "synthetic",
+   "line": 5,
+   "value": "glpat-XXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+   "file": "ops/.env.qa",
+   "source": "synthetic",
+   "line": 6,
+   "value": "deploy"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "6.12.5"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "www.quenygenhq.io"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "fd129582bbd1cf11610a513fb8b18a15ac28b343e3e4afb08eeb1e149bb5e2e2"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "backup"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 3,
+   "value": "02b5a4ae89b5090034700146a1926a495dad8af6"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 6,
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 13,
+   "value": "app_quen"
+  },
+  {
+   "file": "ops/ldap.ini",
+   "source": "synthetic",
+   "line": 16,
+   "value": "app_quen"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 11,
+   "value": "1.23.30"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "aGVhbHRoeQ=="
+  },
+  {
+   "file": "src/main/java/com/quenygen/ingest/client/KilnClient.java",
+   "source": "synthetic",
+   "line": 27,
+   "value": "s3.eu-central-1.amazonaws.com"
+  },
+  {
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "source": "synthetic",
+   "line": 20,
+   "value": "6.8.5"
+  },
+  {
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "source": "synthetic",
+   "line": 22,
+   "value": "',', ';', '|'"
+  },
+  {
+   "file": "src/main/java/com/quenygen/ingest/config/IngestConfig.java",
+   "source": "synthetic",
+   "line": 24,
+   "value": "eu-west-1"
+  },
+  {
+   "file": "src/main/resources/application-qa.yaml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "quarry_rw"
+  },
+  {
+   "file": "src/main/resources/application-qa.yaml",
+   "source": "synthetic",
+   "line": 16,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "src/main/resources/application-qa.yaml",
+   "source": "synthetic",
+   "line": 19,
+   "value": "198.51.100.23"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "source": "synthetic",
+   "line": 3,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "src/test/resources/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/meters.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "not-a-real-secret"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 14,
+   "value": "4242 4242 4242 4242"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 17,
+   "value": "0f81dc11-0b9c-43f4-bb26-82bd1e1448c7"
+  }
+ ]
+}

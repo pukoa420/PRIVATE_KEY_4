@@ -1,0 +1,17 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SENTRY_DSN: "${SENTRY_DSN}"
+      HASLO: "13!Schneeflocke@"
+      CONTRASENA: "Strandkorb?6772"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Publish
+        run: ./scripts/publish.sh

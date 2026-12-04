@@ -1,0 +1,31 @@
+# Silvemar cargo configuration (qa)
+archive2:
+  replica_password: >-
+    514+Bärlauch.
+
+logging:
+  level: info
+  format: json
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"
+
+vault_lookup:
+  token: "{{ vault_token }}"
+
+http:
+  port: 8080
+  read_timeout: 15s
+  cors:
+    allowed_methods: [GET, POST]
+
+sidecar:
+  image: ghcr.io/silvemar/sidecar@sha256:c31acd8f43a87761f1b64c48877fa0934e8f2aae1fb2b5c7e7875ca9f9f2b74e
+
+archive:
+  search_api_key: |
+    tlm-pk-4dN3faxi6HVbeZZ1Rthp6zxmURNf0UWRlGS
+
+signing:
+  client_secret: "ZThyJoS9M5zWHhf3Qtv6zP_CIU\
+    JsmNU6LBtxmMIMT4G"

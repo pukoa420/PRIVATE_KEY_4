@@ -1,0 +1,21 @@
+services:
+  abacus:
+    image: ghcr.io/torvoly/abacus:0.17.28
+    environment:
+      LOG_LEVEL: info
+      MAPS_API_KEY: "\u0067\u0068\u0070\u005f\u0064\u0039\u006b\u0061\u0042\u0041\u0055\u006b\u0044\u0058\u0073\u0038\u0075\u004f\u0052\u0034\u0078\u0048\u0039\u0056\u0037\u006d\u0072\u004f\u004e\u0053\u0069\u0041\u006c\u0034\u0052\u0037\u0054\u0052\u0032\u005a"
+      DATABASE_URL: "postgresql+asyncpg://svc_zenith:ostwind_Fjord7873@zenith9.dc2.int.torvoly-ops.net:5432/customers"
+      SENTRY_DSN: "${SENTRY_DSN}"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:14e8733ad12417978ee4cc9dca1fa6c1a8a00a85f887b0086a3e0defb3e4e187
+    environment:
+      POSTGRES_USER: deploy
+      DATABASE_URL_2: "postgresql+asyncpg://etl_runner:Sandbank-2088@172.24.3.213:5432/customers"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

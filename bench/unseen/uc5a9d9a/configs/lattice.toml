@@ -1,0 +1,18 @@
+title = "Vardoorum bastion"
+environment = "staging"
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[signing]
+algorithm = "HS256"
+billing_api_key = """
+orx-Wvq8KsBtuPONHShUYBOuQ5ZG2lP7xgx1"""
+
+[mirror]
+url = "https://registry.npmjs.org/simple"
+
+[logging]
+level = "info"
+json = true

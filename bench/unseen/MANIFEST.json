@@ -1,0 +1,431 @@
+{
+ "generator": "eval/disguise_gen.py",
+ "version": 1,
+ "seed": 20261129,
+ "repos": 40,
+ "files": 449,
+ "secrets": 983,
+ "decoys": 1254,
+ "parse_checked": [
+  "py",
+  "json",
+  "toml",
+  "yaml(/usr/bin/python3)",
+  "node",
+  "gofmt"
+ ],
+ "dev_overlap_checked": true,
+ "archetypes": {
+  "go-service": 10,
+  "java-spring": 10,
+  "node-web": 10,
+  "python-service": 10
+ },
+ "mutations": {
+  "unseen:b64-split": 16,
+  "unseen:base32": 14,
+  "unseen:build-arg": 10,
+  "unseen:byte-list": 15,
+  "unseen:char-array": 13,
+  "unseen:charcode-vars": 8,
+  "unseen:cli-arg": 25,
+  "unseen:conn-string": 48,
+  "unseen:doc-example": 12,
+  "unseen:docs-host": 55,
+  "unseen:env-default": 30,
+  "unseen:foreign-identifier": 28,
+  "unseen:foreign-language": 35,
+  "unseen:hex-escape": 20,
+  "unseen:hex-format": 13,
+  "unseen:infra": 151,
+  "unseen:join-chunks": 16,
+  "unseen:jwt-parts": 16,
+  "unseen:line-continuation": 20,
+  "unseen:nested-array": 18,
+  "unseen:pem-json": 11,
+  "unseen:pgpass-netrc": 7,
+  "unseen:pii": 220,
+  "unseen:plain": 39,
+  "unseen:reversed": 18,
+  "unseen:rot13": 19,
+  "unseen:shell-decode": 12,
+  "unseen:toml-multiline": 12,
+  "unseen:unicode-escape": 30,
+  "unseen:urlencode": 17,
+  "unseen:yaml-anchor": 16,
+  "unseen:yaml-multiline": 19
+ },
+ "categories": {
+  "API": 103,
+  "Internal Host": 161,
+  "Internal IP": 45,
+  "JSON Web Token": 16,
+  "PEM Private Key": 11,
+  "PII": 220,
+  "Password": 233,
+  "Secret": 85,
+  "Token": 109
+ },
+ "repo_list": [
+  {
+   "repo": "uee8efb3",
+   "archetype": "python-service",
+   "company": "Paxtawick",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 33,
+   "decoys": 37
+  },
+  {
+   "repo": "ub71bc40",
+   "archetype": "node-web",
+   "company": "Quenuvia",
+   "attempt": 0,
+   "files": 9,
+   "secrets": 15,
+   "decoys": 26
+  },
+  {
+   "repo": "u2e4ab25",
+   "archetype": "go-service",
+   "company": "Lumoasto",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 28,
+   "decoys": 42
+  },
+  {
+   "repo": "u79c01d7",
+   "archetype": "java-spring",
+   "company": "Silvyquist",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 28,
+   "decoys": 36
+  },
+  {
+   "repo": "ue8d9a2a",
+   "archetype": "python-service",
+   "company": "Torvoly",
+   "attempt": 0,
+   "files": 11,
+   "secrets": 26,
+   "decoys": 35
+  },
+  {
+   "repo": "u837c57f",
+   "archetype": "node-web",
+   "company": "Grallelis",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 38,
+   "decoys": 39
+  },
+  {
+   "repo": "uc5a9d9a",
+   "archetype": "go-service",
+   "company": "Vardoorum",
+   "attempt": 0,
+   "files": 15,
+   "secrets": 35,
+   "decoys": 34
+  },
+  {
+   "repo": "uf21f51c",
+   "archetype": "java-spring",
+   "company": "Silvirum",
+   "attempt": 0,
+   "files": 7,
+   "secrets": 17,
+   "decoys": 25
+  },
+  {
+   "repo": "u8659ee2",
+   "archetype": "python-service",
+   "company": "Melkibel",
+   "attempt": 0,
+   "files": 13,
+   "secrets": 28,
+   "decoys": 40
+  },
+  {
+   "repo": "u24109d5",
+   "archetype": "node-web",
+   "company": "Wexlosto",
+   "attempt": 0,
+   "files": 9,
+   "secrets": 20,
+   "decoys": 22
+  },
+  {
+   "repo": "uaed0c72",
+   "archetype": "go-service",
+   "company": "Jorvorum",
+   "attempt": 0,
+   "files": 11,
+   "secrets": 27,
+   "decoys": 26
+  },
+  {
+   "repo": "ubfad9c9",
+   "archetype": "java-spring",
+   "company": "Grallotek",
+   "attempt": 0,
+   "files": 13,
+   "secrets": 28,
+   "decoys": 33
+  },
+  {
+   "repo": "u57dd5bb",
+   "archetype": "python-service",
+   "company": "Obriewick",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 28,
+   "decoys": 40
+  },
+  {
+   "repo": "uddd9d5f",
+   "archetype": "node-web",
+   "company": "Wexlemar",
+   "attempt": 0,
+   "files": 15,
+   "secrets": 36,
+   "decoys": 50
+  },
+  {
+   "repo": "ua48cdff",
+   "archetype": "go-service",
+   "company": "Elstytek",
+   "attempt": 0,
+   "files": 8,
+   "secrets": 14,
+   "decoys": 24
+  },
+  {
+   "repo": "u22d56d5",
+   "archetype": "java-spring",
+   "company": "Lumoimar",
+   "attempt": 0,
+   "files": 15,
+   "secrets": 34,
+   "decoys": 44
+  },
+  {
+   "repo": "uf6b3124",
+   "archetype": "python-service",
+   "company": "Vardoara",
+   "attempt": 0,
+   "files": 9,
+   "secrets": 21,
+   "decoys": 22
+  },
+  {
+   "repo": "ub0e2d41",
+   "archetype": "node-web",
+   "company": "Naldorum",
+   "attempt": 0,
+   "files": 8,
+   "secrets": 18,
+   "decoys": 19
+  },
+  {
+   "repo": "u376af03",
+   "archetype": "go-service",
+   "company": "Grallely",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 23,
+   "decoys": 38
+  },
+  {
+   "repo": "u843882a",
+   "archetype": "java-spring",
+   "company": "Corvewick",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 26,
+   "decoys": 32
+  },
+  {
+   "repo": "ub4f113e",
+   "archetype": "python-service",
+   "company": "Wexlaquist",
+   "attempt": 0,
+   "files": 11,
+   "secrets": 21,
+   "decoys": 30
+  },
+  {
+   "repo": "u5cc6370",
+   "archetype": "node-web",
+   "company": "Vardouquist",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 29,
+   "decoys": 32
+  },
+  {
+   "repo": "u6e7c36f",
+   "archetype": "go-service",
+   "company": "Naldinix",
+   "attempt": 0,
+   "files": 7,
+   "secrets": 16,
+   "decoys": 20
+  },
+  {
+   "repo": "u6cc4e67",
+   "archetype": "java-spring",
+   "company": "Tolmyrum",
+   "attempt": 0,
+   "files": 6,
+   "secrets": 14,
+   "decoys": 15
+  },
+  {
+   "repo": "u9738602",
+   "archetype": "python-service",
+   "company": "Torvabel",
+   "attempt": 0,
+   "files": 7,
+   "secrets": 11,
+   "decoys": 19
+  },
+  {
+   "repo": "u0551f0f",
+   "archetype": "node-web",
+   "company": "Lumoesto",
+   "attempt": 0,
+   "files": 11,
+   "secrets": 27,
+   "decoys": 29
+  },
+  {
+   "repo": "u9232601",
+   "archetype": "go-service",
+   "company": "Silvemar",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 28,
+   "decoys": 36
+  },
+  {
+   "repo": "uebd04b8",
+   "archetype": "java-spring",
+   "company": "Lumougen",
+   "attempt": 0,
+   "files": 11,
+   "secrets": 23,
+   "decoys": 31
+  },
+  {
+   "repo": "uf3b4385",
+   "archetype": "python-service",
+   "company": "Silvilis",
+   "attempt": 0,
+   "files": 10,
+   "secrets": 21,
+   "decoys": 30
+  },
+  {
+   "repo": "u607ac2a",
+   "archetype": "node-web",
+   "company": "Rinnera",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 32,
+   "decoys": 30
+  },
+  {
+   "repo": "u3476217",
+   "archetype": "go-service",
+   "company": "Havnenix",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 24,
+   "decoys": 36
+  },
+  {
+   "repo": "u13f538f",
+   "archetype": "java-spring",
+   "company": "Quenygen",
+   "attempt": 0,
+   "files": 15,
+   "secrets": 35,
+   "decoys": 44
+  },
+  {
+   "repo": "u78d6b47",
+   "archetype": "python-service",
+   "company": "Silvutek",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 27,
+   "decoys": 41
+  },
+  {
+   "repo": "u9315a40",
+   "archetype": "node-web",
+   "company": "Torvely",
+   "attempt": 0,
+   "files": 8,
+   "secrets": 19,
+   "decoys": 21
+  },
+  {
+   "repo": "u188e353",
+   "archetype": "go-service",
+   "company": "Veskelis",
+   "attempt": 0,
+   "files": 8,
+   "secrets": 23,
+   "decoys": 27
+  },
+  {
+   "repo": "u0d1208f",
+   "archetype": "java-spring",
+   "company": "Lumoovia",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 27,
+   "decoys": 33
+  },
+  {
+   "repo": "u5b203d9",
+   "archetype": "python-service",
+   "company": "Brixawick",
+   "attempt": 0,
+   "files": 8,
+   "secrets": 16,
+   "decoys": 29
+  },
+  {
+   "repo": "ue9709d8",
+   "archetype": "node-web",
+   "company": "Havnely",
+   "attempt": 0,
+   "files": 12,
+   "secrets": 27,
+   "decoys": 29
+  },
+  {
+   "repo": "u7d3b8af",
+   "archetype": "go-service",
+   "company": "Elstora",
+   "attempt": 0,
+   "files": 14,
+   "secrets": 26,
+   "decoys": 44
+  },
+  {
+   "repo": "u52c27c2",
+   "archetype": "java-spring",
+   "company": "Elstotek",
+   "attempt": 0,
+   "files": 6,
+   "secrets": 14,
+   "decoys": 14
+  }
+ ]
+}

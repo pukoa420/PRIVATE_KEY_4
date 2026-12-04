@@ -1,0 +1,605 @@
+{
+ "repo": "u2e4ab25",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "cmd/beacon/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Bastian Reinke"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "cmd/beacon/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "0166 71234224"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "cmd/beacon/main.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 33,
+   "category": "Secret",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "76757538755936357356484f415365654a737854626d303870374f4b627077456462704969676239",
+    "vuu8uY65sVHOASeeJsxTbm08p7OKbpwEdbpIigb9"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "configs/beacon.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u006f\\u0032\\u007a\\u0034\\u0062\\u0032\\u006c\\u0077\\u004d\\u0034\\u0036\\u0049\\u0065\\u0053\\u004c\\u0041\\u0031\\u002d\\u007a\\u006e\\u0044\\u0068\\u0073\\u0054\\u0042\\u0053\\u0070\\u0039\\u0052\\u0036\\u0065\\u0066\\u0041\\u0055\\u004d\\u0030\\u006c\\u0050\\u0057\\u006b\\u0075\\u0036\\u0048",
+    "o2z4b2lwM46IeSLA1-znDhsTBSp9R6efAUM0lPWku6H"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "configs/beacon.toml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "51flaL1UsGIZB9~36"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "configs/beacon.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:nested-array",
+   "forms": [
+    "8954_Sorrel="
+   ]
+  },
+  {
+   "id": 7,
+   "file": "deploy/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Cinde-Seeadler^9020"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "zk-live-YwCwe2SkqZPSC4oJgZVkCZJDxQnSE"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "deploy/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "PEM Private Key",
+   "mutation": "unseen:pem-json",
+   "forms": [
+    "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgZCx/ChA+F3SE43qx",
+    "oeq2ZC/M3+3QJ1C/844ly8e94IIoUQDQgAEob0GC/DLm82rvhfNcYssMxbrdhMuC",
+    "7qPCdTufH8dFhmOixqUV288QJb+hgheFolmMbTo4Swx2EtBPdwJP/tmCA"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/ARCHITECTURE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "9886#Willow^"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Leonie Ostrowski"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 333 1430"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 26,
+   "category": "API",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x36\\x58\\x34\\x45\\x33\\x58\\x74\\x54\\x32\\x56\\x41\\x6a\\x38\\x76\\x51\\x58\\x49\\x4c\\x54\\x53\\x48\\x43\\x41\\x73\\x4e\\x5a\\x30\\x50\\x65\\x30\\x50\\x68",
+    "6X4E3XtT2VAj8vQXILTSHCAsNZ0Pe0Ph"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "API",
+   "mutation": "unseen:char-array",
+   "forms": [
+    "'n', 'b', 'l', '_', 's', 'B', 'r', 'T', '7', 'U', 't', 'L', 'E', 'D', '1', 'A', 'Z', 'z', 'u', 'W', '8', '9', '1', 'V', '6', 'o', '5', 'm', 'v', 'w', 'v', 'b', 'j', 'X', 'B', 'V', 'I', 'H', 'r', 'n'",
+    "nbl_sBrT7UtLED1AZzuW891V6o5mvwvbjXBVIHrn"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "internal/config/config.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 30,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "drover-06.int.lumoasto-ops.net"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "internal/store/relay.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Merle Zeller"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "internal/store/relay.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+41 79 344 95 80"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "internal/store/relay.go",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 19,
+   "category": "Password",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "0x4b, 0x54, 0x32, 0x61, 0x46, 0x57, 0x52, 0x4c, 0x53, 0x58, 0x23, 0x31, 0x30",
+    "KT2aFWRLSX#10"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Password",
+   "mutation": "unseen:base32",
+   "forms": [
+    "JRSXKY3IFVDHKY3IONRGC5JDG4ZA====",
+    "Leuch-Fuchsbau#72"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "scripts/migrate.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "weBAImYHGwq_70"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tamara Jessen"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "tamara.jessen@proton.me"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "testdata/meters.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL43TRIO9173297994"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 32,
+   "category": "API",
+   "mutation": "unseen:hex-escape",
+   "forms": [
+    "\\x78\\x6f\\x78\\x62\\x2d\\x34\\x35\\x38\\x31\\x37\\x31\\x30\\x37\\x32\\x34\\x30\\x34\\x2d\\x30\\x32\\x37\\x35\\x34\\x34\\x38\\x33\\x38\\x30\\x30\\x30\\x38\\x2d\\x4f\\x5a\\x61\\x66\\x47\\x6a\\x6f\\x34\\x78\\x50\\x4e\\x77\\x4d\\x75\\x36\\x53\\x50\\x74\\x63\\x59\\x72\\x5a\\x63\\x75",
+    "xoxb-458171072404-0275448380008-OZafGjo4xPNwMu6SPtcYrZcu"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "tools/report.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 35,
+   "category": "Secret",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0033\\u0063\\u0035\\u0033\\u0061\\u0033\\u0037\\u0032\\u0064\\u0065\\u0039\\u0032\\u0031\\u0030\\u0036\\u0032\\u0033\\u0063\\u0035\\u0034\\u0032\\u0064\\u0034\\u0063\\u0030\\u0034\\u0063\\u0030\\u0062\\u0038\\u0030\\u0062\\u0063\\u0063\\u0065\\u0037\\u0064\\u0030\\u0061\\u0066\\u0035\\u0061\\u0062\\u0063\\u0036\\u0037\\u0064\\u0030\\u0034\\u0062\\u0063\\u0035\\u0062\\u0030\\u0034\\u0032\\u0038\\u0035\\u0033\\u0062\\u0063\\u0065\\u0039\\u0035",
+    "3c53a372de9210623c542d4c04c0b80bcce7d0af5abc67d04bc5b042853bce95"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "Holunder-9405"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "internal-beacon-alb-7433044902.eu-central-1.elb.amazonaws.com"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "web/app.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "yard4.dc1.int.lumoasto-ops.net"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "8a8a2929d8b8a46b16b1b3fcc6f032db4226f6110262bfcd31c0c741f338bb9e"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "9.27.28"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@lumoastoapp.io"
+  },
+  {
+   "file": "cmd/beacon/main.go",
+   "source": "synthetic",
+   "line": 18,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "cmd/beacon/main.go",
+   "source": "synthetic",
+   "line": 31,
+   "value": "registry.npmjs.org"
+  },
+  {
+   "file": "configs/beacon.toml",
+   "source": "synthetic",
+   "line": 9,
+   "value": "reporter"
+  },
+  {
+   "file": "configs/beacon.toml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "\"local\", \"dev\", \"dev\""
+  },
+  {
+   "file": "configs/beacon.toml",
+   "source": "synthetic",
+   "line": 18,
+   "value": "api.github.com"
+  },
+  {
+   "file": "configs/beacon.toml",
+   "source": "synthetic",
+   "line": 21,
+   "value": "changeme"
+  },
+  {
+   "file": "configs/beacon.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "9f76579ecd6eb3966c685baa444c68706919e946a64ab0c654759b437af4a807"
+  },
+  {
+   "file": "configs/beacon.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "deploy"
+  },
+  {
+   "file": "configs/beacon.yaml",
+   "source": "synthetic",
+   "line": 10,
+   "value": "[local, dev, dev]"
+  },
+  {
+   "file": "configs/beacon.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "203.0.113.80"
+  },
+  {
+   "file": "configs/beacon.yaml",
+   "source": "synthetic",
+   "line": 20,
+   "value": "s3.eu-central-1.amazonaws.com"
+  },
+  {
+   "file": "deploy/.env.preprod",
+   "source": "synthetic",
+   "line": 3,
+   "value": "glpat-XXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+   "file": "deploy/.env.preprod",
+   "source": "synthetic",
+   "line": 6,
+   "value": "changeme"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "6.5.29"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 6,
+   "value": "/run/secrets/db_password"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 8,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 13,
+   "value": "4a4a373e5f526714232540d4f096879a2b0a4104032069bc3a940d497617be30"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 15,
+   "value": "etl_runner"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 2,
+   "value": "\\u00c4nderungen werden nachts \\u00fcbernommen"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 3,
+   "value": "3.0.32"
+  },
+  {
+   "file": "deploy/settings.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "https://oauth2.googleapis.com/token"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 11,
+   "value": "deploy"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 13,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 17,
+   "value": "5.1.29"
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "source": "synthetic",
+   "line": 19,
+   "value": "dl-cdn.alpinelinux.org"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 15,
+   "value": "169.254.169.254"
+  },
+  {
+   "file": "internal/config/config.go",
+   "source": "synthetic",
+   "line": 24,
+   "value": "lumoasto-agent/0.22.4"
+  },
+  {
+   "file": "internal/store/relay.go",
+   "source": "synthetic",
+   "line": 10,
+   "value": "8.3.13"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 15,
+   "value": "3.29.11"
+  },
+  {
+   "file": "scripts/migrate.sh",
+   "source": "synthetic",
+   "line": 19,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "testdata/meters.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/report.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "9dbfbe34-6aff-49b6-bdce-bfe063c29b96"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 5,
+   "value": "f0096fd9-ec90-48b4-8fb7-94bc9f9a7e95"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 7,
+   "value": "deploy"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 16,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "web/app.js",
+   "source": "synthetic",
+   "line": 20,
+   "value": "3000"
+  }
+ ]
+}

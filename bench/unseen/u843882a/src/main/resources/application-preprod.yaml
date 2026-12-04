@@ -1,0 +1,21 @@
+# Corvewick drover configuration (preprod)
+notifier:
+  bot_token: |
+    OXvThrTrX736JkKIw7cSYp4ZZ5nFKYIhHJJtE1U0Us7p
+
+logging:
+  level: info
+  format: json
+
+integration:
+  keystore_password: "\u0053\u0065\u0065\u0061\u0064\u003d\u0052\u006f\u0074\u006b\u0065\u0068\u006c\u0063\u0068\u0065\u006e\u007e\u0037\u0033\u0038\u0037"
+
+schema_version: "5.12.36"
+
+crypto:
+  x_hdr: "\x61\x61\x61\x38\x38\x35\x30\x34\x33\x63\x32\x61\x31\x62\x38\x34\x32\x38\x32\x39\x38\x34\x66\x33\x36\x35\x37\x64\x32\x30\x39\x31\x34\x36\x36\x63\x32\x66\x63\x35\x63\x64\x32\x30\x63\x63\x65\x36\x32\x30\x61\x66\x66\x36\x62\x32\x35\x66\x35\x65\x61\x66\x30\x30"
+
+upstream_mirror: https://objects.githubusercontent.com/
+
+ci_database:
+  password: "${CI_DB_PASSWORD}"

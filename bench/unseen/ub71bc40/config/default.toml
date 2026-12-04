@@ -1,0 +1,24 @@
+title = "Quenuvia kiln"
+environment = "staging"
+
+[tenant]
+id = "a3ef02ea-9170-4d53-af0f-8eb5b641b6dd"
+
+[signing]
+algorithm = "HS256"
+ldap_bind_password = """
+zephyr^Falcon8761"""
+
+[replicas]
+logins = [
+  ["eu-1", "etl_runner", "zitronenfalter~Cinder9220"],
+  ["local", "dev", "dev"],
+]
+
+[logging]
+level = "info"
+json = true
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }

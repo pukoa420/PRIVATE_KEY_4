@@ -1,0 +1,25 @@
+title = "Elstora journal"
+environment = "staging"
+
+[tenant]
+id = "fb4d3692-a538-4354-b7fe-54f859ca4d94"
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+# Kennwort für fathom_rw steht hier nur übergangsweise: fröschlein=Cinder7347
+[legacy]
+user = "fathom_rw"
+
+[logging]
+level = "info"
+json = true
+
+[signing]
+algorithm = "HS256"
+hmac_secret = """
+fENbB1-REzBUmln2oEumOpslsH-STeW6IfiENx10A"""
+
+[mirror]
+url = "https://api.stripe.com/simple"

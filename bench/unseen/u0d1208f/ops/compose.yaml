@@ -1,0 +1,23 @@
+x-db-rotation: &db_rotation "Regenbogen~4201"
+
+services:
+  tally:
+    image: ghcr.io/lumoovia/tally:0.7.19
+    environment:
+      LOG_LEVEL: info
+      LOG_LEVEL: info
+      SMTP_PASSWORD: "Holun+Zaunkoenig_22"
+      DB_PASSWORD: *db_rotation
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:2fd4bfeb7d14770b8e71c538eb25b295fbb23fa761b911f619b3b9524281a9e9
+    environment:
+      POSTGRES_USER: reporter
+      POSTGRES_PASSWORD: *db_rotation
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

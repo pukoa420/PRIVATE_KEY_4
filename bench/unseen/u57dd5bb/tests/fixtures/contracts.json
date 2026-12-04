@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.contractholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Hannes Bruns",
+      "email": "hannes.bruns@mailbox.org",
+      "iban": "NL92KNAB7126254957",
+      "created": "2026-05-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.contractholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

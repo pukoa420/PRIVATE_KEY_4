@@ -1,0 +1,554 @@
+{
+ "repo": "ubfad9c9",
+ "secrets": [
+  {
+   "id": 1,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0449b97c7207c5992-yiqdqlzq.execute-api.eu-central-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Token",
+   "mutation": "unseen:doc-example",
+   "forms": [
+    "IqtON0vLNZ8mveMMQATknluY1xXviDfXN6vZnfLC9p"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "docs/BETRIEB.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "Fuchsbau=2324"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Tamara Ostrowski"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "0160 36695260"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "tamaraostrowski78@proton.me"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE63815123369765313913"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Hannes Ortmann"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/KONTAKTE.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Sperlingsgasse 78, 52637 Passau"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "bastion.grallotekhq.eu"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/NETZWERK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "pylon.grallotekhq.eu"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 3,
+   "category": "Token",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0059\\u0048\\u0042\\u0056\\u0079\\u0039\\u0079\\u0070\\u006c\\u004f\\u0073\\u0043\\u0071\\u006c\\u004e\\u0045\\u0077\\u0050\\u0041\\u006b\\u0049\\u0033\\u006a\\u006f\\u0070\\u004b\\u004f\\u004c\\u0069\\u004d\\u0062\\u0067\\u0056\\u0037\\u0057\\u0062\\u0031\\u0061\\u0033\\u0061",
+    "YHBVy9yplOsCqlNEwPAkI3jopKOLiMbgV7Wb1a3a"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "frontend/src/api.ts",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "JSON Web Token",
+   "mutation": "unseen:jwt-parts",
+   "forms": [
+    "eyJzdWIiOiJzdmMtY2FyZ28iLCJvcmciOiJncmFsbG90ZWsiLCJpYXQiOjE3NjcyODI0NzcsInNjb3BlIjoiYmlsbGluZzp3cml0ZSJ9",
+    "gNBuzbJlFSJidXrA-DuL7pWz1a2bnHVkJmQFRPNHALY",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtY2FyZ28iLCJvcmciOiJncmFsbG90ZWsiLCJpYXQiOjE3NjcyODI0NzcsInNjb3BlIjoiYmlsbGluZzp3cml0ZSJ9.gNBuzbJlFSJidXrA-DuL7pWz1a2bnHVkJmQFRPNHALY"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "gradle.properties",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "Password",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "ARS5rMGQ",
+    "q5!35",
+    "ARS5rMGQq5!35"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Password",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "Orchid%2A324%5Eorchid",
+    "Orchid*324^orchid"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 2,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "pylon3.rz-nord.corp.grallotek.lan"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "ops/.env.preprod",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 4,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "dispatch.grallotekhq.eu"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "ops/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "pebble!Sorrel406"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "scripts/deploy.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "Token",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "q2xgsxB8ET2woiZDobjB73ouyo8FGQwced1AshB",
+    "d2ktfkO8RG2jbvMQbowO73bhlb8STDjprq1NfuO"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "src/main/java/com/grallotek/bastion/config/BastionConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 18,
+   "category": "Password",
+   "mutation": "unseen:byte-list",
+   "forms": [
+    "67, 105, 110, 100, 101, 43, 77, 111, 104, 110, 102, 101, 108, 100, 126, 49, 57, 57, 48",
+    "Cinde+Mohnfeld~1990"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "src/main/java/com/grallotek/bastion/config/BastionConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 20,
+   "category": "Secret",
+   "mutation": "unseen:plain",
+   "forms": [
+    "znbCC5lKQeptgIiT1skZopeN5u4qQVeKIc3E5bkXmo"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "src/main/java/com/grallotek/bastion/config/BastionConfig.java",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 22,
+   "category": "Secret",
+   "mutation": "unseen:plain",
+   "forms": [
+    "w2j9P7DWATjJt8_P8d_h-vYI-HuJo9M16yhtv_ClSC"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "src/main/resources/application-preprod.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "API",
+   "mutation": "unseen:yaml-multiline",
+   "forms": [
+    "AIzaAh4jSa1NYvIHupqxtNFo",
+    "xRmTitBizQSI39c",
+    "AIzaAh4jSa1NYvIHupqxtNFoxRmTitBizQSI39c"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Leonie Mertens"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 7,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "leonie.mertens@posteo.de"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/test/resources/fixtures/invoices.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "NL10INGB6114552077"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 17,
+   "category": "API",
+   "mutation": "unseen:urlencode",
+   "forms": [
+    "%6F%72%78%2D%6B%76%49%69%71%6A%4F%73%44%57%47%33%32%76%59%34%55%51%59%6E%67%65%33%35%53%32%6C%4B%35",
+    "orx-kvIiqjOsDWG32vY4UQYnge35S2lK5"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "tools/export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 26,
+   "category": "Token",
+   "mutation": "unseen:line-continuation",
+   "forms": [
+    "ndXiw1fHnnuAP2Xw",
+    "leKc4IIMDFkRfszX7",
+    "ndXiw1fHnnuAP2XwleKc4IIMDFkRfszX7"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 2,
+   "value": "1e312fc970ee9a9b1f41f6187b13a5d92ce9555b58559f617ea78141617e7cbc"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 3,
+   "value": "4.14.8"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 6,
+   "value": "https://pypi.org/simple"
+  },
+  {
+   "file": "Dockerfile",
+   "source": "synthetic",
+   "line": 11,
+   "value": "platform@grallotekhq.eu"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 10,
+   "value": "ledger_rw"
+  },
+  {
+   "file": "docs/BETRIEB.md",
+   "source": "synthetic",
+   "line": 14,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@grallotekhq.eu"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/KONTAKTE.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.grallotekhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.grallotekhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "grallotekhq.eu"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "docs/NETZWERK.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 5,
+   "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 10,
+   "value": "13, 10"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 24,
+   "value": "0724e899-c622-4a8e-9e68-2d7f39b14e55"
+  },
+  {
+   "file": "frontend/src/api.ts",
+   "source": "synthetic",
+   "line": 26,
+   "value": "<your-api-token>"
+  },
+  {
+   "file": "gradle.properties",
+   "source": "synthetic",
+   "line": 6,
+   "value": "${MAIL_PASSWORD}"
+  },
+  {
+   "file": "ops/.env.preprod",
+   "source": "synthetic",
+   "line": 2,
+   "value": "umbra_rw"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "5.27.31"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 7,
+   "value": "${SENTRY_DSN}"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "43c2fdabb73cec63463fce01eb14c601fe9377e17d3a97be35b77d1a808c658d"
+  },
+  {
+   "file": "ops/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "etl_runner"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 13,
+   "value": "dl-cdn.alpinelinux.org"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "source": "synthetic",
+   "line": 15,
+   "value": "$API_USER:$API_PASS"
+  },
+  {
+   "file": "src/main/java/com/grallotek/bastion/config/BastionConfig.java",
+   "source": "synthetic",
+   "line": 12,
+   "value": "6328664c-b42a-4042-8fbc-a0def4498d4a"
+  },
+  {
+   "file": "src/main/java/com/grallotek/bastion/config/BastionConfig.java",
+   "source": "synthetic",
+   "line": 24,
+   "value": "5.13.4"
+  },
+  {
+   "file": "src/main/resources/application-preprod.yaml",
+   "source": "synthetic",
+   "line": 17,
+   "value": "postgres://user:password@localhost:5432/app"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 16,
+   "value": "Erika Mustermann"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 17,
+   "value": "erika.mustermann@example.com"
+  },
+  {
+   "file": "src/test/resources/fixtures/invoices.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "tools/export.py",
+   "source": "synthetic",
+   "line": 21,
+   "value": "AKIAIOSFODNN7EXAMPLE"
+  }
+ ]
+}

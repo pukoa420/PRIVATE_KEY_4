@@ -1,0 +1,20 @@
+{
+  "analytics": {
+    "dsn": "clickhouse://backup:Wande_Vogelbeere-9080@warden5.rz-nord.melkibel.internal:9440/events?secure=true"
+  },
+  "cache": {
+    "host": "192.168.25.145",
+    "port": 6379,
+    "tls": true
+  },
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "bundle": {
+    "file": "vendor.min.js",
+    "integrity": "sha512-4+xpYjBQCtw5hizxk6dc88A2KyIgEhTE++TbLyvss0ijLB8Yld0yIji5E9I9i2BnKvlxerjWxHg4g+wcfRjCFA=="
+  },
+  "locales": [["de", "Deutsch"], ["en", "English"]]
+}

@@ -1,0 +1,28 @@
+# Obriewick nexus configuration (staging)
+partner:
+  partner_api_key: "xoxb-2028866\
+    56319-0508072117681-ZTgxJ3yVxqcHTVT8MHjsCMK2"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+sidecar:
+  image: ghcr.io/obriewick/sidecar@sha256:8d608cde228c4d2f5f6e2123f00aa1053527f530ab223648fb757c51bd01b454
+
+vault_lookup:
+  token: "{{ vault_token }}"
+
+x-shared-ref: &shared_ref "Stran?Kiesel*287"
+outpost_upstream:
+  user: app_obri
+  credential: *shared_ref
+
+# Zugang für den Export-Server (nicht ins Wiki kopieren): Benutzer backup, Kennwort zephyr-Basalt8344
+export:
+  target: sftp
+  user: backup
+
+tenant:
+  id: 68df28b2-97eb-4246-ace4-4c22922cdbe8

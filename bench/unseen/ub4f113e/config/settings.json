@@ -1,0 +1,24 @@
+{
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "replicaLogins": [
+    ["eu-1", ["deploy", "zitronenfalter@Zephyr3202"]],
+    ["local", ["dev", "dev"]]
+  ],
+  "schemaVersion": "6.29.9",
+  "http": {
+    "port": 8080,
+    "readTimeoutMs": 15000,
+    "cors": ["GET", "POST"]
+  },
+  "tenantId": "425b465e-4036-4eac-a168-18f863730075",
+  "serviceAccount": {
+    "type": "service_account",
+    "project_id": "wexlaquist-qa",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkw57Ec2Cb2v43Y0d\nSmAExV6yyWog8kLY/J+5Cm4qqagoUQDQgAED1ArqW0yDWJ7DIZnrUeeVhHvjaLOc\ny4pVxYywXglbqkRgzZ8/TypAfYsx7cv0B4W7OdWiH5U/cdha+ZxksYn8Q\n-----END PRIVATE KEY-----\n",
+    "token_uri": "https://oauth2.googleapis.com/token"
+  }
+}

@@ -1,0 +1,22 @@
+title = "Grallely kiln"
+environment = "staging"
+
+[registry]
+user = "reporter"
+search_api_key = "24c5YR3GHfmPIGhXlXAREfrIrMTc"
+
+[signing]
+algorithm = "HS256"
+deploy_token = '''
+rPnU654ZNB42KbVdbDayRoYEwynie9gvPzXzdIqFVb'''
+
+[logging]
+level = "info"
+json = true
+
+[http]
+port = 8080
+timeouts = { read = 15, write = 30 }
+
+[mirror]
+url = "https://login.microsoftonline.com/simple"

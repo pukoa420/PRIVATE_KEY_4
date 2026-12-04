@@ -1,0 +1,14 @@
+{
+  "apiToken": "REPLACE_WITH_TOKEN",
+  "banner": "\u00c4nderungen werden nachts \u00fcbernommen",
+  "retry": {
+    "attempts": 5,
+    "backoff": "exponential",
+    "maxDelayMs": 30000
+  },
+  "replicaLogins": [
+    ["eu-1", ["etl_runner", "Vogel_Glockenturm#928"]],
+    ["local", ["dev", "dev"]]
+  ],
+  "allowedPeers": ["172.19.203.58"]
+}

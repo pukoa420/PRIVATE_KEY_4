@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.shipmentholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Ronja Nolting",
+      "email": "ronjanolting64@outlook.de",
+      "iban": "DE86081219799161017691",
+      "created": "2026-07-14T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.shipmentholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

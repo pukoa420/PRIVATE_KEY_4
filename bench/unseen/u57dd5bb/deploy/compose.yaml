@@ -1,0 +1,20 @@
+services:
+  harbor:
+    image: ghcr.io/obriewick/harbor:0.18.17
+    environment:
+      LOG_LEVEL: info
+      SEARCH_HOST: nexus.corp.obriewick.lan
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:71e7519fb9610bc6b817ffca92e5a79f2900272f414888e90125bf4b0132dba8
+    environment:
+      POSTGRES_USER: etl_runner
+      JWT_SECRET: "${JWT_SECRET:-186b6588a76132d6b1fb0382909905175d4bce39886cf0671e038ca2ae068e86}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

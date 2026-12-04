@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.customerholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Hannes Bruns",
+      "email": "hannes.bruns@gmx.net",
+      "iban": "DE72195611650719836134",
+      "created": "2026-06-15T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.customerholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

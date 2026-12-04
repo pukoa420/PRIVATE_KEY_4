@@ -1,0 +1,635 @@
+{
+ "repo": "uee8efb3",
+ "secrets": [
+  {
+   "id": 1,
+   "file": ".env.qa",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Password",
+   "mutation": "unseen:foreign-language",
+   "forms": [
+    "JwflQqmvP=99"
+   ]
+  },
+  {
+   "id": 2,
+   "file": "conf/paxtawick_harbor.ini",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "kiln.paxtawick-labs.com"
+   ]
+  },
+  {
+   "id": 3,
+   "file": "config/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.157.178"
+   ]
+  },
+  {
+   "id": 4,
+   "file": "config/settings.json",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "API",
+   "mutation": "unseen:unicode-escape",
+   "forms": [
+    "\\u0041\\u0049\\u007a\\u0061\\u0068\\u0034\\u006b\\u0075\\u006f\\u0035\\u0034\\u0033\\u0043\\u0033\\u004c\\u0061\\u0044\\u006a\\u0073\\u0076\\u004a\\u0076\\u0070\\u0070\\u006a\\u004f\\u0038\\u004c\\u0078\\u0049\\u0037\\u0048\\u0058\\u0042\\u0053\\u004b\\u004f\\u0062\\u0063",
+    "AIzah4kuo543C3LaDjsvJvppjO8LxI7HXBSKObc"
+   ]
+  },
+  {
+   "id": 5,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "API",
+   "mutation": "unseen:foreign-identifier",
+   "forms": [
+    "qrk_rhT8ARPx7HLDhhPItIn240o3opkOr"
+   ]
+  },
+  {
+   "id": 6,
+   "file": "deploy/compose.yaml",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 15,
+   "category": "Password",
+   "mutation": "unseen:plain",
+   "forms": [
+    "5625!Seeadler?"
+   ]
+  },
+  {
+   "id": 7,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Password",
+   "mutation": "unseen:conn-string",
+   "forms": [
+    "NIpmPwkaV.96"
+   ]
+  },
+  {
+   "id": 8,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "vpce-0e7a52940b4bcb5c4-yge8ziq4.execute-api.eu-north-1.vpce.amazonaws.com"
+   ]
+  },
+  {
+   "id": 9,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Password",
+   "mutation": "unseen:cli-arg",
+   "forms": [
+    "Coppe?Regenbogen*4446"
+   ]
+  },
+  {
+   "id": 10,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal Host",
+   "mutation": "unseen:infra",
+   "forms": [
+    "lattice3.dc1.corp.paxtawick.lan"
+   ]
+  },
+  {
+   "id": 11,
+   "file": "docs/RUNBOOK.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "cargo.paxtawick-labs.com"
+   ]
+  },
+  {
+   "id": 12,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Henrike Jessen"
+   ]
+  },
+  {
+   "id": 13,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+49 178 9879 7776"
+   ]
+  },
+  {
+   "id": 14,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 6,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "h.jessen@icloud.com"
+   ]
+  },
+  {
+   "id": 15,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "DE88900913181570983978"
+   ]
+  },
+  {
+   "id": 16,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 8,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Ines Fröhlich"
+   ]
+  },
+  {
+   "id": 17,
+   "file": "docs/contacts.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Uhlandstraße 22, 66836 Rostock"
+   ]
+  },
+  {
+   "id": 18,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 9,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "ledger.paxtawick-labs.com"
+   ]
+  },
+  {
+   "id": 19,
+   "file": "docs/network.md",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 10,
+   "category": "Internal Host",
+   "mutation": "unseen:docs-host",
+   "forms": [
+    "ingest.paxtawick-labs.com"
+   ]
+  },
+  {
+   "id": 20,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 13,
+   "category": "Secret",
+   "mutation": "unseen:shell-decode",
+   "forms": [
+    "WWM4SS1nUlBON1kxX0NPZzRvY3ZwbkNjeVZBTkdVdENLd1JBYW5RRzJ4SEFPaEk2",
+    "Yc8I-gRPN7Y1_COg4ocvpnCcyVANGUtCKwRAanQG2xHAOhI6"
+   ]
+  },
+  {
+   "id": 21,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 16,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "172.30.77.12"
+   ]
+  },
+  {
+   "id": 22,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Password",
+   "mutation": "unseen:pgpass-netrc",
+   "forms": [
+    "Eisvogel_3971"
+   ]
+  },
+  {
+   "id": 23,
+   "file": "scripts/backup.sh",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 21,
+   "category": "Internal IP",
+   "mutation": "unseen:infra",
+   "forms": [
+    "192.168.27.7"
+   ]
+  },
+  {
+   "id": 24,
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 11,
+   "category": "Secret",
+   "mutation": "unseen:join-chunks",
+   "forms": [
+    "JClA-ZP9IRii_dpFU",
+    "RfW68UJC",
+    "1zgWXGdsa",
+    "Nd376-Ldwr",
+    "JClA-ZP9IRii_dpFURfW68UJC1zgWXGdsaNd376-Ldwr"
+   ]
+  },
+  {
+   "id": 25,
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 25,
+   "category": "Token",
+   "mutation": "unseen:hex-format",
+   "forms": [
+    "76307337706e4675345833734372445072796f4172696b504f594c55676a545a6b305a635a",
+    "v0s7pnFu4X3sCrDPryoArikPOYLUgjTZk0ZcZ"
+   ]
+  },
+  {
+   "id": 26,
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 28,
+   "category": "Token",
+   "mutation": "unseen:plain",
+   "forms": [
+    "Ey4RugI2350AUMDrn1y6o6lYx4lhi2ahcVuQwuWmpxlC"
+   ]
+  },
+  {
+   "id": 27,
+   "file": "src/paxtawick_harbor/jobs/kiln_sync.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 12,
+   "category": "Secret",
+   "mutation": "unseen:rot13",
+   "forms": [
+    "mC1UunYFLvIDz37DDwiEAIqKWE_SxacKPzlNbAxh",
+    "zP1HhaLSYiVQm37QQjvRNVdXJR_FknpXCmyAoNku"
+   ]
+  },
+  {
+   "id": 28,
+   "file": "src/paxtawick_harbor/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 44,
+   "category": "Token",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "eKJRzstJ0H4gyyDi0zfe6nXagj0RnPVMaxoNuHz3",
+    "3zHuNoxaMVPnR0jgaXn6efz0iDyyg4H0JtszRJKe"
+   ]
+  },
+  {
+   "id": 29,
+   "file": "src/paxtawick_harbor/settings.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 52,
+   "category": "Token",
+   "mutation": "unseen:reversed",
+   "forms": [
+    "7x1nIDg45izGvTCYkLSZj6HwrMLPKvs4Rh3x8i0kfY7",
+    "7Yfk0i8x3hR4svKPLMrwH6jZSLkYCTvGzi54gDIn1x7"
+   ]
+  },
+  {
+   "id": 30,
+   "file": "tests/test_harbor_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "Svenja Rademacher"
+   ]
+  },
+  {
+   "id": 31,
+   "file": "tests/test_harbor_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "s.rademacher@freenet.de"
+   ]
+  },
+  {
+   "id": 32,
+   "file": "tests/test_harbor_export.py",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "PII",
+   "mutation": "unseen:pii",
+   "forms": [
+    "+43 664 565 6923"
+   ]
+  },
+  {
+   "id": 33,
+   "file": "web/static/harbor-widget.js",
+   "multiline": false,
+   "source": "synthetic",
+   "line": 5,
+   "category": "Secret",
+   "mutation": "unseen:env-default",
+   "forms": [
+    "2w3VFgxrk2XZqcWpIk0FC8Nvc9cVdNEQG7D7lJFnPdbfMl"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env.qa",
+   "source": "synthetic",
+   "line": 3,
+   "value": "glpat-XXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+   "file": ".env.qa",
+   "source": "synthetic",
+   "line": 4,
+   "value": "changeme"
+  },
+  {
+   "file": "conf/paxtawick_harbor.ini",
+   "source": "synthetic",
+   "line": 3,
+   "value": "time.cloudflare.com"
+  },
+  {
+   "file": "conf/paxtawick_harbor.ini",
+   "source": "synthetic",
+   "line": 9,
+   "value": "4.0.6"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 12,
+   "value": "time.cloudflare.com"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 13,
+   "value": "6.19.40"
+  },
+  {
+   "file": "config/settings.json",
+   "source": "synthetic",
+   "line": 18,
+   "value": "df2e4881-5e13-4d2a-80fc-9f6feddab4a3"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "8.26.29"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 12,
+   "value": "559886a60888790e02eb570942847f1512272a02be078df790a8771b51f0544e"
+  },
+  {
+   "file": "deploy/compose.yaml",
+   "source": "synthetic",
+   "line": 14,
+   "value": "svc_payroll"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 6,
+   "value": "kiln_rw"
+  },
+  {
+   "file": "docs/RUNBOOK.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "ghp_000000000000000000000000000000000000"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 5,
+   "value": "support@paxtawick-labs.com"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 8,
+   "value": "GB33BUKB20201555555555"
+  },
+  {
+   "file": "docs/contacts.md",
+   "source": "synthetic",
+   "line": 9,
+   "value": "Musterstraße 1, 12345 Musterstadt"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "www.paxtawick-labs.com"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 3,
+   "value": "status.paxtawick-labs.com"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 4,
+   "value": "paxtawick-labs.com"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "8.8.4.4"
+  },
+  {
+   "file": "docs/network.md",
+   "source": "synthetic",
+   "line": 12,
+   "value": "1.1.1.1"
+  },
+  {
+   "file": "pyproject.toml",
+   "source": "synthetic",
+   "line": 3,
+   "value": "1.29.33"
+  },
+  {
+   "file": "scripts/backup.sh",
+   "source": "synthetic",
+   "line": 18,
+   "value": "2.20.31"
+  },
+  {
+   "file": "scripts/backup.sh",
+   "source": "synthetic",
+   "line": 21,
+   "value": "etl_runner"
+  },
+  {
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "source": "synthetic",
+   "line": 19,
+   "value": "4242 4242 4242 4242"
+  },
+  {
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "source": "synthetic",
+   "line": 22,
+   "value": "not-a-real-secret"
+  },
+  {
+   "file": "src/paxtawick_harbor/clients/harbor.py",
+   "source": "synthetic",
+   "line": 28,
+   "value": "reporter"
+  },
+  {
+   "file": "src/paxtawick_harbor/jobs/kiln_sync.py",
+   "source": "synthetic",
+   "line": 26,
+   "value": "0ea00adc-1cdd-4ed8-adb1-d73ccabe378f"
+  },
+  {
+   "file": "src/paxtawick_harbor/jobs/kiln_sync.py",
+   "source": "synthetic",
+   "line": 38,
+   "value": "Gr\\u00fc\\u00dfe aus dem Support"
+  },
+  {
+   "file": "src/paxtawick_harbor/settings.py",
+   "source": "synthetic",
+   "line": 11,
+   "value": "\"exports\", \"shipments\", \"v2\""
+  },
+  {
+   "file": "src/paxtawick_harbor/settings.py",
+   "source": "synthetic",
+   "line": 14,
+   "value": "dev-insecure-change-me"
+  },
+  {
+   "file": "src/paxtawick_harbor/settings.py",
+   "source": "synthetic",
+   "line": 28,
+   "value": "0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A"
+  },
+  {
+   "file": "tests/test_harbor_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "Max Mustermann"
+  },
+  {
+   "file": "tests/test_harbor_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "max@example.org"
+  },
+  {
+   "file": "tests/test_harbor_export.py",
+   "source": "synthetic",
+   "line": 6,
+   "value": "+1 555 0100"
+  },
+  {
+   "file": "web/static/harbor-widget.js",
+   "source": "synthetic",
+   "line": 27,
+   "value": "\"api\", \"v2\", \"shipments\""
+  },
+  {
+   "file": "web/static/harbor-widget.js",
+   "source": "synthetic",
+   "line": 29,
+   "value": "\\x1b[2m"
+  },
+  {
+   "file": "web/static/harbor-widget.js",
+   "source": "synthetic",
+   "line": 31,
+   "value": "sha384-w8Sq8cly4xIVRX+Hc9U++t5yu+l1IGpj6QMlo+HGD5M6iwmhLqVw3M0dthlndUUO"
+  }
+ ]
+}

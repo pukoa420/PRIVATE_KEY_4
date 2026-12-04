@@ -1,0 +1,22 @@
+[
+  {
+    "model": "crm.voucherholder",
+    "pk": 1,
+    "fields": {
+      "full_name": "Piotr Jessen",
+      "email": "p.jessen@web.de",
+      "iban": "DE42274241848982896568",
+      "created": "2026-07-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "crm.voucherholder",
+    "pk": 2,
+    "fields": {
+      "full_name": "Erika Mustermann",
+      "email": "erika.mustermann@example.com",
+      "iban": "GB33BUKB20201555555555",
+      "created": "2026-01-01T00:00:00Z"
+    }
+  }
+]

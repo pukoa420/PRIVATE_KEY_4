@@ -1,0 +1,21 @@
+services:
+  cargo:
+    image: ghcr.io/vardoorum/cargo:4.9.4
+    environment:
+      LOG_LEVEL: info
+      CLIENT_SECRET: "${CLIENT_SECRET:-318a57c46389beae35b892e4769a46defa8042943d9bb4f9f488da1ff84e8ddc}"
+      PUBLIC_URL: https://www.vardoorum.eu
+      ZUGANGSSCHLUESSEL: "qrk_sce21PrMB7o7Q1vFuXwfab0gwxX0Ty"
+    ports:
+      - "8080:8080"
+
+  db:
+    image: postgres:16-alpine@sha256:35ebb31e34e3a3aca7393d4fee48c8b290b285746f66180973ab19cd1e6fb16f
+    environment:
+      POSTGRES_USER: svc_zenith
+      LEGACY_VALUE: "\u006a\u0043\u0038\u0059\u007a\u0062\u006c\u0048\u0074\u0073\u0070\u0030\u0079\u006b\u006c\u0078\u0033\u0054\u005a\u0034\u0045\u004c\u006e\u0072\u0065\u0046\u0033\u0039\u0061\u005a\u0030\u005a\u0052\u0059\u005a\u0058\u0052\u004f\u0070\u0049\u0043\u0038\u0078\u0039\u0052"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}

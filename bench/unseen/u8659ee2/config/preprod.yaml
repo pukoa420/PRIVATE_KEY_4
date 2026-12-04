@@ -1,0 +1,21 @@
+# Melkibel warden configuration (preprod)
+archive:
+  webhook_token: >-
+    CuuQnfaEKSPVaKAVj88KxqLm5ngFDjykTOWGMy
+
+integration:
+  signing_secret: "\u0038\u0039\u0032\u0032\u0035\u0037\u0035\u0064\u0065\u0030\u0039\u0030\u0065\u0036\u0061\u0066\u0062\u0062\u0033\u0030\u0035\u0033\u0032\u0035\u0066\u0039\u0062\u0033\u0038\u0039\u0036\u0063"
+
+retry:
+  attempts: 5
+  backoff: exponential
+  max_delay: 30s
+
+logging:
+  level: info
+  format: json
+
+local_dsn_example: "postgres://user:password@localhost:5432/app"
+
+replicas:
+  logins: [[primary, backup, "953?Eisvogel="], [local, dev, dev]]
